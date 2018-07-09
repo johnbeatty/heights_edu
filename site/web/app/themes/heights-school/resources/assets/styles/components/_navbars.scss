@@ -1,0 +1,252 @@
+@mixin hs-nav-font($size, $color, $weight) {
+  color: $color;
+  font-family: tablet-gothic, sans-serif;
+  font-weight: $weight;
+  font-size: $size;
+  text-transform: uppercase;
+  transition: ease-in all 0.1s;
+}
+
+@mixin hs-nav-flex($jst) {
+  display: flex;
+  flex-direction: row;
+  justify-content: $jst;
+  flex-wrap: wrap;
+  padding-left: 40px;
+}
+
+.hs-navs-container {
+  position: fixed;
+  width: 100%;
+  z-index: 999;
+}
+
+.hs-top-nav .hs-nav-inner {
+  @include hs-nav-flex(flex-end);
+}
+
+.hs-bottom-nav .hs-nav-inner {
+  @include hs-nav-flex(flex-start);
+}
+
+.hs-top-nav .hs-nav-inner img {
+  height: 60px;
+  position: absolute;
+  left: 0;
+  margin-top: 8px;
+}
+
+.hs-top-nav {
+  background-color: $primary-clear;
+  width: 100%;
+
+  i {
+    margin: 11px 8px;
+    cursor: pointer;
+
+    @include glob-transition(0.08s);
+
+    &:hover {
+      color: $light;
+    }
+  }
+
+  .hs-top-link, {
+    margin: 11px 8px;
+
+    @include hs-nav-font(0.7rem, #fff, inherit);
+  }
+
+  h1.hs-nav-title {
+    margin: 8px auto 6px 10px;
+    font-family: 'filosofia-basic-small-caps', serif;
+    letter-spacing: 0.2rem;
+    font-size: 1.15rem;
+    color: #fff;
+  }
+}
+
+.hs-bottom-nav {
+  border-bottom: 1px solid $light;
+  background: #fff;
+
+  a {
+    padding: 8px 12px;
+
+    @include hs-nav-font(0.75rem, $dark, lighter);
+  }
+
+  li {
+    display: flex;
+    list-style: none;
+    border-bottom: 1px solid #fff;
+  }
+
+  li.active {
+    background-color: $lighter;
+    border-bottom: 1px solid $dark;
+  }
+}
+
+.hs-top-nav a:hover {
+  color: $light;
+}
+
+.hs-bottom-nav a:hover {
+  z-index: 999;
+}
+
+// Mobile Navbar
+
+.hs-mobile-nav-trigger {
+  z-index: 999;
+  height: 70px;
+  margin: 10px;
+  width: 70px;
+  position: fixed;
+  background: #fff;
+  bottom: 0;
+  right: 0;
+  display: flex;
+  border-radius: 100%;
+  justify-content: center;
+  align-items: center;
+  color: #951b1b;
+  box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.4);
+
+  &:hover {
+    color: $light;
+  }
+
+  i.fa {
+    font-size: 2rem;
+  }
+}
+
+.hs-mobile-nav-underlay {
+  width: 0;
+  height: 0;
+  position: fixed;
+  background: rgba(0, 0, 0, 0);
+  transition: background 0.5s ease;
+  z-index: 0;
+
+  &.is-open {
+    width: 100%;
+    height: 100vh;
+    display: block;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 10;
+  }
+}
+
+.hs-mobile-nav {
+  margin-left: -340px;
+  width: 320px;
+  background: #fff;
+  height: 100vh;
+  position: fixed;
+  // display: none;
+  flex-direction: column;
+  justify-content: flex-start;
+  box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.4);
+  transition: margin-left 0.35s ease-in-out;
+
+  &.is-open {
+    display: flex;
+    margin-left: 0;
+  }
+
+  .hs-mobile-top-nav {
+    min-height: 130px;
+  }
+
+  h1.hs-nav-title {
+    font-family: 'filosofia-basic-small-caps', serif;
+    font-size: 2rem;
+    color: $primary;
+    margin-top: 10px;
+  }
+
+  hr {
+    margin: 5px auto;
+    width: 120px;
+    background-color: $primary;
+    height: 1px;
+  }
+
+  .hs-mobile-nav-inner {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 20px;
+
+    .hs-nav-item {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+
+      @include glob-transition(0.1s);
+
+      &:hover {
+        color: $dark;
+      }
+
+      i {
+        color: $primary;
+        font-size: 1.8em;
+        padding: 15px 5px 5px 5px;
+
+        &:hover {
+          color: $light;
+        }
+      }
+
+      span {
+        color: $light;
+      }
+    }
+  }
+
+  .hs-mobile-nav-list {
+    color: #fff;
+    overflow: hidden;
+    overflow-y: scroll;
+    overscroll-behavior: none;
+    background: $primary-bg;
+    flex-grow: 1;
+
+    ul > li {
+      display: inline-block;
+      width: 100%;
+      font-size: 1.2rem;
+      padding: 10px 0;
+
+      a.mobile-nav-item {
+        color: #fff;
+        margin: 10px;
+
+        &:active,
+        &:focus,
+        &:hover {
+          color: #fff;
+        }
+      }
+    }
+
+    .hs-accordion-content {
+      max-height: 0;
+      background: #fff;
+      color: $dark;
+      overflow: hidden;
+      transition: max-height 0.5s cubic-bezier(0, 1, 0, 1);
+
+      &.is-open {
+        max-height: 999px;
+        transition: max-height 1s ease-in-out;
+      }
+    }
+  }
+}

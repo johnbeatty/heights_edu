@@ -1,0 +1,3 @@
+@mixin glob-transition($time) {
+  transition: ease-in all $time;
+}

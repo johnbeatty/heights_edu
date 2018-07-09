@@ -1,0 +1,69 @@
+// Main Subnav
+
+.hs-submenu-container {
+  display: none;
+  position: absolute;
+  left: 0;
+  width: 100%;
+  top: 100%;
+  // margin-left: -40px;
+  overflow: hidden;
+  z-index: 9999;
+}
+
+.hs-submenu-item {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  padding: 10px 40px;
+
+  h3 {
+    font-size: 1.6rem;
+    // text-transform: uppercase;
+    font-weight: lighter;
+    font-family: tablet-gothic, sans-serif;
+    line-height: 1.5rem;
+
+    i.fa {
+      color: $light;
+      float: right;
+      cursor: pointer;
+
+      @include glob-transition(0.1s);
+
+      &:hover {
+        color: $dark;
+      }
+    }
+  }
+
+  hr {
+    margin: 0.7rem 0;
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+  }
+
+  .hs-submenu-nav-container {
+    .hs-submenu-nav {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+
+      li {
+        width: 33%;
+
+        a {
+          font-size: 0.9rem;
+          text-transform: none;
+
+          &:hover {
+            background: $lighter;
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,150 @@
+<?
+/**
+ * Heights Walker Classes
+ * Contents:
+ *  - Top Level Nav
+ *  - Lower Level Nav
+ *  - Mobile Nav
+ *  - Child/Parent Navigation
+ */
+
+/**
+ * Lower Level Nav Walker
+ */
+ class Main_Walker_Nav_Menu extends Walker_Nav_Menu {
+
+     // Class properties to store parent nav item data.
+     private $curName = null;
+     private $curImg = null;
+
+     function start_el(&$output, $item, $depth=0, $args=array(), $id=0 ) {
+         // If is parent, store data in properties.
+         if(in_array('menu-item-has-children', $item->classes)) {
+             $this->curName = get_the_title( $item->object_id );
+             $this->curImg = get_the_post_thumbnail_url( $item->object_id );
+         }
+         // Display the element.
+         $output .= sprintf(
+             '<li><a href="%s">%s</a>',
+             $item->url,
+             $item->title
+         );
+     }
+
+     function end_el(&$output, $item, $depth=0, $args=Array()) {
+         $output .= '</li>';
+     }
+
+     function start_lvl(&$output, $depth=0, $args=Array()) {
+         // For first branch, add container divs with parent data.
+         $output .= sprintf(
+             '<div class="hs-submenu-container">'
+             . '<div class="hs-submenu-item">'
+             . '<h3>%s <i class="fa fa-times-circle"></i></h3>'
+             . '<hr />'
+             . '<div class="hs-submenu-nav-container columns">'
+             . '<div class="column is-one-quarter">'
+             . '<img src="%s" />'
+             . '</div>'
+             . '<div class="column">'
+             . '<ul class="hs-submenu-nav">',
+             $this->curName,
+             $this->curImg
+         );
+     }
+
+     function end_lvl(&$output, $depth=0, $args=Array()) {
+         $output .= '</div>'
+             . '</div>'
+             . '</div>'
+             . '</div>';
+     }
+ }
+
+ /**
+  * Mobile Nav Walker
+  */
+  class Mobile_Walker_Nav_Menu extends Walker_Nav_Menu {
+
+      function start_el(&$output, $item, $depth=0, $args=array(), $id=0 ) {
+          if(in_array('menu-item-has-children', $item->classes)) {
+              // Display the element.
+              $output .= sprintf(
+                  '<li class="hs-accordion-top"><a class="mobile-nav-item">%s</a>',
+                  $item->title
+              );
+          } else {
+              $output .= sprintf(
+                  '<li>%s',
+                  $item->title
+              );
+          }
+      }
+
+      function end_el(&$output, $item, $depth=0, $args=Array()) {
+          $output .= '</li>';
+      }
+
+      function start_lvl(&$output, $depth=0, $args=Array()) {
+          // For first branch, add container divs with parent data.
+          $output .= '<ul class="hs-accordion-content">';
+      }
+
+      function end_lvl(&$output, $depth=0, $args=Array()) {
+          $output .= '</ul>';
+      }
+  }
+
+/**
+ * Filter to get branch of nav menu.
+ */
+    add_filter("wp_nav_menu_objects",'my_wp_nav_menu_objects_start_in',10,2);
+
+  # filter_hook function to react on start_in argument
+    function my_wp_nav_menu_objects_start_in( $sorted_menu_items, $args ) {
+        if(isset($args->start_in)) {
+            $menu_item_parents = array();
+            foreach( $sorted_menu_items as $key => $item ) {
+                // init menu_item_parents
+                if( $item->object_id == (int)$args->start_in ) $menu_item_parents[] = $item->ID;
+
+                if( in_array($item->menu_item_parent, $menu_item_parents) ) {
+                    // part of sub-tree: keep!
+                    $menu_item_parents[] = $item->ID;
+                } else {
+                    // not part of sub-tree: away with it!
+                    unset($sorted_menu_items[$key]);
+                }
+            }
+            return $sorted_menu_items;
+        } else {
+            return $sorted_menu_items;
+        }
+    }
+
+/**
+ * Child/Parent Walker
+ */
+
+ class Child_Walker_Nav_Menu extends Walker_Nav_Menu {
+
+     function start_el(&$output, $item, $depth=0, $args=array(), $id=0 ) {
+         if(in_array('current-menu-item', $item->classes)) {
+             // Display the element.
+             $output .= sprintf(
+                 '<li class="is-active"><a>%s</a>',
+                 $item->title
+             );
+         } else {
+             $output .= sprintf(
+                 '<li><a href="%s">%s</a>',
+                 $item->url,
+                 $item->title
+             );
+         }
+     }
+
+     function end_el(&$output, $item, $depth=0, $args=Array()) {
+         $output .= '</li>';
+     }
+ }

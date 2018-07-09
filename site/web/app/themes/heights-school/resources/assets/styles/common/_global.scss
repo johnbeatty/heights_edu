@@ -1,0 +1,77 @@
+@mixin headings {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @content;
+  }
+}
+
+// Helpers
+.is-primary-bg {
+  background: $primary-bg;
+  color: #fff;
+
+  .title {
+    color: #fff;
+  }
+
+  @include headings {
+    color: #fff;
+  }
+}
+
+// Test
+.embed-container {
+  position: relative;
+  padding-bottom: 56.25%;
+  overflow: hidden;
+  max-width: 100%;
+  height: auto;
+}
+
+.embed-container iframe,
+.embed-container object,
+.embed-container embed {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.is-centered {
+  align-items: center;
+  align-content: stretch;
+  justify-content: center;
+}
+
+.is-hs-font {
+  font-family: filosofia-basic-small-caps, serif;
+}
+
+.is-flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.has-background-cover {
+  -webkit-background-size: cover;
+  -moz-background-size: cover;
+  -o-background-size: cover;
+  background-size: cover;
+
+  .hero-body.has-overlay {
+    background: rgba(0, 0, 0, 0.3);
+  }
+}
+
+.has-comp-padding {
+  padding-top: 76px;
+
+  @media screen and (max-width: 1023px) {
+    padding-top: 0;
+  }
+}

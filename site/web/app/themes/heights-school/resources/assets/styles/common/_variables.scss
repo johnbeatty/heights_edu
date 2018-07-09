@@ -1,0 +1,26 @@
+/** Colors */
+$primary:               rgb(132, 19, 19);
+$primary-bg:            #944138;
+$light:                 #afafaf;
+$lighter:               rgb(233, 233, 233);
+$dark:                  #333;
+
+/** Clears */
+$primary-clear:         rgba(103, 7, 7, 0.85);
+$dark-clear:            rgba(0, 0, 0, 0.7);
+$light-clear:           rgba(255, 255, 255, 0.95);
+
+/** Gradients */
+@mixin dark-grade() {
+  background: -moz-linear-gradient(top, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0) 100%);
+  background: -webkit-linear-gradient(top, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0) 100%);
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0) 100%);
+  filter: progid:dximagetransform.microsoft.gradient(startColorstr='#a6000000', endColorstr='#00000000', GradientType=0);
+}
+
+/** Box Model  */
+$spacer:                2rem;
+
+/** Transitions  */
+$ease:                  ease-in-out 1s;
+$ease-fast:             all 0.35s ease-in-out;
