@@ -1,0 +1,13 @@
+.hs-sticky-sidebar {
+  position: sticky;
+  position: -webkit-sticky;
+  top: 77px;
+}
+
+.is-pulled-right-desktop {
+  float: right !important;
+
+  @media only screen and (max-width: 767px) {
+    float: none !important;
+  }
+}
