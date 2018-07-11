@@ -48,12 +48,14 @@ if ( is_page() && $parent ) {
             'start_in' => $parent,
             'container' => false,
             'walker' => new Child_Walker_Nav_Menu(),
+            'depth' => 1
           ) );
         } elseif( $isParent ) {
           wp_nav_menu( array(
             'menu' => 'primary',
             'start_in' => get_the_ID(),
             'container' => false,
+            'depth' => 1
           ) );
         }
         @endphp

@@ -16,6 +16,8 @@
           @include('partials.flex.content-flex')
         @elseif (get_row_layout() == 'video_block' )
           @include('partials.flex.boxed-video')
+        @elseif (get_row_layout() == 'columns')
+          @include('partials.flex.columns-flex')
         @endif
       @endwhile
     @endif

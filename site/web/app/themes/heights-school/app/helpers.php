@@ -140,3 +140,12 @@ function display_sidebar()
     isset($display) || $display = apply_filters('sage/display_sidebar', false);
     return $display;
 }
+
+/**
+ * Cleans characters from string.
+ * @return string
+ */
+function clean($string) {
+   $string = str_replace(' ', '-', $string);
+   return preg_replace('/[^\da-z]/i', '', $string);
+}

@@ -104,6 +104,7 @@
   },
   "dependencies": {
     "bulma": "^0.5.3",
-    "jquery": "^3.3.1"
+    "jquery": "^3.3.1",
+    "waypoints": "^4.0.1"
   }
 }

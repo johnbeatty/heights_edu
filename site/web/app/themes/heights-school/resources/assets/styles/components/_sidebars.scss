@@ -2,6 +2,29 @@
   position: sticky;
   position: -webkit-sticky;
   top: 77px;
+
+  ul {
+    list-style: none;
+    margin-left: 0;
+
+    li {
+      padding: 6px;
+      border-bottom: 1px solid #33333345;
+      transition: $ease-fast;
+
+      &.is-current {
+        background: $primary-bg;
+
+        a {
+          color: #fff;
+        }
+      }
+
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+  }
 }
 
 .is-pulled-right-desktop {
@@ -10,4 +33,15 @@
   @media only screen and (max-width: 767px) {
     float: none !important;
   }
+}
+
+.hs-sections h2:first-of-type {
+  margin-top: 0;
+}
+
+.hs-anchor {
+  display: block;
+  height: 77px;
+  margin-top: -77px;
+  visibility: hidden;
 }
