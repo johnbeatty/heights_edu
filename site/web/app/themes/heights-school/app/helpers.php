@@ -149,3 +149,34 @@ function clean($string) {
    $string = str_replace(' ', '-', $string);
    return preg_replace('/[^\da-z]/i', '', $string);
 }
+
+/**
+ * Gets parent/child information from post.
+ * @return array
+ */
+ function hs_parent_info() {
+     global $post;
+     $children = get_children( array( 'post_parent' => get_the_ID() ) );
+     if( ! empty( $children ) ){
+       $isParent = True;
+     } else {
+       $isParent = False;
+     }
+
+     $parent = $post->post_parent;
+     if ( is_page() && $parent ) {
+       $isChild = True;
+       $parentUrl = get_permalink( $parent );
+       $parentTitle = get_the_title( $parent );
+     } else {
+       $isChild = False;
+   };
+     $data = array(
+         'parent' => $parent,
+         'isChild' => $isChild,
+         'isParent' => $isParent,
+         'parentUrl' => isset($parentUrl) ? $parentUrl: '',
+         'parentTitle' => isset($parentTitle) ? $parentTitle: '',
+     );
+     return $data;
+ }
