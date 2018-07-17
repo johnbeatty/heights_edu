@@ -10,6 +10,7 @@ import common from './routes/common';
 import home from './routes/home';
 import aboutUs from './routes/about';
 import templateSidebarFixed from './routes/fixedSidebar';
+import templateCourses from './routes/courses';
 
 /** Populate Router instance with DOM routes */
 const routes = new Router({
@@ -21,6 +22,8 @@ const routes = new Router({
   aboutUs,
   // Fixed Sidebar Template
   templateSidebarFixed,
+  // Browse Courses Template
+  templateCourses,
 });
 
 // Load Events

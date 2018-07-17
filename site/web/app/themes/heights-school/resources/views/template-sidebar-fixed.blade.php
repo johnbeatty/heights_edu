@@ -20,8 +20,8 @@
   @section('content-flex')
     <div class="section">
       <div class="container">
-        <div class="columns is-block-desktop">
-          <div class="column is-two-thirds is-inline-block-desktop hs-sections">
+        <div class="columns">
+          <div class="column is-two-thirds hs-sections">
             {{-- @php the_content() @endphp --}}
             @php $sections = array() @endphp
 
@@ -39,9 +39,9 @@
                 </div>
               @endwhile
             @endif
-          </div>{{-- is-three-quarters --}}
-          <div class="column is-pulled-right-desktop is-one-third hs-sticky-sidebar">
-            <div class="is-hidden-touch">
+          </div>{{-- is-two-thirds --}}
+          <div class="column is-one-third">
+            <div class="is-hidden-touch hs-sticky-sidebar">
               <h2>Sections</h2>
               <ul>
                 @foreach ($sections as $key => $value)
@@ -51,7 +51,7 @@
                 @endforeach
               </ul>
             </div>
-          </div>{{-- is-one-quarter --}}
+          </div>{{-- is-one-third --}}
         </div>{{-- columns --}}
       </div>{{-- container --}}
     </div>

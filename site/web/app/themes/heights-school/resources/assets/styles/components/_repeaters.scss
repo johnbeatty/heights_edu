@@ -1,0 +1,100 @@
+// Course Repeaters
+
+.alm-listing {
+  margin: 0 !important;
+}
+
+.alm-listing .alm-reveal {
+  li.hs-repeater-course-item {
+    padding: 0 0 10px 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin: 0 0 10px 0;
+    border-bottom: 1px solid $light-med;
+    overflow: visible;
+
+    a .required {
+      box-shadow: 1px 1px 1px rgba(0, 0, 0, 0.4);
+      font-weight: bold;
+      font-size: 0.8rem;
+      padding: 2px;
+      background: #951b1b;
+      margin-top: -26px;
+      width: 70px;
+      color: #fff;
+      text-align: center;
+    }
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .hs-repeater-course-id {
+      z-index: -1;
+      margin-right: 15px;
+      padding: 3px;
+      position: relative;
+      border-right: 1px solid $light;
+      width: 85px;
+      height: 85px;
+
+      .hs-repeater-id {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: flex-start;
+        flex-direction: column;
+        transition: $ease-faster;
+      }
+
+      span {
+        font-family: tablet-gothic, sans-serif;
+        font-weight: bold;
+        color: $medium;
+        display: block;
+        align-self: flex-end;
+        font-size: 1.4rem;
+        line-height: 1.35rem;
+        text-align: right;
+        transition: $ease-faster;
+      }
+    }
+
+    a:hover .hs-repeater-course-id .hs-repeater-id {
+      background: $light;
+
+      & span {
+        color: #fff;
+      }
+    }
+
+    .hs-repeater-course-info {
+      .department {
+        color: $medium;
+      }
+
+      h2 {
+        margin: 0;
+        font-weight: bolder;
+        font-size: 1.5rem;
+      }
+
+      .required,
+      .ap {
+        font-weight: bold;
+        font-size: $hs-small;
+      }
+    }
+  }
+}
+
+.hs-course-form {
+  input {
+    margin-bottom: 15px;
+  }
+
+  .button {
+    margin: 15px 0;
+  }
+}

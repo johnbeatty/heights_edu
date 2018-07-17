@@ -3,7 +3,11 @@
 .hs-sticky-sidebar {
   position: sticky;
   position: -webkit-sticky;
-  top: 77px;
+  top: 99px;
+
+  @media only screen and (max-width: 768px) {
+    position: inherit;
+  }
 
   ul {
     list-style: none;
@@ -29,14 +33,6 @@
   }
 }
 
-.is-pulled-right-desktop {
-  float: right !important;
-
-  @media only screen and (max-width: 767px) {
-    float: none !important;
-  }
-}
-
 .hs-sections h2:first-of-type {
   margin-top: 0;
 }
@@ -46,13 +42,18 @@
   height: 77px;
   margin-top: -77px;
   visibility: hidden;
+
+  @media only screen and (max-width: 768px) {
+    margin-top: 0;
+    height: 0;
+  }
 }
 
 // Fixed Card
 
 .hs-fixed-card {
   position: sticky;
-  top: 77px;
+  top: 99px;
   margin-top: -215px;
 
   .hs-fixed-card-content {
@@ -93,6 +94,19 @@
 
       li:last-child {
         border-bottom: none;
+      }
+    }
+  }
+
+  @media only screen and (max-width: 768px) {
+    position: inherit;
+    margin-top: -30px;
+
+    .hs-fixed-card-content {
+      box-shadow: none;
+
+      ul {
+        padding: 0;
       }
     }
   }

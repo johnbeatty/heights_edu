@@ -14,6 +14,10 @@
   background: $primary-bg;
   color: #fff;
 
+  & a {
+    color: #fff;
+  }
+
   .title {
     color: #fff;
   }
@@ -21,6 +25,26 @@
   @include headings {
     color: #fff;
   }
+}
+
+.hs-row-reverse {
+  flex-direction: row-reverse !important;
+}
+
+.hs-column-reverse {
+  flex-direction: column-reverse !important;
+}
+
+.is-pulled-right-desktop {
+  float: right !important;
+
+  @media only screen and (max-width: 767px) {
+    float: none !important;
+  }
+}
+
+.has-text-green {
+  color: $hs-green !important;
 }
 
 // Test

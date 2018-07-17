@@ -23,29 +23,28 @@
 
   @section('content-flex')
     @component('partials.bulma.section-container-columns', [
-      'columns_class' => 'is-block-desktop',
+      'columns_class' => 'hs-row-reverse',
     ])
       @slot('content')
-        <div class="column is-inline-block-desktop is-two-thirds hs-sections">
-          <span class='hs-anchor' id='course-description'></span>
-          <h2>About this Course</h2>
-          @php the_field('description') @endphp
-          <span class='hs-anchor' id='course-objectives'></span>
-          <h2>Course Objectives</h2>
-          @php print_r( hs_get_course_info() ) @endphp
-          @php the_field('objectives') @endphp
-          <span class='hs-anchor' id='course-textbooks'></span>
-          <h2>Textbooks</h2>
-          @php the_field('textbooks') @endphp
-        </div>{{-- is-two-thirds --}}
         @component('partials.components.card-fixed', [
           'col_class' => 'is-one-third',
           'title' => get_the_title()
         ])
           @slot('card_content')
-            @php hs_render_course_info( hs_get_course_info(), null, null, 'is-hidden-touch' ) @endphp
+            @php hs_render_course_info( hs_get_course_info(), null, null, 'is-hidden-tablet-only' ) @endphp
           @endslot
         @endcomponent
+        <div class="column is-two-thirds hs-sections">
+          <span class='hs-anchor' id='course-description'></span>
+          <h2>About this Course</h2>
+          @php the_field('description') @endphp
+          <span class='hs-anchor' id='course-objectives'></span>
+          <h2>Course Objectives</h2>
+          @php the_field('objectives') @endphp
+          <span class='hs-anchor' id='course-textbooks'></span>
+          <h2>Textbooks</h2>
+          @php the_field('textbooks') @endphp
+        </div>{{-- is-two-thirds --}}
       @endslot
     @endcomponent
   @endsection

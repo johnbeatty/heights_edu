@@ -2,21 +2,20 @@
 $primary:               rgb(132, 19, 19);
 $primary-bg:            #944138;
 $light:                 #afafaf;
+$light-med:             #d8d8d8;
 $lighter:               rgb(233, 233, 233);
+$medium:                #888;
+$medium-dark:           #555;
 $dark:                  #333;
+$hs-green:              #158e3f;
 
 /** Clears */
 $primary-clear:         rgba(103, 7, 7, 0.85);
 $dark-clear:            rgba(0, 0, 0, 0.7);
 $light-clear:           rgba(255, 255, 255, 0.95);
 
-/** Gradients */
-@mixin dark-grade() {
-  background: -moz-linear-gradient(top, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0) 100%);
-  background: -webkit-linear-gradient(top, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0) 100%);
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0) 100%);
-  filter: progid:dximagetransform.microsoft.gradient(startColorstr='#a6000000', endColorstr='#00000000', GradientType=0);
-}
+/** Typography */
+$hs-small:              0.8rem;
 
 /** Box Model  */
 $spacer:                2rem;
@@ -24,3 +23,4 @@ $spacer:                2rem;
 /** Transitions  */
 $ease:                  ease-in-out 1s;
 $ease-fast:             all 0.35s ease-in-out;
+$ease-faster:           all 0.2s ease-in-out;
