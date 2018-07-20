@@ -1,0 +1,127 @@
+$hs-table-break: 568px;
+
+#hs-coach-tab {
+  display: none;
+
+  @media screen and (max-width: 768px) {
+    display: inherit;
+  }
+}
+
+.hs-sports-year-selector {
+  margin: 1.25em 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+
+  .hs-sports-record-container {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    text-align: right;
+
+    #hs-sports-record {
+      font-weight: bold;
+      line-height: 1.5rem;
+      font-size: 1.8rem;
+    }
+  }
+}
+
+.hs-sport-table {
+  .hs-sport-table-row {
+    display: flex;
+    flex-direction: row;
+    padding-right: 1em;
+
+    @media screen and (max-width: $hs-table-break) {
+      flex-direction: column;
+      padding: 0.75rem 1rem;
+    }
+
+    &.hs-sport-table-headers {
+      background: $primary-bg;
+      color: #fff;
+      font-weight: bold;
+
+      @media screen and (max-width: $hs-table-break) {
+        display: none;
+      }
+    }
+
+    &:nth-child(even) {
+      background: $lighter;
+    }
+
+    &:nth-child(odd) {
+      @media screen and (max-width: $hs-table-break) {
+        border-right: 1px solid $lighter;
+        border-left: 1px solid $lighter;
+      }
+    }
+
+    .hs-sport-cell {
+      padding: 0.5rem 1em 0.5rem 0;
+      margin-right: 1em;
+      border-right: 1px solid $light;
+
+      @media screen and (max-width: $hs-table-break) {
+        width: 100% !important;
+        margin: 0 !important;
+        border: none !important;
+        text-align: center;
+      }
+
+      &:first-child {
+        padding-left: 1em;
+      }
+
+      &:last-child {
+        padding-right: 0;
+        margin-right: 0;
+        border-right: none;
+      }
+
+      .hs-sport-badge {
+        background: $light;
+        font-weight: bold;
+        color: #fff;
+        padding: 4px;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        text-align: center;
+        margin-top: 0.75rem;
+
+        &.win {
+          background: $primary-bg;
+        }
+
+        &.loss {
+          background: $blue;
+        }
+
+        &.tie {
+          background: $yellow;
+          color: $dark;
+        }
+      }
+    }
+
+    .hs-sport-cell:nth-child(1) {
+      width: 30%;
+    }
+
+    .hs-sport-cell:nth-child(2) {
+      width: 25%;
+    }
+
+    .hs-sport-cell:nth-child(3) {
+      width: 15%;
+    }
+
+    .hs-sport-cell:nth-child(4) {
+      width: 30%;
+    }
+  }
+}
