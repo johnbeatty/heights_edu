@@ -1,13 +1,37 @@
-@if ( have_rows( 'column' ) )
-  <div class="section">
+@php
+  $colClass = get_sub_field('column_size');
+  if( get_sub_field('heights_red') ){
+    $red = 'is-primary-bg';
+  } else {
+    $red = null;
+  }
+  $i = 0;
+@endphp
+
+@if ( have_rows( 'column_content' ) )
+  <div class="section {{ $red }}">
     <div class="container">
-      <div class="columns">
-        @while ( have_rows('column') ) @php the_row() @endphp
-          <div class="column has-text-centered">
-            <i class="fa {{ get_sub_field('icon') }}"></i>
-            <div>
-              {{ get_sub_field('content') }}
-            </div>
+      <div class="columns is-centered">
+        @while ( have_rows('column_content') ) @php the_row() @endphp
+          @php
+            if( $i != 0 ){
+              $colClass = '';
+            }
+            $content = get_sub_field('content_type');
+          @endphp
+          <div class="column {{ $colClass }}">
+            @if ($content == 'text')
+              <div class="content">
+                @php the_sub_field('text') @endphp
+              </div>
+            @elseif ($content == 'video')
+              <div class="embed-container">
+                <iframe src="{{ get_sub_field('video') }}" width="640" height="360" frameborder="0" allowfullscreen></iframe>
+              </div>
+            @elseif ($content == 'image')
+              <img src="{{ get_sub_field('image') }}" class="has-shadow-1" />
+            @endif
+            @php $i++ @endphp
           </div>
         @endwhile
       </div>

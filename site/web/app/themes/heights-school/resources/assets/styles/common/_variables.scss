@@ -12,15 +12,22 @@ $hs-green:              #158e3f;
 /** Clears */
 $primary-clear:         rgba(103, 7, 7, 0.85);
 $dark-clear:            rgba(0, 0, 0, 0.7);
+$medium-clear:          rgba(0, 0, 0, 0.25);
 $light-clear:           rgba(255, 255, 255, 0.95);
 
 /** Typography */
 $hs-small:              0.8rem;
 
-/** Box Model  */
+/** Box Model */
 $spacer:                2rem;
 
-/** Transitions  */
+/** Shadows */
+$shadow-1:
+  0 16px 24px 2px rgba(0, 0, 0, 0.14),
+  0 6px 30px 5px rgba(0, 0, 0, 0.12),
+  0 8px 10px -5px rgba(0, 0, 0, 0.4);
+
+/** Transitions */
 $ease:                  ease-in-out 1s;
 $ease-fast:             all 0.35s ease-in-out;
 $ease-faster:           all 0.2s ease-in-out;

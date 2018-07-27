@@ -74,7 +74,7 @@
       $args = Array(
         'menu' => 'primary',
         'echo' => false,
-        'depth'=>0,
+        'depth'=>2,
         'walker'=> new Mobile_Walker_Nav_Menu()
       );
       print ( wp_nav_menu( $args ) );

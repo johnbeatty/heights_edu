@@ -8,6 +8,10 @@ $hs-table-break: 568px;
   }
 }
 
+.hs-sports-roster {
+  overflow-x: scroll;
+}
+
 .hs-sports-year-selector {
   margin: 1.25em 0;
   display: flex;
@@ -122,6 +126,112 @@ $hs-table-break: 568px;
 
     .hs-sport-cell:nth-child(4) {
       width: 30%;
+    }
+  }
+}
+
+.hs-sports-coach-container {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+
+  .hs-coach-name {
+    width: 100%;
+    text-align: left;
+    font-weight: bold;
+  }
+
+  ul {
+    width: 100%;
+    margin-top: 0.5rem;
+
+    li {
+      padding: 5px 0;
+      color: #333;
+      border-bottom: 1px solid #ebebeb;
+      text-align: left;
+
+      i {
+        width: 30px;
+      }
+    }
+  }
+}
+
+// Sports Template
+
+.hs-sports-cards-container {
+  opacity: 1;
+  transition: opacity 0.3s ease-in;
+  height: auto;
+
+  &.inactive {
+    opacity: 0;
+    height: 0;
+    overflow: hidden;
+    transition: none;
+  }
+}
+
+.hs-sports-card {
+  margin-bottom: 2rem;
+
+  .hs-card-title-container {
+    display: flex;
+    position: relative;
+    height: 280px;
+    align-items: flex-end;
+    box-shadow: $shadow-1;
+
+    h2 {
+      padding: 0.5rem 0.75rem;
+      top: 0;
+      left: 0;
+      position: absolute;
+      background: $primary-clear;
+      z-index: 1;
+      color: #fff;
+      font-weight: bold;
+      font-size: 1.15rem;
+    }
+
+    .hs-card-list {
+      min-width: 150px;
+      padding: 1em;
+      position: absolute;
+      right: 0;
+      height: 100%;
+      background: $primary-clear;
+
+      @media only screen and (max-width: 768px) {
+        bottom: 0;
+        height: auto;
+        width: 100%;
+      }
+
+      ul {
+        margin: 0;
+
+        @media only screen and (max-width: 768px) {
+          display: flex;
+          flex-wrap: wrap;
+        }
+
+        a {
+          display: block;
+          list-style: none;
+          margin: 0;
+          padding: 5px;
+          color: #fff;
+          text-align: right;
+          transition: $ease-faster;
+
+          &:hover {
+            background: $light-clear;
+            color: $primary;
+          }
+        }
+      }
     }
   }
 }

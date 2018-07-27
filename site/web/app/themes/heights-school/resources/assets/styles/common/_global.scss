@@ -14,6 +14,10 @@
 }
 
 // Helpers
+.has-shadow-1 {
+  box-shadow: $shadow-1;
+}
+
 .is-primary-bg {
   background: $primary-bg;
   color: #fff;
@@ -29,6 +33,10 @@
   @include headings {
     color: #fff;
   }
+}
+
+.is-wrap {
+  flex-wrap: wrap;
 }
 
 // Haha, funny class name!
@@ -63,6 +71,7 @@
   overflow: hidden;
   max-width: 100%;
   height: auto;
+  box-shadow: $shadow-1;
 }
 
 .embed-container iframe,
@@ -95,10 +104,13 @@
   -moz-background-size: cover;
   -o-background-size: cover;
   background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-color: $primary-bg;
+}
 
-  .hero-body.has-overlay {
-    background: rgba(0, 0, 0, 0.3);
-  }
+.has-overlay {
+  background: rgba(0, 0, 0, 0.3);
 }
 
 .has-comp-padding {
