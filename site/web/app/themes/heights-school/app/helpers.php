@@ -158,6 +158,16 @@ function clean($string) {
      global $post;
      $children = get_children( array( 'post_parent' => get_the_ID() ) );
      if( ! empty( $children ) ){
+         $hasPageChildren = False;
+         foreach( $children as $child ) {
+             if( $child->post_type == 'page' ) {
+                 $hasPageChildren = True;
+             }
+         }
+     } else {
+         $hasPageChildren = False;
+     }
+     if( $hasPageChildren ){
        $isParent = True;
      } else {
        $isParent = False;

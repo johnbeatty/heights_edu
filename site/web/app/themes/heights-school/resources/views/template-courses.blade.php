@@ -1,5 +1,5 @@
 {{--
-  Template Name: Course Catalog
+  Template Name: [Browse] Course Catalog
 --}}
 
 @extends('layouts.flex')

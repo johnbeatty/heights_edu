@@ -11,7 +11,7 @@
 @if ( have_rows( 'column_content' ) )
   <div class="section {{ $red }}">
     <div class="container">
-      <div class="columns is-centered">
+      <div class="columns">
         @while ( have_rows('column_content') ) @php the_row() @endphp
           @php
             if( $i != 0 ){

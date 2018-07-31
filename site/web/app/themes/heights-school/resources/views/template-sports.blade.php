@@ -1,5 +1,5 @@
 {{--
-  Template Name: Sports Directory
+  Template Name: [Browse] Sports Directory
 --}}
 
 @extends('layouts.flex')

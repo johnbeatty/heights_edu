@@ -1,5 +1,5 @@
 <section
-  class="hero is-primary is-medium has-background-cover has-overlay has-comp-padding is-bold"
+  class="hero is-primary is-medium has-background-cover has-comp-padding is-bold"
   style="background-image:url({{wp_get_attachment_url(get_post_thumbnail_id(get_the_ID()))}})">
   <div class="hero-body has-overlay">
     <div class="container">

@@ -14,22 +14,13 @@
       'subheading' => get_field('description'),
     ])
     @slot('postHeading')
-      <div class="hs-date-times">
-        <div class="hs-date-time has-text-white">
-          <div class="day">
-            <span>JUN</span>
-            <span>25</span>
-          </div>
-          <span class="time">6:00pm</span>
-        </div>
-        <div class="hs-date-time has-text-white">
-          <div class="day">
-            <span>JUN</span>
-            <span>26</span>
-          </div>
-          <span class="time">4:30pm</span>
-        </div>
-      </div>
+      @if (have_rows('show_times'))
+        @php $times = array() @endphp
+        @while (have_rows('show_times')) @php the_row() @endphp
+          @php array_push($times, get_sub_field('date')) @endphp
+        @endwhile
+        @include('partials.components.part-datetime', ['datetimes' => $times])
+      @endif
       @php
         $ticket = get_field('tickets');
         if( $ticket['activate'] ){
