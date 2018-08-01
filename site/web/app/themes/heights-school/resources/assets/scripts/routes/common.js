@@ -103,6 +103,25 @@ export default {
       });
     }
 
+    // For Content Accordion
+    function hs_accordion( $ ) {
+      $('.hs-accordion-head').click( function() {
+        var el = $(this);
+        if( ! el.hasClass('open') ) {
+          el.addClass('open');
+          el.siblings('.hs-accordion-body').each( function() {
+            $(this).addClass('open');
+          });
+        } else {
+          el.removeClass('open');
+          el.siblings('.hs-accordion-body').each(function() {
+            $(this).removeClass('open');
+          })
+        }
+      })
+    }
+
+    hs_accordion( jQuery );
     mb_accordion( jQuery );
     nav_hover( jQuery );
     nav_quit( jQuery );

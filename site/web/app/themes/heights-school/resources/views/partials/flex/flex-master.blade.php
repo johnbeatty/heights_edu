@@ -1,11 +1,13 @@
 @if ( have_rows( 'page_content' ) )
   @while ( have_rows( 'page_content' ) ) @php the_row() @endphp
     @if (get_row_layout() == 'text' )
-      @include('partials.flex.content-flex')
+      @include('partials.flex.flex-content')
     @elseif (get_row_layout() == 'video_block' )
-      @include('partials.flex.boxed-video')
+      @include('partials.flex.flex-video')
     @elseif (get_row_layout() == 'columns')
-      @include('partials.flex.columns-flex')
+      @include('partials.flex.flex-columns')
+    @elseif (get_row_layout() == 'hero')
+      @include('partials.flex.flex-hero')
     @endif
   @endwhile
 @endif

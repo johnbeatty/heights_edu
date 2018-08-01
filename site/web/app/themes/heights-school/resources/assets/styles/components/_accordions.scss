@@ -1,0 +1,51 @@
+$hs-accordion-padding:        1rem 0.5rem;
+$transition-speed:            0.3s ease-in-out;
+
+.hs-accordion-head {
+  padding: $hs-accordion-padding;
+  display: flex;
+  font-size: 1.2rem;
+  border-bottom: 2px solid $light;
+  color: #fff;
+  background: $primary-bg;
+  transition: background $transition-speed;
+
+  span {
+    flex-grow: 1;
+  }
+
+  i {
+    text-align: center;
+    height: 20px;
+    width: 20px;
+    margin: 4px 4px 0 0;
+    transition: transform $transition-speed;
+  }
+
+  &.open i {
+    transform: rotate(180deg);
+  }
+
+  &:hover {
+    background: $primary;
+    cursor: pointer;
+  }
+}
+
+.hs-accordion-body {
+  background: $lighter;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(0, 1, 0, 1), padding 0.5s cubic-bezier(0, 1, 0, 1);
+
+  &.open {
+    max-height: 999px;
+    transition: max-height 1s ease-in-out, padding 1s ease-in-out;
+    padding-top: 0.5rem;
+    padding-bottom: 1rem;
+  }
+
+  p {
+    padding: $hs-accordion-padding;
+  }
+}
