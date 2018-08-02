@@ -8,6 +8,8 @@
       @include('partials.flex.flex-columns')
     @elseif (get_row_layout() == 'hero')
       @include('partials.flex.flex-hero')
+    @elseif (get_row_layout() == 'blockquote')
+      @include('partials.flex.flex-hero-quote')
     @endif
   @endwhile
 @endif

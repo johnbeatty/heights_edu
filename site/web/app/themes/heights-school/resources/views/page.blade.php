@@ -22,7 +22,7 @@
           </div>{{-- is-two-thirds --}}
           <div class="column is-one-third">
             @if (get_field('sidebar'))
-              <div class="hs-sticky-sidebar">
+              <div class="hs-dynamic-sidebar">
                   @php
                   foreach( get_field('sidebar') as $sidebar ) {
                     dynamic_sidebar($sidebar);

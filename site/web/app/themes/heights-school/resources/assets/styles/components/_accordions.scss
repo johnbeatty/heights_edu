@@ -5,7 +5,6 @@ $transition-speed:            0.3s ease-in-out;
   padding: $hs-accordion-padding;
   display: flex;
   font-size: 1.2rem;
-  border-bottom: 2px solid $light;
   color: #fff;
   background: $primary-bg;
   transition: background $transition-speed;
@@ -33,14 +32,14 @@ $transition-speed:            0.3s ease-in-out;
 }
 
 .hs-accordion-body {
-  background: $lighter;
+  border-bottom: 2px solid $light;
   max-height: 0;
   overflow: hidden;
   transition: max-height 0.5s cubic-bezier(0, 1, 0, 1), padding 0.5s cubic-bezier(0, 1, 0, 1);
 
   &.open {
     max-height: 999px;
-    transition: max-height 1s ease-in-out, padding 1s ease-in-out;
+    transition: max-height 0.75s ease-in-out, padding 0.75s ease-in-out;
     padding-top: 0.5rem;
     padding-bottom: 1rem;
   }

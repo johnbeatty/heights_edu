@@ -55,3 +55,33 @@
     box-shadow: $shadow-1;
   }
 }
+
+// Large Blockquotes
+.hs-blockquote {
+  font-size: 2em;
+  margin: 0.25em auto 0 auto;
+  padding: 0.35em 40px;
+  position: relative;
+  text-align: left;
+  font-family: filosofia, serif;
+  font-style: italic;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+
+  &::before {
+    content: "\201C";
+    font-size: 5rem;
+    display: block;
+    float: left;
+    position: absolute;
+    padding-left: 10px;
+    top: -10px;
+    left: -20px;
+  }
+}
+
+.hs-blockquote-cite {
+  font-family: filosofia-basic-small-caps, serif;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+  text-align: left;
+  padding: 10px 40px;
+}
