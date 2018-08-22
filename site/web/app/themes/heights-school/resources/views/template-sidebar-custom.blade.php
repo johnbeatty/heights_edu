@@ -24,8 +24,10 @@
           <div class="column is-two-thirds">
             @php the_content() @endphp
           </div>{{-- is-two-thirds --}}
-          <div class="column is-one-third">
-            <h2>One Third Column</h2>
+          <div class="column is-one-third is-sidebar">
+            @include('partials.components.sidebar', [
+              'sidebars' => get_field('sidebar'),
+            ])
           </div>{{-- is-one-third --}}
         </div>{{-- columns --}}
       </div>{{-- container --}}

@@ -83,7 +83,8 @@ add_action('widgets_init', function () {
     $sidebars = [
         'about' => 'About',
         'admissions' => 'Admissions',
-        'athletics' => 'Athletics'
+        'athletics' => 'Athletics',
+        'explore' => 'Explore'
     ];
     foreach( $sidebars as $id => $name) {
         register_sidebar([
@@ -96,6 +97,14 @@ add_action('widgets_init', function () {
         'id'            => 'sidebar-footer'
     ] + $config);
 });
+
+/**
+ * Register additional image sizes
+ */
+add_action( 'after_setup_theme', function() {
+    add_image_size( '16-9', 1600, 900, true );
+});
+
 
 /**
  * Updates the `$post` variable on each iteration of the loop.

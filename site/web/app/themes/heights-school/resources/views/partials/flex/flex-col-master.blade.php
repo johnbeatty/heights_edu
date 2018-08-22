@@ -6,6 +6,8 @@
       @include('partials.flex.flex-col-accordion')
     @elseif (get_row_layout() == 'hero')
       @include('partials.flex.flex-col-hero')
+    @elseif (get_row_layout() == 'image_gallery')
+      @include('partials.flex.flex-col-image-gallery')
     @endif
   @endwhile
 @endif

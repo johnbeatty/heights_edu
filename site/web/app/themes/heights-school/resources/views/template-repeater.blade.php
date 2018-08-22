@@ -19,7 +19,10 @@
   @section('content-flex')
     @component('partials.bulma.section-container-columns')
       @slot('content')
-        <div class="column is-3">
+        <div class="is-sidebar column is-3">
+          @include('partials.components.sidebar', [
+            'sidebars' => get_field('repeater_sidebar'),
+          ])
           @php the_field('sidebar_content') @endphp
         </div>
         <div class="column is-9">

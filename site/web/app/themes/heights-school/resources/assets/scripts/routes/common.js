@@ -121,6 +121,28 @@ export default {
       })
     }
 
+    // For Image Modal
+    function hs_image_modal( $ ) {
+      function open_modal( modal ) {
+        modal.addClass('is-active');
+      }
+      function close_modal( child ) {
+        var el = $(child).parent('.modal');
+        el.removeClass('is-active');
+      }
+      $( '.hs-modal-image' ).click( function() {
+        var target = $(this).siblings( '.modal' );
+        open_modal( target );
+      })
+      $( '.modal-background' ).click( function() {
+        close_modal( this );
+      })
+      $( '.modal-close' ).click( function() {
+        close_modal( this );
+      })
+    }
+
+    hs_image_modal( jQuery );
     hs_accordion( jQuery );
     mb_accordion( jQuery );
     nav_hover( jQuery );
