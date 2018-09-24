@@ -5,7 +5,7 @@
     @php do_action('get_header') @endphp
     @include('partials.header')
     <div class="wrap" role="document">
-      <section class="has-comp-padding">
+      <section class="section has-comp-padding">
         <div class="columns">
 
           <div class="column is-one-quarter">

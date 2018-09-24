@@ -1,8 +1,10 @@
 // Sectioned Content
 
-.is-sidebar ul {
-  list-style: none;
-  margin: 0;
+.is-sidebar {
+  ul {
+    list-style: none;
+    margin: 0;
+  }
 }
 
 .hs-sticky-sidebar {
@@ -91,6 +93,7 @@
         span:last-child {
           flex-grow: 1;
           text-align: right;
+          width: 100px;
         }
       }
 

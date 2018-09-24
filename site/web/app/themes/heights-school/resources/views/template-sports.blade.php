@@ -107,6 +107,11 @@
             </div>
           @endif
         </div>
+        <div class="column is-one-third">
+          @include('partials.components.sidebar', [
+            'sidebars' => ['athletics'],
+          ])
+        </div>
       @endslot
     @endcomponent
   @endsection

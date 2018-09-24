@@ -148,3 +148,29 @@
          $output .= '</li>';
      }
  }
+
+ /**
+  * A Walker for displaying menu items as cards.
+  */
+ class Child_Walker_Card_Menu extends Walker_Nav_Menu {
+
+     function start_el(&$output, $item, $depth=0, $args=array(), $id=0 ) {
+         $payload = '<div class="column is-3-fullhd is-4-desktop is-4-tablet is-12-mobile hs-menu-card">';
+         $payload .= '<a href="%s"><div class="%s" style="background-image: url(%s)"></div></a>';
+         $payload .= '<div class="hs-menu-card-info"><a href="%s"><h2 class="is-marginless">%s</h2><hr /></a><p class="%s">%s</p></div>';
+         $output .= sprintf(
+             $payload,
+             $item->url,
+             'hs-menu-card-image has-background-cover',
+             get_the_post_thumbnail_url( $item->object_id, 'medium' ),
+             $item->url,
+             $item->title,
+             'hs-menu-card-description',
+             get_the_excerpt( $item->object_id )
+         );
+     }
+
+     function end_el(&$output, $item, $depth=0, $args=Array()) {
+         $output .= '</div>';
+     }
+ }

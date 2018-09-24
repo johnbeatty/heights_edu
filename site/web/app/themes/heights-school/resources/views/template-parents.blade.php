@@ -1,5 +1,5 @@
 {{--
-  Template Name: Parents Page
+  Template Name: [Page] Parents Page
 --}}
 
 @extends('layouts.parents')

@@ -1,5 +1,5 @@
 {{--
-  Template Name: Sectioned Content with Hero
+  Template Name: [Flex] Sectioned Content with Hero
 --}}
 
 @extends('layouts.flex')
@@ -12,7 +12,7 @@
   @section('hero')
     @include('partials.components.title-hero',[
       'crumb' => ['url' => $parentData['parentUrl'], 'title' => $parentData['parentTitle']],
-      'subheading' => 'This is the subheading.',
+      'subheading' => get_field('subheading'),
     ])
     @include('partials.components.nav-tabs-menu', ['parentData' => $parentData])
   @endsection

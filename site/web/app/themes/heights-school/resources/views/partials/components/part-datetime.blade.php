@@ -19,7 +19,7 @@
 @isset($datetime)
   <div class="hs-date-times">
     @php $datetime = strtotime($datetime) @endphp
-    @if ( $datetime < strtotime('now') )
+    @if ( $datetime > strtotime('now') )
       <div class="hs-date-time has-text-white">
         <div class="day">
           <span>{{ date('M', $datetime) }}</span>

@@ -15,14 +15,10 @@
             @include('partials.flex.flex-col-master')
           </div>{{-- is-two-thirds --}}
           <div class="column is-one-third">
-            @php print_r( get_field('sidebar' )) @endphp
             @if ( ! empty(get_field('sidebar')) )
-              @php print_r( get_field('sidebar' ) ) @endphp
-              @foreach ( get_field('sidebar') as $sidebar )
-                @include( 'partials.components.sidebar', [
-                  'id' => $sidebar,
-                  ] )
-              @endforeach
+              @include( 'partials.components.sidebar', [
+                'sidebars' => get_field('sidebar'),
+                ] )
             @endif
           </div>{{-- is-one-third --}}
         </div>{{-- columns --}}

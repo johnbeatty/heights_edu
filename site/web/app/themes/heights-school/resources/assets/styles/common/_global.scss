@@ -90,13 +90,33 @@
   justify-content: center;
 }
 
+.is-full-width {
+  width: 100%;
+}
+
 .is-hs-font {
   font-family: filosofia-basic-small-caps, serif;
+}
+
+.is-italic {
+  font-style: italic !important;
 }
 
 .is-flex-column {
   display: flex;
   flex-direction: column;
+}
+
+.is-flex-column-mobile {
+  @media screen and (max-width: 768px) {
+    flex-direction: column;
+  }
+}
+
+.is-marginless-mobile {
+  @media screen and (max-width: 768px) {
+    margin: 0 !important;
+  }
 }
 
 .has-background-cover {
@@ -119,4 +139,12 @@
   @media screen and (max-width: 1023px) {
     padding-top: 0;
   }
+}
+
+.m-b-1 {
+  margin-bottom: 1rem !important;
+}
+
+.m-l-1 {
+  margin-left: 1rem !important;
 }

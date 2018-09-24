@@ -98,6 +98,32 @@
 
 // Mobile Navbar
 
+.hs-mobile-searchbox {
+  background: $lighter;
+  align-items: center;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s cubic-bezier(0, 1, 0, 1);
+
+  &.is-active {
+    max-height: 50px;
+    transition: max-height 0.5s ease-in-out;
+  }
+
+  input {
+    margin: 0.5rem;
+    flex-grow: 1;
+    font-size: 1.25rem;
+  }
+
+  i.fa-arrow-right {
+    padding: 0.5rem;
+    margin-right: 0.5rem;
+    color: $white;
+    background: $success;
+  }
+}
+
 .hs-mobile-nav-trigger {
   z-index: 999;
   height: 70px;
@@ -120,6 +146,73 @@
 
   i.fa {
     font-size: 2rem;
+  }
+}
+
+.hs-expand-icon {
+  position: relative;
+}
+
+.hs-expandable-box, {
+  min-width: 120px;
+  position: absolute;
+  max-height: 0;
+  color: $dark;
+  background: $white;
+  right: 0;
+  font-family: 'tablet-gothic', sans-serif;
+  font-weight: 200;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  margin-top: 2px;
+  box-shadow: none;
+  border-radius: 2px;
+  transition: max-height 0.3s cubic-bezier(0, 1, 0, 1), box-shadow 0.5s ease-in-out;
+  z-index: 10;
+
+  &.is-active {
+    max-height: 300px;
+    transition: max-height 0.5s ease-in-out, box-shadow 0.3s ease-in-out;
+    box-shadow: $shadow-1;
+  }
+
+  input {
+    font-size: 1rem;
+    margin: 0.5rem;
+    min-width: 320px;
+  }
+
+  i.fa-arrow-right {
+    font-size: 1.25rem;
+    margin: 0.5rem 0.5rem 0.5rem 0;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    color: $white;
+    background: $success;
+    width: 24px;
+
+    &:hover {
+      background: #20a04d;
+    }
+  }
+
+  li {
+    padding: 0.35rem 0.75rem;
+
+    &:hover {
+      background: $lighter;
+    }
+
+    &:first-child {
+      margin-top: 0.5rem;
+    }
+
+    &:last-child {
+      margin-bottom: 0.5rem;
+    }
   }
 }
 
@@ -217,6 +310,12 @@
     overscroll-behavior: none;
     background: $primary-bg;
     flex-grow: 1;
+    position: relative;
+
+    ul.menu {
+      position: absolute;
+      max-height: 100%;
+    }
 
     ul > li {
       display: inline-block;

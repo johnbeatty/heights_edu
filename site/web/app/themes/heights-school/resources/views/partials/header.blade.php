@@ -17,8 +17,19 @@
         <a class="hs-top-link">Parents</a>
         <a class="hs-top-link">Alumni</a>
         <a class="hs-top-link">Forum</a>
-        <i class="fa fa-calendar-alt"></i>
-        <i class="fa fa-search"></i>
+        <i class="fa fa-calendar-alt hs-expand-icon">
+          <ul class="hs-expandable-box">
+            <li>School Calendar</li>
+            <li>Sports Calendar</li>
+            <li>Parents Calendar</li>
+          </ul>
+        </i>
+        <i class="fa fa-search hs-expand-icon">
+          <div class="hs-expandable-box is-flex">
+            <input />
+            <i class="fa fa-arrow-right"></i>
+          </div>
+        </i>
       </div>{{-- .container --}}
     </nav>{{-- .hs-top-nav --}}
 
@@ -58,15 +69,33 @@
       <hr />
       <div class="hs-mobile-nav-inner">
         <div class="hs-nav-item">
-          <i class="fa fa-search"></i>
+          <i class="fa fa-search" id="hs-mobile-search-icon">
+          </i>
         </div>
         <div class="hs-nav-item">
-          <i class="fa fa-home"></i>
+          <i class="fa fa-home hs-expand-icon">
+            <ul class="hs-expandable-box">
+              <li>Home</li>
+              <li>Alumni</li>
+              <li>Parents</li>
+              <li>Forum</li>
+            </ul>
+          </i>
         </div>
         <div class="hs-nav-item">
-          <i class="fa fa-calendar-alt"></i>
+          <i class="fa fa-calendar-alt hs-expand-icon">
+            <ul class="hs-expandable-box">
+              <li>School Calendar</li>
+              <li>Sports Calendar</li>
+              <li>Parents Calendar</li>
+            </ul>
+          </i>
         </div>
       </div>{{-- .hs-mobile-nav-inner --}}
+      <div class="hs-mobile-searchbox is-flex">
+        <input />
+        <i class="fa fa-arrow-right"></i>
+      </div>
     </div>
     <nav class="hs-mobile-nav-list">
     @php

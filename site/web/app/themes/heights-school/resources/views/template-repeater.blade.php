@@ -19,18 +19,18 @@
   @section('content-flex')
     @component('partials.bulma.section-container-columns')
       @slot('content')
-        <div class="is-sidebar column is-3">
-          @include('partials.components.sidebar', [
-            'sidebars' => get_field('repeater_sidebar'),
-          ])
-          @php the_field('sidebar_content') @endphp
-        </div>
         <div class="column is-9">
           @php
             $alm_shortcode = get_field('alm_shortcode');
             echo do_shortcode($alm_shortcode);
           @endphp
-        </div>{{-- is-three-quarters --}}
+        </div>{{-- is-9s --}}
+        <div class="is-sidebar column is-3">
+          @include('partials.components.sidebar', [
+            'sidebars' => get_field('repeater_sidebar'),
+          ])
+          @php the_field('sidebar_content') @endphp
+        </div>{{-- is-3 --}}
       @endslot
     @endcomponent
   @endsection

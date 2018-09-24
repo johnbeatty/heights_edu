@@ -5,9 +5,8 @@ $transition-speed:            0.3s ease-in-out;
   padding: $hs-accordion-padding;
   display: flex;
   font-size: 1.2rem;
-  color: #fff;
-  background: $primary-bg;
-  transition: background $transition-speed;
+  color: $primary;
+  transition: background $transition-speed, color $transition-speed;
 
   span {
     flex-grow: 1;
@@ -21,12 +20,18 @@ $transition-speed:            0.3s ease-in-out;
     transition: transform $transition-speed;
   }
 
+  &.open {
+    background: $primary-bg;
+    color: $white;
+  }
+
   &.open i {
     transform: rotate(180deg);
   }
 
   &:hover {
     background: $primary;
+    color: $white;
     cursor: pointer;
   }
 }
@@ -40,8 +45,6 @@ $transition-speed:            0.3s ease-in-out;
   &.open {
     max-height: 999px;
     transition: max-height 0.75s ease-in-out, padding 0.75s ease-in-out;
-    padding-top: 0.5rem;
-    padding-bottom: 1rem;
   }
 
   p {

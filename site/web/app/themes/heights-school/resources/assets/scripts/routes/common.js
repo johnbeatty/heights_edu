@@ -142,12 +142,41 @@ export default {
       })
     }
 
+    // For Expandable Boxes
+    function expand_box( $ ) {
+      $( '.hs-expand-icon' ).click( function(e) {
+        var box = $(this).children('.hs-expandable-box');
+        if( box.hasClass('is-active') && e.target == this ) {
+          box.removeClass('is-active');
+        } else {
+          $('.hs-expandable-box').removeClass('is-active');
+          box.addClass('is-active');
+        }
+      });
+    }
+
+    function open_search( $ ) {
+      $( '#hs-mobile-search-icon' ).click( function(e) {
+        var box = $('.hs-mobile-searchbox');
+        if( box.hasClass('is-active') && e.target == this ) {
+          box.removeClass('is-active');
+        } else {
+          box.addClass('is-active');
+        }
+      });
+    }
+
+
+
+    // Enable functionality
     hs_image_modal( jQuery );
     hs_accordion( jQuery );
     mb_accordion( jQuery );
     nav_hover( jQuery );
     nav_quit( jQuery );
     mb_nav_click( jQuery );
+    expand_box( jQuery );
+    open_search( jQuery );
   },
   finalize() {
     // JavaScript to be fired on all pages, after page specific JS is fired

@@ -1,4 +1,4 @@
-<section class="hero is-primary is-medium has-background-cover" style="background-image: url({{ get_sub_field('background_image') }});">
+<section class="hero is-primary is-medium has-background-cover" style="margin-top: 1.5rem; background-image: url({{ get_sub_field('background_image') }});">
   <div class="hero-body has-overlay has-text-centered">
     <div>
       <h1 class="title">

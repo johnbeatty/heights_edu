@@ -8,7 +8,7 @@
   @section('hero')
     @include('partials.components.title-hero',[
       'crumb' => ['url' => $parentData['parentUrl'], 'title' => $parentData['parentTitle']],
-      'subheading' => 'This is the subheading.',
+      'subheading' => get_field('subheading'),
     ])
     @include('partials.components.nav-tabs-menu', ['parentData' => $parentData])
   @endsection
@@ -22,13 +22,9 @@
           </div>{{-- is-two-thirds --}}
           <div class="column is-one-third">
             @if (get_field('sidebar'))
-              <div class="hs-dynamic-sidebar">
-                  @php
-                  foreach( get_field('sidebar') as $sidebar ) {
-                    dynamic_sidebar($sidebar);
-                  }
-                  @endphp
-              </div>
+              @include('partials.components.sidebar', [
+                'sidebars' => get_field('sidebar'),
+              ])
             @endif
           </div>{{-- is-one-third --}}
         </div>{{-- columns --}}

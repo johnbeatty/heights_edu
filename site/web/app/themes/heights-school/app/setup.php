@@ -50,6 +50,9 @@ add_action('after_setup_theme', function () {
      * @link https://developer.wordpress.org/themes/functionality/featured-images-post-thumbnails/
      */
     add_theme_support('post-thumbnails');
+    add_image_size('small', 150, 150);
+    add_image_size('medium', 300, 300);
+    add_image_size('large', 1024, 1024);
 
     /**
      * Enable HTML5 markup support
@@ -104,6 +107,11 @@ add_action('widgets_init', function () {
 add_action( 'after_setup_theme', function() {
     add_image_size( '16-9', 1600, 900, true );
 });
+
+/**
+ * Add Excerpts to Pages
+ */
+add_post_type_support( 'page', 'excerpt' );
 
 
 /**
