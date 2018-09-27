@@ -10,15 +10,15 @@ vault_users:
 # Variables to accompany `group_vars/production/wordpress_sites.yml`
 # Note: the site name (`example.com`) must match up with the site name in the above file.
 vault_wordpress_sites:
-  example.com:
+  heights.edu:
     env:
       db_password: example_dbpassword
       # Generate your keys here: https://roots.io/salts.html
-      auth_key: "generateme"
-      secure_auth_key: "generateme"
-      logged_in_key: "generateme"
-      nonce_key: "generateme"
-      auth_salt: "generateme"
-      secure_auth_salt: "generateme"
-      logged_in_salt: "generateme"
-      nonce_salt: "generateme"
+      auth_key: ".i6hied^PrQkY3+.@ HL2_JBJ|BYjZVI&0Y:zg-9K3(W_oua0a<E5XVC4aZ.z;3:"
+      secure_auth_key: "sdaE-|B3S+MlQzON[&s,zj-_%J_/`C!-v*!Yul/H%6j_@gd-:neai(QKhX ;.&gg"
+      logged_in_key: "Ho|a,<>t<]Xuuz^`wtP)u&1cROk|aKz,+R(fe!!!.|CHJf-?e_kY_i.gcC3$!)@-"
+      nonce_key: "9`=P>1T):$3s#G-|5&h22$#@N]mT@^I|1E--W^eq)*q/?|%RbJ!#CJ}`JvuBKCj2"
+      auth_salt: "xq<@]r:!A>JI:?+~.x@$_Kpukc`t+Ap(Iw4t1cjtN2#)z(T7rgbs=tNdX8W02/^5"
+      secure_auth_salt: "06dhdT5t32,{%7$eU`Ndby;Or_nE#K3qE1iyl7rYHP(L;J[n98DI}g@`ST#T*^LM"
+      logged_in_salt: "&XZ5e+5QVN<q%i3ryFLS8/l%*y[+Ni8kr9X-@1Ia1@5_;OR92q4_,fmso/9&VRaH"
+      nonce_salt: "(FQru=Zg_%7=],7G-Lq^`:@k:r!+#1Y(!s?#|$epa]<-@mvayXU_{|+LAe`/.Ye~"
