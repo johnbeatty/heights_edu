@@ -1,6 +1,6 @@
 export default {
   init() {
-    console.log('Javascript Fired.');
+    // console.log('Javascript Fired.');
     function show_season( id ) {
       var target = $( id );
       target.removeClass( 'inactive' );
