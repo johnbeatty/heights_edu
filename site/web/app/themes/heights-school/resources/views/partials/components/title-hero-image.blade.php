@@ -5,7 +5,7 @@
     <div class="container">
       <div class="columns hs-row-reverse is-centered">
         <div class="column is-one-third">
-          <img src="{{wp_get_attachment_url(get_post_thumbnail_id(get_the_ID()))}}" class="hs-hero-book" />
+          <img src="{{wp_get_attachment_url(get_post_thumbnail_id(get_the_ID(), 'large'))}}" class="hs-hero-book" />
         </div>
         <div class="column is-two-thirds">
           @isset($crumb)

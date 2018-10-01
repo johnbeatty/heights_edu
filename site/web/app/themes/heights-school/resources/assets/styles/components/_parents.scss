@@ -1,0 +1,54 @@
+.has-padding-1 {
+  padding: 1rem;
+}
+
+.hs-parent-announcement {
+  background-color: $primary-bg;
+  color: $white;
+  padding: 1rem 1rem 2rem 1rem;
+
+  h2 {
+    font-size: 1rem;
+    text-transform: uppercase;
+    font-family: tablet-gothic, sans-serif;
+    font-weight: lighter;
+  }
+
+  hr {
+    margin: 0.75rem 0;
+  }
+
+  .date {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 0.75rem;
+  }
+}
+
+.hs-parents-search {
+  display: flex;
+  font-size: 2rem;
+
+  i.fa-search {
+    width: 42px;
+  }
+
+  input {
+    flex-grow: 1;
+    margin: 0;
+    border-top: none;
+    border-right: none;
+    border-left: none;
+    font-size: 1.75rem;
+  }
+
+  .search-go {
+    width: 42px;
+    font-size: 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: $white;
+    background: $hs-green;
+  }
+}

@@ -13,7 +13,6 @@
     @include('partials.components.title-banner', [
       'crumb' => ['url' => $parentData['parentUrl'], 'title' => $parentData['parentTitle']],
     ])
-    @include('partials.components.nav-tabs-menu', ['parentData' => $parentData])
     @component('partials.components.nav-tabs-slot')
       @slot('list')
         <ul>
@@ -40,8 +39,27 @@
         <div class="column is-9">
           @php
           $args = array(
-            'meta_key' => 'employee_type',
-            'meta_compare' => 'EXISTS',
+            'meta_query' => array(
+              'relation' => 'OR',
+              array(
+                'key' => 'employee_type',
+                'value' => 'faculty',
+                'compare' => 'LIKE'
+              ),
+              array(
+                'key' => 'employee_type',
+                'value' => 'staff',
+                'compare' => 'LIKE'
+              ),
+              array(
+                'key' => 'employee_type',
+                'value' => 'coach',
+                'compare' => 'LIKE'
+              )
+            ),
+            'meta_key' => 'last_name',
+            'orderby' => 'meta_value',
+            'order' => 'ASC',
           );
           $user_query = new WP_User_Query( $args );
           @endphp

@@ -174,3 +174,21 @@
          $output .= '</div>';
      }
  }
+
+ /**
+  * A Walker for displaying menu items as cards.
+  */
+ class Walker_Top_Menu extends Walker_Nav_Menu {
+
+     function start_el(&$output, $item, $depth=0, $args=array(), $id=0 ) {
+         $output .= sprintf(
+             '<a class="hs-top-link" href="%s">%s',
+             $item->url,
+             $item->title
+         );
+     }
+
+     function end_el(&$output, $item, $depth=0, $args=Array()) {
+         $output .= '</a>';
+     }
+ }

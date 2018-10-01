@@ -29,7 +29,7 @@
                 <iframe src="{{ get_sub_field('video') }}" width="640" height="360" frameborder="0" allowfullscreen></iframe>
               </div>
             @elseif ($content == 'image')
-              <img src="{{ get_sub_field('image') }}" class="has-shadow-1" />
+              <img src="{{ wp_get_attachment_image_src(get_sub_field('image'), 'large')[0] }}" class="has-shadow-1" />
             @endif
             @php $i++ @endphp
           </div>

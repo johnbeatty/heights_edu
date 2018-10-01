@@ -1,6 +1,6 @@
 <section
   class="hero is-primary is-medium has-background-cover has-comp-padding is-bold"
-  style="background-image:url({{wp_get_attachment_url(get_post_thumbnail_id(get_the_ID()))}})">
+  style="background-image:url({{ get_the_post_thumbnail_url(null, '16-9')}})">
   <div class="hero-body has-overlay">
     <div class="container">
       <div class="columns">

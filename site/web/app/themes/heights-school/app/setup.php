@@ -42,7 +42,10 @@ add_action('after_setup_theme', function () {
     register_nav_menus([
         'primary_navigation' => __('Primary Navigation', 'sage'),
         'parent_navigation' => __('Parent Navigation', 'sage'),
-        'alumni_navigation' => __('Alumni Navigation', 'sage')
+        'alumni_navigation' => __('Alumni Navigation', 'sage'),
+        'calendar_navigation' => __('Calendar Links', 'sage'),
+        'top_level_navigation' => __('Top Level Links', 'sage'),
+        'test_nav' => __('Test Menu Location', 'sage')
     ]);
 
     /**
@@ -50,9 +53,10 @@ add_action('after_setup_theme', function () {
      * @link https://developer.wordpress.org/themes/functionality/featured-images-post-thumbnails/
      */
     add_theme_support('post-thumbnails');
-    add_image_size('small', 150, 150);
-    add_image_size('medium', 300, 300);
+    add_image_size('small', 250, 250);
+    add_image_size('600', 600, 600);
     add_image_size('large', 1024, 1024);
+    add_image_size( '16-9', 1600, 900, true );
 
     /**
      * Enable HTML5 markup support
@@ -87,7 +91,8 @@ add_action('widgets_init', function () {
         'about' => 'About',
         'admissions' => 'Admissions',
         'athletics' => 'Athletics',
-        'explore' => 'Explore'
+        'explore' => 'Explore',
+        'giving' => 'Giving'
     ];
     foreach( $sidebars as $id => $name) {
         register_sidebar([
@@ -99,13 +104,6 @@ add_action('widgets_init', function () {
         'name'          => __('Footer', 'sage'),
         'id'            => 'sidebar-footer'
     ] + $config);
-});
-
-/**
- * Register additional image sizes
- */
-add_action( 'after_setup_theme', function() {
-    add_image_size( '16-9', 1600, 900, true );
 });
 
 /**

@@ -3,7 +3,7 @@
       @php
       if( $parentData['isChild'] && ! $parentData['isParent'] ) {
         wp_nav_menu( array(
-          'menu' => 'primary',
+          'theme_location' => 'primary_navigation',
           'start_in' => $parentData['parent'],
           'container' => false,
           'items_wrap' => '<div class="columns is-wrap">%3$s</div>',
@@ -12,7 +12,7 @@
         ) );
       } elseif( $parentData['isParent'] ) {
         wp_nav_menu( array(
-          'menu' => 'primary',
+          'theme_location' => 'primary_navigation',
           'start_in' => get_the_ID(),
           'container' => false,
           'items_wrap' => '<div class="columns is-wrap">%3$s</div>',

@@ -14,14 +14,27 @@
         <a style="flex-grow: 1;" href="{{get_home_url()}}">
           <h1 class="hs-nav-title">The Heights School</h1>
         </a>
-        <a class="hs-top-link">Parents</a>
-        <a class="hs-top-link">Alumni</a>
-        <a class="hs-top-link">Forum</a>
+        @php
+        $top_args = Array(
+          'theme_location' => 'top_level_navigation',
+          'items_wrap' => '%3$s',
+          'echo' => false,
+          'depth'=> 1,
+          'walker'=> new Walker_Top_Menu()
+        );
+        print ( wp_nav_menu( $top_args ) );
+        @endphp
         <i class="fa fa-calendar-alt hs-expand-icon">
           <ul class="hs-expandable-box">
-            <li>School Calendar</li>
-            <li>Sports Calendar</li>
-            <li>Parents Calendar</li>
+            @php
+            $calendar_args = Array(
+              'theme_location' => 'calendar_navigation',
+              'items_wrap' => '%3$s',
+              'echo' => false,
+              'depth'=> 1,
+            );
+            print ( wp_nav_menu( $calendar_args ) );
+            @endphp
           </ul>
         </i>
         <i class="fa fa-search hs-expand-icon">
@@ -36,14 +49,14 @@
     <nav class="hs-bottom-nav">
       @php
 
-        $args = Array(
-          'menu'=>'primary',
+        $primary_args = Array(
+          'theme_location' => 'primary_navigation',
           'menu_class' => 'menu is-flex container hs-nav-inner',
           'echo' => false,
           'depth'=>0,
           'walker'=> new Main_Walker_Nav_Menu()
         );
-        print ( wp_nav_menu( $args ) );
+        print ( wp_nav_menu( $primary_args ) );
 
 
       @endphp
@@ -75,19 +88,23 @@
         <div class="hs-nav-item">
           <i class="fa fa-home hs-expand-icon">
             <ul class="hs-expandable-box">
-              <li>Home</li>
-              <li>Alumni</li>
-              <li>Parents</li>
-              <li>Forum</li>
+              <li><a href="{{ get_home_url() }}">Home</a></li>
+              @php
+              $top_args = Array(
+                'theme_location' => 'top_level_navigation',
+                'items_wrap' => '%3$s',
+                'echo' => false,
+                'depth'=> 1,
+              );
+              print ( wp_nav_menu( $top_args ) );
+              @endphp
             </ul>
           </i>
         </div>
         <div class="hs-nav-item">
           <i class="fa fa-calendar-alt hs-expand-icon">
             <ul class="hs-expandable-box">
-              <li>School Calendar</li>
-              <li>Sports Calendar</li>
-              <li>Parents Calendar</li>
+            @php print ( wp_nav_menu( $calendar_args ) ) @endphp
             </ul>
           </i>
         </div>
@@ -100,13 +117,13 @@
     <nav class="hs-mobile-nav-list">
     @php
 
-      $args = Array(
-        'menu' => 'primary',
+      $mobile_args = Array(
+        'theme_location' => 'primary_navigation',
         'echo' => false,
         'depth'=>2,
         'walker'=> new Mobile_Walker_Nav_Menu()
       );
-      print ( wp_nav_menu( $args ) );
+      print ( wp_nav_menu( $mobile_args ) );
 
     @endphp
     </nav>{{-- .hs-mobile-nav-list --}}
