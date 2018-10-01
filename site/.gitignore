@@ -1,6 +1,13 @@
 # Application
 web/app/plugins/*
 !web/app/plugins/.gitkeep
+!web/app/plugins/advanced-custom-fields-pro
+!web/app/plugins/ajax-load-more-layouts
+!web/app/plugins/ajax-load-more-repeaters-v2
+!web/app/plugins/heights-helper-plugin
+!web/app/plugins/heights-sports-calendar
+!web/app/plugins/soil
+!web/app/plugins/user-role-editor-pro
 web/app/mu-plugins/*/
 web/app/upgrade
 web/app/uploads/*
