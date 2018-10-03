@@ -1,11 +1,12 @@
 <section class="hero is-medium has-comp-padding" style="position:relative; overflow:hidden;">
-  <div class="hs-image-underlay has-background-cover" style="background-image:url({{wp_get_attachment_url(get_post_thumbnail_id(get_the_ID()))}});">
+  @php $bgimage = wp_get_attachment_url(get_post_thumbnail_id(get_the_ID(), 'large')); @endphp
+  <div class="hs-image-underlay has-background-cover" style="background-image:url({{ $bgimage }});">
   </div>
   <div class="hero-body has-overlay">
     <div class="container">
       <div class="columns hs-row-reverse is-centered">
         <div class="column is-one-third">
-          <img src="{{wp_get_attachment_url(get_post_thumbnail_id(get_the_ID(), 'large'))}}" class="hs-hero-book" />
+          <img src="{{ $bgimage }}" class="hs-hero-book" />
         </div>
         <div class="column is-two-thirds">
           @isset($crumb)

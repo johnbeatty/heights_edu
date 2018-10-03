@@ -166,8 +166,6 @@ export default {
       });
     }
 
-
-
     // Enable functionality
     hs_image_modal( jQuery );
     hs_accordion( jQuery );

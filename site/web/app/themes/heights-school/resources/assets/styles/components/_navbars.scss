@@ -304,6 +304,7 @@
   }
 
   .hs-mobile-nav-list {
+    -webkit-overflow-scrolling: touch;
     color: #fff;
     overflow: hidden;
     overflow-y: scroll;
