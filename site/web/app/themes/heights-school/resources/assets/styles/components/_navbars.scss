@@ -312,6 +312,19 @@
     background: $primary-bg;
     flex-grow: 1;
     position: relative;
+    font-family: sans-serif;
+    font-weight: lighter;
+    text-align: left;
+
+    i.fa-angle-down {
+      float: right;
+      margin: 14px 1rem 0 0;
+      transition: transform 0.2s ease-in-out;
+
+      &.is-flipped {
+        transform: rotate(180deg);
+      }
+    }
 
     ul.menu {
       position: absolute;
@@ -322,9 +335,10 @@
       display: inline-block;
       width: 100%;
       font-size: 1.2rem;
-      padding: 10px 0;
+      padding: 0;
 
       a.mobile-nav-item {
+        display: inline-block;
         color: #fff;
         margin: 10px;
 
@@ -333,6 +347,13 @@
         &:hover {
           color: #fff;
         }
+      }
+    }
+
+    .hs-accordion-top {
+      &:hover,
+      &.is-open {
+        background-color: $primary;
       }
     }
 
@@ -346,6 +367,14 @@
       &.is-open {
         max-height: 999px;
         transition: max-height 1s ease-in-out;
+      }
+
+      .hs-accordion-child {
+        padding: 0.25rem 1rem;
+
+        &:hover {
+          background-color: $lighter;
+        }
       }
     }
   }

@@ -67,15 +67,16 @@
   class Mobile_Walker_Nav_Menu extends Walker_Nav_Menu {
 
       function start_el(&$output, $item, $depth=0, $args=array(), $id=0 ) {
-          if(in_array('menu-item-has-children', $item->classes)) {
+          if(in_array('menu-item-has-children', $item->classes) && ($depth == 0)) {
               // Display the element.
               $output .= sprintf(
-                  '<li class="hs-accordion-top"><a class="mobile-nav-item">%s</a>',
+                  '<li class="hs-accordion-top"><a class="mobile-nav-item">%s</a><i class="fa fa-angle-down"></i>',
                   $item->title
               );
           } else {
               $output .= sprintf(
-                  '<li>%s',
+                  '<li class="hs-accordion-child"><a href="%s">%s</a>',
+                  $item->url,
                   $item->title
               );
           }

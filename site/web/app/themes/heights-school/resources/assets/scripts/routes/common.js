@@ -93,12 +93,15 @@ export default {
       top.click( (e) => {
         var self = $( e.currentTarget );
         var content = self.children( '.hs-accordion-content' );
+        var icon = self.children( '.fa-angle-down' );
         if ( self.hasClass( 'is-open' ) ) {
           content.removeClass( 'is-open' );
           self.removeClass( 'is-open' );
+          icon.removeClass( 'is-flipped' );
         } else {
           self.addClass( 'is-open' );
           content.addClass( 'is-open' );
+          icon.addClass( 'is-flipped' );
         }
       });
     }
