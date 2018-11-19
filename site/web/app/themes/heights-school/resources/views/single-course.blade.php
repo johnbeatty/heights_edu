@@ -4,18 +4,24 @@
 
 @extends('layouts.flex')
 
+@php $course_info = hs_get_course_info() @endphp
+
 @while(have_posts()) @php the_post() @endphp
   @section('hero')
     @include('partials.components.title-hero', [
       'crumb' => ['url' => get_post_type_archive_link( 'course' ), 'title' => 'All Courses'],
-      'subheading' => 'C SCI 421/422',
+      'subheading' => $course_info['id'],
     ])
     @component('partials.components.nav-tabs-slot', ['col_class' => 'is-two-thirds'])
       @slot('list')
         <ul>
           <li><a href="#course-description">Description</a></li>
-          <li><a href="#course-objectives">Objectives</a></li>
           <li><a href="#course-textbooks">Textbooks</a></li>
+          <li><a href="#course-requirements">Requirements</a></li>
+          <li><a href="#successful-students">Successful Students</a></li>
+          @if (get_field('additional_resources'))
+            <li><a href="#additiona-resources">Additional Resources</a></li>
+          @endif
         </ul>
       @endslot
     @endcomponent
@@ -31,19 +37,27 @@
           'title' => get_the_title()
         ])
           @slot('card_content')
-            @php hs_render_course_info( hs_get_course_info(), null, null, 'is-hidden-tablet-only' ) @endphp
+            @php hs_render_course_info( $course_info, null, null, 'is-hidden-tablet-only' ) @endphp
           @endslot
         @endcomponent
         <div class="column is-two-thirds hs-sections">
           <span class='hs-anchor' id='course-description'></span>
-          <h2>About this Course</h2>
+          <h2>Description and Objectives</h2>
           @php the_field('description') @endphp
-          <span class='hs-anchor' id='course-objectives'></span>
-          <h2>Course Objectives</h2>
-          @php the_field('objectives') @endphp
           <span class='hs-anchor' id='course-textbooks'></span>
           <h2>Textbooks</h2>
           @php the_field('textbooks') @endphp
+          <span class='hs-anchor' id='course-requirements'></span>
+          <h2>Course Requirements</h2>
+          @php the_field('course_requirements') @endphp
+          <span class='hs-anchor' id='successful-students'></span>
+          <h2>Successful Students</h2>
+          @php the_field('successful_students') @endphp
+          @if (get_field('additiona_resources'))
+            <span class='hs-anchor' id='additional-resources'></span>
+            <h2>Additional Resources</h2>
+            @php the_field('additional_resources') @endphp
+          @endif
         </div>{{-- is-two-thirds --}}
       @endslot
     @endcomponent

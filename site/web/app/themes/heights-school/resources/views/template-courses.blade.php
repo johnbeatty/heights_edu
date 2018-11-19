@@ -36,13 +36,13 @@
             </label>
             <label class="checkbox">
               <input id="hs-course-form-ap" type="checkbox">
-              Only A.P. courses.
+              Only 400+ Level Courses.
             </label>
             <a id="hs-form-submit" class="button is-primary is-medium is-fullwidth">Find Course</a>
           </div>
         </div>
         <div class="column is-three-quarters">
-          @php echo do_shortcode('[ajax_load_more repeater="template_1" post_type="course" posts_per_page="20" scroll="false" progress_bar="true" progress_bar_color="951b1b" button_label="More Courses" button_loading_label="Loading Courses..." orderby="meta_value" order="ASC" meta_key="course_number"]') @endphp
+          @php echo do_shortcode('[ajax_load_more repeater="template_1" post_type="course" posts_per_page="20" scroll="false" progress_bar="true" progress_bar_color="951b1b" button_label="More Courses" button_loading_label="Loading Courses..." orderby="meta_value" order="ASC" meta_key="abbreviation"]') @endphp
         </div>{{-- is-three-quarters --}}
       @endslot
     @endcomponent

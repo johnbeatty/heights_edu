@@ -9,7 +9,7 @@
       <ul>
         @foreach ($elements as $title => $perma)
           <li>
-            <a href="{{ $perma }}">{{ $title }}</a>
+            <a href="{{ $perma }}">@php echo $title @endphp</a>
           </li>
         @endforeach
       </ul>
@@ -18,7 +18,7 @@
       <ul>
         @foreach ($elements as $title => $perma)
           <li>
-            <a href="{{ $perma }}">{{ $title }}</a>
+            <a href="{{ $perma }}">@php echo $title @endphp</a>
           </li>
         @endforeach
       </ul>
@@ -27,7 +27,7 @@
       <ul>
         @foreach ($elements as $title => $perma)
           <li>
-            <a href="{{ $perma }}">{{ $title }}</a>
+            <a href="{{ $perma }}">@php echo $title @endphp</a>
           </li>
         @endforeach
       </ul>

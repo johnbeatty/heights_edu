@@ -13,6 +13,7 @@ import templateSidebarFixed from './routes/fixedSidebar';
 import templateCourses from './routes/courses';
 import templateSportsData from './routes/sportsDirectory';
 import singleSport from './routes/sports';
+import authors from './routes/authors';
 
 /** Populate Router instance with DOM routes */
 const routes = new Router({
@@ -30,6 +31,8 @@ const routes = new Router({
   templateSportsData,
   // Single Sports Template
   singleSport,
+  // Faculty & Staff Directory Template
+  authors,
 });
 
 // Load Events

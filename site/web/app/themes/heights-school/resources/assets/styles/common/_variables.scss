@@ -1,6 +1,10 @@
 /** Colors */
+// Primary alt : rgb(132, 19, 19)
+// Primary-bg alt : #944138
+// Kathryn Suggestion : #a61c19
+
 $primary:               rgb(132, 19, 19);
-$primary-bg:            #944138;
+$primary-bg:            $primary;
 $light:                 #afafaf;
 $light-med:             #d8d8d8;
 $lighter:               rgb(233, 233, 233);
@@ -10,7 +14,7 @@ $dark:                  #333;
 $hs-green:              #158e3f;
 
 /** Clears */
-$primary-clear:         rgba(103, 7, 7, 0.85);
+$primary-clear:         rgba($primary, 0.85);
 $dark-clear:            rgba(0, 0, 0, 0.7);
 $medium-clear:          rgba(0, 0, 0, 0.25);
 $medium-less-clear:     rgba(0, 0, 0, 0.35);

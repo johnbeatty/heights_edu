@@ -129,6 +129,16 @@
   background-color: $primary-bg;
 }
 
+.has-background-cover-top {
+  -webkit-background-size: cover;
+  -moz-background-size: cover;
+  -o-background-size: cover;
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-color: $primary-bg;
+}
+
 .has-overlay {
   background: rgba(0, 0, 0, 0.3);
 }

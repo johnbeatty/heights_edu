@@ -15,12 +15,12 @@
     ])
     @component('partials.components.nav-tabs-slot')
       @slot('list')
-        <ul>
-          <li class="is-active"><a>All Faculty and Staff</a></li>
-          <li><a>Lower School</a></li>
-          <li><a>Middle School</a></li>
-          <li><a>Upper School</a></li>
-          <li><a>Staff</a></li>
+        <ul id="faculty-nav-select">
+          <li data-division="all" class="faculty-select is-active"><a>All Faculty and Staff</a></li>
+          <li data-division="lower" class="faculty-select"><a>Lower School</a></li>
+          <li data-division="middle" class="faculty-select"><a>Middle School</a></li>
+          <li data-division="upper" class="faculty-select"><a>Upper School</a></li>
+          <li data-division="staff" class="faculty-select"><a>Staff</a></li>
         </ul>
       @endslot
     @endcomponent
@@ -32,8 +32,8 @@
         <div class="is-sidebar column is-3">
           <div class="hs-course-form hs-sticky-sidebar">
             <h3>Find Faculty:</h3>
-            <input id="hs-course-term" class="input" type="text" placeholder="Search for name...">
-            <a id="hs-form-submit" class="button is-primary is-medium is-fullwidth">Search</a>
+            <input id="filter" class="input" type="text" placeholder="Search for name...">
+            {{-- <a id="hs-form-submit" class="button is-primary is-medium is-fullwidth">Search</a> --}}
           </div>
         </div>{{-- is-3 --}}
         <div class="column is-9">
@@ -64,15 +64,47 @@
           $user_query = new WP_User_Query( $args );
           @endphp
           @if (! empty( $user_query->get_results() ) )
-            <div class="columns is-wrap">
+            <div class="columns is-wrap" id="faculty-directory-list">
               @foreach ( $user_query->get_results() as $user )
                 @php
                   $uid = 'user_' . $user->ID;
                   $user_img = wp_get_attachment_image_src( get_field('bio_picture', $uid), 'small' )[0];
                   $title = get_field('title', $uid);
-
+                  $div_class = '';
+                  if( get_field('school_division', $uid) ) {
+                    foreach( get_field('school_division', $uid) as $division ) {
+                      switch ($division) {
+                        case 'lower':
+                          $div_class .= 'user-lower ';
+                          break;
+                        case 'middle':
+                          $div_class .= 'user-middle ';
+                          break;
+                        case 'upper':
+                          $div_class .= 'user-upper ';
+                          break;
+                        default:
+                          break;
+                      }
+                    }
+                  }
+                  foreach( get_field('employee_type', $uid) as $e_type ){
+                    switch($e_type){
+                      case 'faculty':
+                        $div_class .= 'user-faculty ';
+                        break;
+                      case 'staff':
+                        $div_class .= 'user-staff ';
+                        break;
+                      case 'coach':
+                        $div_class .= 'user-coach ';
+                        break;
+                      default:
+                        break;
+                    }
+                  }
                 @endphp
-                  <div class="column is-6">
+                  <div class="column is-6 user-listing {{ $div_class }}" data-filterable="true" data-filter-key="{{ strtolower($title) }} {{ strtolower($user->display_name) }}">
                     <div class="hs-directory-item is-flex">
                         <div class="directory-img has-background-cover is-self-centered" style="background-image: url('{{ $user_img }}');">
                           <a href="{{ get_author_posts_url($user->ID) }}">

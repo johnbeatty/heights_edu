@@ -65,7 +65,7 @@ if( function_exists('get_coauthors') && function_exists('get_field') ) {
             array_push($rank, 'Required');
         }
         if( get_field('is_ap')) {
-            array_push($rank, 'AP');
+            array_push($rank, 'College Level');
         }
         if( get_field('is_honors')) {
             array_push($rank, 'Honors');
