@@ -43,7 +43,8 @@
     "wpackagist-plugin/ajax-load-more": "3.7.0",
     "wpackagist-plugin/co-authors-plus": "3.3.0",
     "wpackagist-plugin/custom-post-type-ui": "1.5.8",
-    "wpackagist-plugin/wordpress-seo": "8.3.0"
+    "wpackagist-plugin/wordpress-seo": "8.3.0",
+    "wpackagist-plugin/wp-smushit": "2.9.1"
 
   },
   "require-dev": {

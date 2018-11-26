@@ -21,7 +21,7 @@
          // If is parent, store data in properties.
          if(in_array('menu-item-has-children', $item->classes)) {
              $this->curName = get_the_title( $item->object_id );
-             $this->curImg = get_the_post_thumbnail_url( $item->object_id );
+             $this->curImg = get_the_post_thumbnail_url( $item->object_id, 'small' );
          }
          // Display the element.
          $output .= sprintf(
