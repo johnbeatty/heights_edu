@@ -12,8 +12,7 @@ jQuery(document).ready( function($) {
     }
   });
 
-  function filterItem(index, element, array) {
-    console.log(array);
+  function filterItem(index, element) {
     if(element){
       return element.getAttribute('data-filter-key').includes($('#filter').val().toLowerCase());
     } else {
@@ -21,23 +20,17 @@ jQuery(document).ready( function($) {
     }
   }
 
-  function showItem(index, element, array){
-    console.log(index);
-    console.log(array);
+  function showItem(index, element){
     element.setAttribute("style", "");
   }
 
   function setupFilter(){
     if( $('#filter').length > 0 ){
-      console.log("Filtering setup");
       $('#filter').on('input', function() {
-        console.log(`changing: ${$('#filter').val().toLowerCase()}`);
         $('[data-filterable="true"]').hide();
         $('[data-filterable="true"]').filter(filterItem).map(showItem);
       });
     }
   }
-
-  console.log('setupFilter document loaded.');
   return setupFilter();
 });

@@ -1,0 +1,245 @@
+{
+    "key": "group_5b460fc460bb8",
+    "title": "[Editor] Courses",
+    "fields": [
+        {
+            "key": "field_5b47ae84bf08d",
+            "label": "Description",
+            "name": "description",
+            "type": "wysiwyg",
+            "instructions": "Use this area to provide a description of the course.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "tabs": "all",
+            "toolbar": "full",
+            "media_upload": 1,
+            "delay": 1
+        },
+        {
+            "key": "field_5b47af2318272",
+            "label": "Textbooks",
+            "name": "textbooks",
+            "type": "wysiwyg",
+            "instructions": "Use this area to provide the textbooks for the course.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "tabs": "all",
+            "toolbar": "full",
+            "media_upload": 1,
+            "delay": 1
+        },
+        {
+            "key": "field_5b47aee5bf08e",
+            "label": "Course Requirements",
+            "name": "course_requirements",
+            "type": "wysiwyg",
+            "instructions": "Use this area to provide the requirements for the course.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "tabs": "all",
+            "toolbar": "full",
+            "media_upload": 1,
+            "delay": 1
+        },
+        {
+            "key": "field_5bd89b7aa5250",
+            "label": "Successful Students",
+            "name": "successful_students",
+            "type": "wysiwyg",
+            "instructions": "Use this area to provide guidelines for successful students.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "tabs": "all",
+            "toolbar": "full",
+            "media_upload": 1,
+            "delay": 1
+        },
+        {
+            "key": "field_5bd89c1cdbc44",
+            "label": "Additional Resources",
+            "name": "additional_resources",
+            "type": "wysiwyg",
+            "instructions": "(Optional) Include additional resources.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "tabs": "all",
+            "toolbar": "full",
+            "media_upload": 1,
+            "delay": 0
+        },
+        {
+            "key": "field_5b462d8a0712b",
+            "label": "Semesters",
+            "name": "semesters",
+            "type": "radio",
+            "instructions": "Is this a one or two semester-long course?",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "1": "1",
+                "2": "2"
+            },
+            "allow_null": 0,
+            "other_choice": 0,
+            "save_other_choice": 0,
+            "default_value": 1,
+            "layout": "horizontal",
+            "return_format": "value"
+        },
+        {
+            "key": "field_5b462da70712c",
+            "label": "Course Number",
+            "name": "course_number",
+            "type": "number",
+            "instructions": "What is the course number? If a two semester course, only enter the first number.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": 101,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "min": 100,
+            "max": 799,
+            "step": 1
+        },
+        {
+            "key": "field_5b462e830712d",
+            "label": "Course Abbreviation",
+            "name": "abbreviation",
+            "type": "text",
+            "instructions": "What is the course abbreviation?",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "For example, \"ENG\" for an English course...",
+            "prepend": "",
+            "append": "",
+            "maxlength": 8
+        },
+        {
+            "key": "field_5b48bdb5b2ea5",
+            "label": "Honors?",
+            "name": "is_honors",
+            "type": "true_false",
+            "instructions": "Is this an honors course?",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 0,
+            "ui": 1,
+            "ui_on_text": "",
+            "ui_off_text": ""
+        },
+        {
+            "key": "field_5b462ee10712e",
+            "label": "Required?",
+            "name": "is_required",
+            "type": "true_false",
+            "instructions": "Is this course a required part of the Upper School curriculum?",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 0,
+            "ui": 1,
+            "ui_on_text": "",
+            "ui_off_text": ""
+        },
+        {
+            "key": "field_5b462f2d0712f",
+            "label": "Advanced Placement?",
+            "name": "is_ap",
+            "type": "true_false",
+            "instructions": "Is this an Advanced Placement course?",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 0,
+            "ui": 1,
+            "ui_on_text": "",
+            "ui_off_text": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "course"
+            },
+            {
+                "param": "current_user_role",
+                "operator": "==",
+                "value": "administrator"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "seamless",
+    "label_placement": "left",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": 1,
+    "description": "",
+    "modified": 1543440407
+}

@@ -1,0 +1,82 @@
+{
+    "key": "group_5b7c6a03ceacd",
+    "title": "[Widget] Contact Info",
+    "fields": [
+        {
+            "key": "field_5b7ec70cc6ef9",
+            "label": "Title",
+            "name": "title",
+            "type": "text",
+            "instructions": "What should the header for this widget be?",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "maxlength": ""
+        },
+        {
+            "key": "field_5b7c6a1eea672",
+            "label": "Users",
+            "name": "users",
+            "type": "repeater",
+            "instructions": "Add users to display contact info for.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "collapsed": "",
+            "min": 0,
+            "max": 0,
+            "layout": "table",
+            "button_label": "Add User...",
+            "sub_fields": [
+                {
+                    "key": "field_5b7c6a31ea673",
+                    "label": "User",
+                    "name": "user",
+                    "type": "user",
+                    "instructions": "Choose a user.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "role": "",
+                    "allow_null": 0,
+                    "multiple": 0,
+                    "return_format": "array"
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "widget",
+                "operator": "==",
+                "value": "contact_info_widget"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": 1,
+    "description": "",
+    "modified": 1543440489
+}

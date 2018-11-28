@@ -1,0 +1,131 @@
+{
+    "key": "group_5b802c16eef3d",
+    "title": "[Editor] Events",
+    "fields": [
+        {
+            "key": "field_5b802c22db480",
+            "label": "Event Date",
+            "name": "date",
+            "type": "date_time_picker",
+            "instructions": "When is this event?",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "display_format": "F j, Y g:i a",
+            "return_format": "F j, Y g:i a",
+            "first_day": 0
+        },
+        {
+            "key": "field_5b802eb51fc9c",
+            "label": "Description",
+            "name": "description",
+            "type": "textarea",
+            "instructions": "A short description of the event. Will be shown in the hero section.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "new_lines": "",
+            "maxlength": "",
+            "placeholder": "",
+            "rows": ""
+        },
+        {
+            "key": "field_5b802f86b807b",
+            "label": "Tickets",
+            "name": "tickets",
+            "type": "group",
+            "instructions": "Ticket information for this event.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_5b802fadb807c",
+                    "label": "Activate",
+                    "name": "activate",
+                    "type": "true_false",
+                    "instructions": "Activate tickets\/sign-up for this event?",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "message": "",
+                    "default_value": 0,
+                    "ui": 1,
+                    "ui_on_text": "",
+                    "ui_off_text": ""
+                },
+                {
+                    "key": "field_5b802fcbb807d",
+                    "label": "Ticket Link",
+                    "name": "ticket_link",
+                    "type": "url",
+                    "instructions": "Specify a web address where users can sign-up\/buy tickets.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "placeholder": ""
+                },
+                {
+                    "key": "field_5b802ff0b807e",
+                    "label": "Ticket Text",
+                    "name": "ticket_text",
+                    "type": "text",
+                    "instructions": "What should this button say?",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "maxlength": 50
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "event"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "seamless",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": 1,
+    "description": "",
+    "modified": 1543440441
+}

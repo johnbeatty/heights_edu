@@ -1,0 +1,133 @@
+{
+    "key": "group_5b5b745af2dca",
+    "title": "[Editor] Drama Productions",
+    "fields": [
+        {
+            "key": "field_5b5b74b41280d",
+            "label": "Description",
+            "name": "description",
+            "type": "textarea",
+            "instructions": "A short description of the play. This will show up in the hero section of the post.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "maxlength": "",
+            "rows": "",
+            "new_lines": "wpautop"
+        },
+        {
+            "key": "field_5b5b753a1280e",
+            "label": "Show Times",
+            "name": "show_times",
+            "type": "repeater",
+            "instructions": "Add show times to this production.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "collapsed": "field_5b5b754f1280f",
+            "min": 0,
+            "max": 0,
+            "layout": "table",
+            "button_label": "Add Show Time...",
+            "sub_fields": [
+                {
+                    "key": "field_5b5b754f1280f",
+                    "label": "Date\/Time",
+                    "name": "date",
+                    "type": "date_time_picker",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "display_format": "F j, Y g:i a",
+                    "return_format": "F j, Y g:i a",
+                    "first_day": 0
+                }
+            ]
+        },
+        {
+            "key": "field_5b5b762112810",
+            "label": "Tickets",
+            "name": "tickets",
+            "type": "group",
+            "instructions": "Provide information for purchasing tickets here.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "sub_fields": [
+                {
+                    "key": "field_5b5b765512811",
+                    "label": "Activate",
+                    "name": "activate",
+                    "type": "true_false",
+                    "instructions": "Enable ticket purchases?",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "25",
+                        "class": "",
+                        "id": ""
+                    },
+                    "message": "",
+                    "default_value": 0,
+                    "ui": 1,
+                    "ui_on_text": "Enable",
+                    "ui_off_text": "Disable"
+                },
+                {
+                    "key": "field_5b5b769512812",
+                    "label": "Ticket Link",
+                    "name": "ticket_link",
+                    "type": "url",
+                    "instructions": "Provide link to ticket purchases.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "placeholder": "Include URL here..."
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "production"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "seamless",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": 1,
+    "description": "",
+    "modified": 1543440416
+}
