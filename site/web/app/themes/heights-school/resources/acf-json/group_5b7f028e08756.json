@@ -1,0 +1,121 @@
+{
+    "key": "group_5b7f028e08756",
+    "title": "[Widget] CTA",
+    "fields": [
+        {
+            "key": "field_5b7f029d9b808",
+            "label": "Background Image",
+            "name": "background_image",
+            "type": "image",
+            "instructions": "Select a background image for this call to action.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "preview_size": "thumbnail",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": ""
+        },
+        {
+            "key": "field_5b7f02bb9b809",
+            "label": "Title",
+            "name": "title",
+            "type": "text",
+            "instructions": "What should the header for this call to action be?",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "maxlength": ""
+        },
+        {
+            "key": "field_5b7f02dd9b80a",
+            "label": "Message",
+            "name": "message",
+            "type": "text",
+            "instructions": "Include a message for this call to action?",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "maxlength": ""
+        },
+        {
+            "key": "field_5b7f02eb9b80b",
+            "label": "Button Text",
+            "name": "button_text",
+            "type": "text",
+            "instructions": "What should the call to action button say?",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "maxlength": 50
+        },
+        {
+            "key": "field_5b7f02fe9b80c",
+            "label": "Button Link",
+            "name": "button_link",
+            "type": "url",
+            "instructions": "Where should the button link to?",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "widget",
+                "operator": "==",
+                "value": "cta_widget"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": 1,
+    "description": "",
+    "modified": 1543440494
+}

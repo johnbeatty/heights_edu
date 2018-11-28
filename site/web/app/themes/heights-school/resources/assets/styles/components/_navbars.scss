@@ -110,17 +110,24 @@
     transition: max-height 0.5s ease-in-out;
   }
 
+  form {
+    flex-grow: 1;
+    display: flex;
+  }
+
   input {
     margin: 0.5rem;
     flex-grow: 1;
     font-size: 1.25rem;
   }
 
-  i.fa-arrow-right {
+  button.fa-arrow-right {
     padding: 0.5rem;
-    margin-right: 0.5rem;
+    border: none;
     color: $white;
     background: $success;
+    margin: 0.5rem 0.5rem 0.5rem 0;
+    font-size: 1rem;
   }
 }
 
@@ -184,15 +191,16 @@
     min-width: 320px;
   }
 
-  i.fa-arrow-right {
+  button.fa-arrow-right {
     font-size: 1.25rem;
     margin: 0.5rem 0.5rem 0.5rem 0;
     justify-content: center;
     align-items: center;
-    display: flex;
+    display: inline-flex;
     color: $white;
     background: $success;
     width: 24px;
+    border: none;
 
     &:hover {
       background: #20a04d;

@@ -1,0 +1,298 @@
+{
+    "key": "group_5ba299916664b",
+    "title": "[Editor] Clubs",
+    "fields": [
+        {
+            "key": "field_5ba2aa6e31cab",
+            "label": "Subheading",
+            "name": "subheading",
+            "type": "text",
+            "instructions": "Subheading for club title.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "maxlength": ""
+        },
+        {
+            "key": "field_5ba29e09ff5e6",
+            "label": "Grades Range",
+            "name": "grade_range",
+            "type": "group",
+            "instructions": "Select the range of grade levels that this club is available to.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_5ba2a03f251a5",
+                    "label": "Lowest Grade",
+                    "name": "lowest_grade",
+                    "type": "range",
+                    "instructions": "What is the lowest grade this club is available to?",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "min": 3,
+                    "max": 12,
+                    "step": "",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_5ba2a070251a6",
+                    "label": "Highest Grade",
+                    "name": "highest_grade",
+                    "type": "range",
+                    "instructions": "What is the highest grade this club is available to?",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "min": 3,
+                    "max": 12,
+                    "step": "",
+                    "prepend": "",
+                    "append": ""
+                }
+            ]
+        },
+        {
+            "key": "field_5ba29e5dff5e7",
+            "label": "Meeting Times",
+            "name": "meeting_times",
+            "type": "repeater",
+            "instructions": "Add meeting times for this club.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "collapsed": "field_5ba29eaaff5e8",
+            "min": 1,
+            "max": 5,
+            "layout": "table",
+            "button_label": "Add Meeting Time...",
+            "sub_fields": [
+                {
+                    "key": "field_5ba29eaaff5e8",
+                    "label": "Day of the week",
+                    "name": "day",
+                    "type": "select",
+                    "instructions": "Select a day of the week.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "Monday": "Monday",
+                        "Tuesday": "Tuesday",
+                        "Wednesday": "Wednesday",
+                        "Thursday": "Thursday",
+                        "Friday": "Friday"
+                    },
+                    "default_value": [],
+                    "allow_null": 0,
+                    "multiple": 0,
+                    "ui": 1,
+                    "ajax": 0,
+                    "return_format": "value",
+                    "placeholder": ""
+                },
+                {
+                    "key": "field_5ba29ef1ff5e9",
+                    "label": "Time",
+                    "name": "time",
+                    "type": "time_picker",
+                    "instructions": "What time is this meeting?",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "display_format": "g:i a",
+                    "return_format": "g:i a"
+                }
+            ]
+        },
+        {
+            "key": "field_5ba29f7dff5ea",
+            "label": "Location",
+            "name": "location",
+            "type": "text",
+            "instructions": "Where does this club meet?",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "maxlength": ""
+        },
+        {
+            "key": "field_5ba3a7471818a",
+            "label": "Additional Information",
+            "name": "additional_information",
+            "type": "text",
+            "instructions": "Additional information to be shown on the club card. This should be short.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "maxlength": 80
+        },
+        {
+            "key": "field_5ba29f97ff5eb",
+            "label": "Seasons",
+            "name": "seasons",
+            "type": "text",
+            "instructions": "Include any additional notes if this club only meets during certain parts of the year. Leave blank if not.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "maxlength": ""
+        },
+        {
+            "key": "field_5ba398b3286c7",
+            "label": "Mission",
+            "name": "mission",
+            "type": "wysiwyg",
+            "instructions": "What is the description\/mission of this club?",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "tabs": "all",
+            "toolbar": "full",
+            "media_upload": 1,
+            "delay": 1
+        },
+        {
+            "key": "field_5ba39924286c8",
+            "label": "Events & Topics",
+            "name": "topics",
+            "type": "wysiwyg",
+            "instructions": "What topics does this club cover? Are there any events?",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "tabs": "all",
+            "toolbar": "full",
+            "media_upload": 1,
+            "delay": 1
+        },
+        {
+            "key": "field_5ba3994b286c9",
+            "label": "Skills & Benefits",
+            "name": "benefits",
+            "type": "wysiwyg",
+            "instructions": "What skills does this club develop? Are there any benefits to joining?",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "tabs": "all",
+            "toolbar": "full",
+            "media_upload": 1,
+            "delay": 1
+        },
+        {
+            "key": "field_5ba3a5d1286ca",
+            "label": "Additional Resources",
+            "name": "resources",
+            "type": "wysiwyg",
+            "instructions": "Include any additional resources for this club here.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "tabs": "all",
+            "toolbar": "full",
+            "media_upload": 1,
+            "delay": 1
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "club"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "seamless",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": 1,
+    "description": "",
+    "modified": 1543440398
+}

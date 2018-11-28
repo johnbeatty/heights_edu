@@ -1,0 +1,107 @@
+{
+    "key": "group_5b4e28854750e",
+    "title": "[Editor] Faculty and Staff Profile Info",
+    "fields": [
+        {
+            "key": "field_5b4e288d39f5c",
+            "label": "Extension",
+            "name": "extension",
+            "type": "number",
+            "instructions": "What is your extension?",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "Enter three number extension here...",
+            "prepend": "",
+            "append": "",
+            "min": 100,
+            "max": 999,
+            "step": 1
+        },
+        {
+            "key": "field_5b4e28ea39f5e",
+            "label": "Degrees and Credentials",
+            "name": "degrees",
+            "type": "text",
+            "instructions": "What are your degrees\/credentials?",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "maxlength": ""
+        },
+        {
+            "key": "field_5b4e28c439f5d",
+            "label": "Bio",
+            "name": "bio",
+            "type": "wysiwyg",
+            "instructions": "Include a faculty bio here.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "tabs": "visual",
+            "toolbar": "full",
+            "media_upload": 0,
+            "delay": 0
+        },
+        {
+            "key": "field_5b4e2f4a9954b",
+            "label": "Bio Picture",
+            "name": "bio_picture",
+            "type": "image",
+            "instructions": "Upload a bio picture.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "preview_size": "thumbnail",
+            "library": "uploadedTo",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "user_form",
+                "operator": "==",
+                "value": "all"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": 1,
+    "description": "",
+    "modified": 1543440451
+}

@@ -39,8 +39,10 @@
         </i>
         <i class="fa fa-search hs-expand-icon">
           <div class="hs-expandable-box is-flex">
-            <input />
-            <i class="fa fa-arrow-right"></i>
+            <form role="search" method="get" id="searchform" action="@php echo get_home_url(); @endphp">
+              <input type="text" value="" name="s" id ="s" />
+              <button type ="submit" id="searchsubmit" class="fa fa-arrow-right"></button>
+            </form>
           </div>
         </i>
       </div>{{-- .container --}}
@@ -110,8 +112,10 @@
         </div>
       </div>{{-- .hs-mobile-nav-inner --}}
       <div class="hs-mobile-searchbox is-flex">
-        <input />
-        <i class="fa fa-arrow-right"></i>
+        <form role="search" method="get" id="searchform" action="@php echo get_home_url(); @endphp">
+          <input type="text" value="" name="s" id ="s" />
+          <button type ="submit" id="searchsubmit" class="fa fa-arrow-right"></button>
+        </form>
       </div>
     </div>
     <nav class="hs-mobile-nav-list">

@@ -1,0 +1,83 @@
+{
+    "key": "group_5b5f3ac0044f7",
+    "title": "[Template] Custom Repeater",
+    "fields": [
+        {
+            "key": "field_5b5f3ad7eb6d4",
+            "label": "ALM Shortcode",
+            "name": "alm_shortcode",
+            "type": "text",
+            "instructions": "Include an Ajax Load More shortcode to be used to display the repeater on this page.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "maxlength": ""
+        },
+        {
+            "key": "field_5b7c5a8bac85a",
+            "label": "Sidebar Select",
+            "name": "repeater",
+            "type": "clone",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "field_5b608bb58b7e4"
+            ],
+            "display": "seamless",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 1
+        },
+        {
+            "key": "field_5b5f3affeb6d5",
+            "label": "Sidebar Content",
+            "name": "sidebar_content",
+            "type": "wysiwyg",
+            "instructions": "Content to be displayed on the left sidebar of the repeater.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "tabs": "all",
+            "toolbar": "full",
+            "media_upload": 1,
+            "delay": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_template",
+                "operator": "==",
+                "value": "views\/template-repeater.blade.php"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "seamless",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": 1,
+    "description": "",
+    "modified": 1543440472
+}

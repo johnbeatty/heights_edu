@@ -1,0 +1,43 @@
+{
+    "key": "group_5b92b60a6d544",
+    "title": "[Pages] All Pages",
+    "fields": [
+        {
+            "key": "field_5b92b6e822355",
+            "label": "Subheading",
+            "name": "subheading",
+            "type": "text",
+            "instructions": "Text to appear under the title.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "maxlength": 120
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "page"
+            }
+        ]
+    ],
+    "menu_order": -1,
+    "position": "acf_after_title",
+    "style": "seamless",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": 1,
+    "description": "",
+    "modified": 1543440358
+}

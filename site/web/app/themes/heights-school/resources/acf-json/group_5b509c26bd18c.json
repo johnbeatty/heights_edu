@@ -1,0 +1,196 @@
+{
+    "key": "group_5b509c26bd18c",
+    "title": "[Admin] Sports",
+    "fields": [
+        {
+            "key": "field_5b509c391e5bf",
+            "label": "Level",
+            "name": "level",
+            "type": "select",
+            "instructions": "What level is this sports team?",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "Varsity": "Varsity",
+                "Junior Varsity": "Junior Varsity",
+                "Middle School": "Middle School",
+                "8th Grade": "8th Grade",
+                "7th Grade": "7th Grade",
+                "6th Grade": "6th Grade"
+            },
+            "default_value": [],
+            "allow_null": 0,
+            "multiple": 0,
+            "ui": 1,
+            "ajax": 1,
+            "return_format": "value",
+            "placeholder": ""
+        },
+        {
+            "key": "field_5b509cf01e5c0",
+            "label": "Google Calendar Feed",
+            "name": "gcal_feed",
+            "type": "text",
+            "instructions": "Provide a public Google Calendar feed here so that the schedule can be loaded.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "maxlength": ""
+        },
+        {
+            "key": "field_5b51382d7bc82",
+            "label": "Current Year",
+            "name": "current_year",
+            "type": "number",
+            "instructions": "What is the most current year to display games from? (The calendar will offer the options of the past five years)",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": 2017,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "min": 1969,
+            "max": 9999,
+            "step": 1
+        },
+        {
+            "key": "field_5b513e621e781",
+            "label": "Years to Show",
+            "name": "years_show",
+            "type": "number",
+            "instructions": "How many years back should be available?",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": 1,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "min": 1,
+            "max": 5,
+            "step": 1
+        },
+        {
+            "key": "field_5b509d622d612",
+            "label": "Coach Contacts",
+            "name": "coach_contacts",
+            "type": "repeater",
+            "instructions": "Who are the coach\/contacts for this team? (These will appear on the sidebar for the sport)",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "collapsed": "field_5b509d942d613",
+            "min": 0,
+            "max": 0,
+            "layout": "table",
+            "button_label": "Add Contact...",
+            "sub_fields": [
+                {
+                    "key": "field_5b509d942d613",
+                    "label": "Title",
+                    "name": "title",
+                    "type": "text",
+                    "instructions": "What is the title of this contact? (e.g., \"Head Coach,\" \"Assistant Coach,\" etc.)",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "maxlength": ""
+                },
+                {
+                    "key": "field_5b58890625da8",
+                    "label": "Phone Number",
+                    "name": "phone",
+                    "type": "text",
+                    "instructions": "What phone number should this coach be contacted at? Note: Only use this field if overriding the extension of the user associated with this coach.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "placeholder": "###-###-####",
+                    "prepend": "",
+                    "append": "",
+                    "maxlength": ""
+                },
+                {
+                    "key": "field_5b509dc42d614",
+                    "label": "User",
+                    "name": "user",
+                    "type": "user",
+                    "instructions": "Pick a user to associate this contact with. This means that a contact MUST be a user on heights.edu.",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "role": "",
+                    "allow_null": 0,
+                    "multiple": 0,
+                    "return_format": "id"
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "sport"
+            },
+            {
+                "param": "current_user_role",
+                "operator": "==",
+                "value": "administrator"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "seamless",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": 1,
+    "description": "",
+    "modified": 1543440390
+}

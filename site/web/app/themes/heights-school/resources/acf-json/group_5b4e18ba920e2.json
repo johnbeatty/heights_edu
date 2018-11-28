@@ -1,0 +1,241 @@
+{
+    "key": "group_5b4e18ba920e2",
+    "title": "[Admin] Faculty and Staff Admin Info",
+    "fields": [
+        {
+            "key": "field_5b4e2630417a0",
+            "label": "Title",
+            "name": "title",
+            "type": "text",
+            "instructions": "What is the title of this faculty\/staff member?",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "maxlength": ""
+        },
+        {
+            "key": "field_5b4e26fc417a4",
+            "label": "Year Hired",
+            "name": "year_hired",
+            "type": "number",
+            "instructions": "What year was this employee hired?",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "Enter a year here...",
+            "prepend": "",
+            "append": "",
+            "min": 1969,
+            "max": 3000,
+            "step": 1
+        },
+        {
+            "key": "field_5b4e26a1417a3",
+            "label": "Employee Type",
+            "name": "employee_type",
+            "type": "checkbox",
+            "instructions": "What is the type of this employee?",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "faculty": "Faculty",
+                "staff": "Staff",
+                "coach": "Coach"
+            },
+            "allow_custom": 0,
+            "default_value": [],
+            "layout": "horizontal",
+            "toggle": 0,
+            "return_format": "value",
+            "save_custom": 0
+        },
+        {
+            "key": "field_5b4e2822417aa",
+            "label": "Department",
+            "name": "department",
+            "type": "checkbox",
+            "instructions": "What department is this teacher a part of?",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_5b4e26a1417a3",
+                        "operator": "==",
+                        "value": "faculty"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "art": "Art",
+                "classics": "Classics",
+                "computer_science": "Computer Science",
+                "drama": "Drama",
+                "economics": "Economics",
+                "english": "English",
+                "empirical_sciences": "Empirical Sciences",
+                "history": "History",
+                "mathematics": "Mathematics",
+                "music": "Music",
+                "philosophy": "Philosophy",
+                "spanish": "Spanish",
+                "theology": "Theology"
+            },
+            "allow_custom": 0,
+            "default_value": [],
+            "layout": "horizontal",
+            "toggle": 0,
+            "return_format": "value",
+            "save_custom": 0
+        },
+        {
+            "key": "field_5b4e2738417a5",
+            "label": "School Division",
+            "name": "school_division",
+            "type": "checkbox",
+            "instructions": "What is\/are the school division\/s that this faculty member teaches in?",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_5b4e26a1417a3",
+                        "operator": "==",
+                        "value": "faculty"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "lower": "Lower School",
+                "middle": "Middle School",
+                "upper": "Upper School"
+            },
+            "allow_custom": 0,
+            "save_custom": 0,
+            "default_value": [],
+            "layout": "horizontal",
+            "toggle": 0,
+            "return_format": "value"
+        },
+        {
+            "key": "field_5b4e2795417a6",
+            "label": "Classes",
+            "name": "classes",
+            "type": "repeater",
+            "instructions": "What are the Lower\/Middle School classes that this faculty member teaches?",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_5b4e2738417a5",
+                        "operator": "==",
+                        "value": "lower"
+                    }
+                ],
+                [
+                    {
+                        "field": "field_5b4e2738417a5",
+                        "operator": "==",
+                        "value": "middle"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "collapsed": "field_5b4e27cf417a7",
+            "min": 0,
+            "max": 0,
+            "layout": "row",
+            "button_label": "Add class...",
+            "sub_fields": [
+                {
+                    "key": "field_5b4e27cf417a7",
+                    "label": "Class Name",
+                    "name": "class_name",
+                    "type": "text",
+                    "instructions": "What is the name of the course?",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "maxlength": ""
+                },
+                {
+                    "key": "field_5b4e27e8417a8",
+                    "label": "Class Link",
+                    "name": "class_link",
+                    "type": "url",
+                    "instructions": "{Optional) Include a link for this class?",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "placeholder": ""
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "user_form",
+                "operator": "==",
+                "value": "all"
+            },
+            {
+                "param": "current_user_role",
+                "operator": "==",
+                "value": "administrator"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "seamless",
+    "label_placement": "left",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": 1,
+    "description": "",
+    "modified": 1543440384
+}

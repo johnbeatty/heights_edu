@@ -1,0 +1,402 @@
+{
+    "key": "group_5b59da7d91685",
+    "title": "[Template] Sports Directory",
+    "fields": [
+        {
+            "key": "field_5b59da941c5d3",
+            "label": "Fall Season",
+            "name": "fall_season",
+            "type": "repeater",
+            "instructions": "Add sports to this season.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "collapsed": "",
+            "min": 0,
+            "max": 0,
+            "layout": "table",
+            "button_label": "Add sport...",
+            "sub_fields": [
+                {
+                    "key": "field_5b59dada1c5d4",
+                    "label": "Name",
+                    "name": "name",
+                    "type": "text",
+                    "instructions": "What is the name of this sport?",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "20",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "maxlength": ""
+                },
+                {
+                    "key": "field_5b59dafc1c5d5",
+                    "label": "Background Image",
+                    "name": "background_image",
+                    "type": "image",
+                    "instructions": "Select an image to use as the background for this sport.",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "30",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "url",
+                    "preview_size": "medium",
+                    "library": "uploadedTo",
+                    "min_width": "",
+                    "min_height": "",
+                    "min_size": "",
+                    "max_width": "",
+                    "max_height": "",
+                    "max_size": "",
+                    "mime_types": ""
+                },
+                {
+                    "key": "field_5b59db231c5d6",
+                    "label": "Teams",
+                    "name": "teams",
+                    "type": "repeater",
+                    "instructions": "Add teams to this sport.",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "40",
+                        "class": "",
+                        "id": ""
+                    },
+                    "collapsed": "field_5b59db4d1c5d7",
+                    "min": 1,
+                    "max": 0,
+                    "layout": "table",
+                    "button_label": "Add team...",
+                    "sub_fields": [
+                        {
+                            "key": "field_5b59db4d1c5d7",
+                            "label": "Team Level",
+                            "name": "team_level",
+                            "type": "text",
+                            "instructions": "What level is this team? E.g., \"Varsity,\" \"6th Grade,\" etc.",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "maxlength": ""
+                        },
+                        {
+                            "key": "field_5b59db711c5d8",
+                            "label": "Sport Post Object",
+                            "name": "sport_post_object",
+                            "type": "post_object",
+                            "instructions": "Choose a sport post to link to.",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "post_type": [
+                                "sport"
+                            ],
+                            "taxonomy": [],
+                            "allow_null": 0,
+                            "multiple": 0,
+                            "return_format": "id",
+                            "ui": 1
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "field_5b59eb90fec52",
+            "label": "Winter Season",
+            "name": "winter_season",
+            "type": "repeater",
+            "instructions": "Add sports to this season.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "collapsed": "field_5b59ec03583c8",
+            "min": 0,
+            "max": 0,
+            "layout": "table",
+            "button_label": "Add sport...",
+            "sub_fields": [
+                {
+                    "key": "field_5b59ec03583c8",
+                    "label": "Name",
+                    "name": "name",
+                    "type": "text",
+                    "instructions": "What is the name of this sport?",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "20",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "maxlength": ""
+                },
+                {
+                    "key": "field_5b59ec21583c9",
+                    "label": "Background Image",
+                    "name": "background_image",
+                    "type": "image",
+                    "instructions": "",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "30",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "url",
+                    "preview_size": "medium",
+                    "library": "uploadedTo",
+                    "min_width": "",
+                    "min_height": "",
+                    "min_size": "",
+                    "max_width": "",
+                    "max_height": "",
+                    "max_size": "",
+                    "mime_types": ""
+                },
+                {
+                    "key": "field_5b59ec8a583cc",
+                    "label": "Teams",
+                    "name": "teams",
+                    "type": "repeater",
+                    "instructions": "Add teams to this sport.",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "collapsed": "",
+                    "min": 1,
+                    "max": 0,
+                    "layout": "table",
+                    "button_label": "Add team...",
+                    "sub_fields": [
+                        {
+                            "key": "field_5b59ecc6583ce",
+                            "label": "Team Level",
+                            "name": "team_level",
+                            "type": "text",
+                            "instructions": "What level is this team? E.g., \"Varsity,\" \"6th Grade,\" etc.",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "maxlength": ""
+                        },
+                        {
+                            "key": "field_5b59ecfe583d0",
+                            "label": "Sport Post Object",
+                            "name": "sport_post_object",
+                            "type": "post_object",
+                            "instructions": "Choose a sport post to link to.",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "post_type": [
+                                "sport"
+                            ],
+                            "taxonomy": [],
+                            "allow_null": 0,
+                            "multiple": 0,
+                            "return_format": "id",
+                            "ui": 1
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "field_5b59eba4fec53",
+            "label": "Spring Season",
+            "name": "spring_season",
+            "type": "repeater",
+            "instructions": "Add sports to this season.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "collapsed": "field_5b59ec4a583ca",
+            "min": 0,
+            "max": 0,
+            "layout": "table",
+            "button_label": "Add sport...",
+            "sub_fields": [
+                {
+                    "key": "field_5b59ec4a583ca",
+                    "label": "Name",
+                    "name": "name",
+                    "type": "text",
+                    "instructions": "What is the name of this sport?",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "20",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "maxlength": ""
+                },
+                {
+                    "key": "field_5b59ec56583cb",
+                    "label": "Background Image",
+                    "name": "background_image",
+                    "type": "image",
+                    "instructions": "Select an image to use as the background for this sport.",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "30",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "url",
+                    "preview_size": "medium",
+                    "library": "uploadedTo",
+                    "min_width": "",
+                    "min_height": "",
+                    "min_size": "",
+                    "max_width": "",
+                    "max_height": "",
+                    "max_size": "",
+                    "mime_types": ""
+                },
+                {
+                    "key": "field_5b59eca2583cd",
+                    "label": "Teams",
+                    "name": "teams",
+                    "type": "repeater",
+                    "instructions": "Add teams to this sport.",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "collapsed": "field_5b59ecd5583cf",
+                    "min": 1,
+                    "max": 0,
+                    "layout": "table",
+                    "button_label": "Add team...",
+                    "sub_fields": [
+                        {
+                            "key": "field_5b59ecd5583cf",
+                            "label": "Team Level",
+                            "name": "team_level",
+                            "type": "text",
+                            "instructions": "What level is this team? E.g., \"Varsity,\" \"6th Grade,\" etc.",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "maxlength": ""
+                        },
+                        {
+                            "key": "field_5b59ed15583d1",
+                            "label": "Sport Post Object",
+                            "name": "sport_post_object",
+                            "type": "post_object",
+                            "instructions": "Choose a sport post to link to.",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "post_type": [
+                                "sport"
+                            ],
+                            "taxonomy": [],
+                            "allow_null": 0,
+                            "multiple": 0,
+                            "return_format": "id",
+                            "ui": 1
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_template",
+                "operator": "==",
+                "value": "views\/template-sports.blade.php"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "seamless",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": 1,
+    "description": "",
+    "modified": 1543440481
+}
