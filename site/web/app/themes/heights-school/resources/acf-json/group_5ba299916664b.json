@@ -217,7 +217,11 @@
             "tabs": "all",
             "toolbar": "full",
             "media_upload": 1,
+<<<<<<< HEAD
             "delay": 0
+=======
+            "delay": 1
+>>>>>>> 146cd964dda601e8e19707887ea6375ceba8802a
         },
         {
             "key": "field_5ba39924286c8",
@@ -294,5 +298,9 @@
     "hide_on_screen": "",
     "active": 1,
     "description": "",
+<<<<<<< HEAD
     "modified": 1543851381
+=======
+    "modified": 1543440398
+>>>>>>> 146cd964dda601e8e19707887ea6375ceba8802a
 }
