@@ -1,4 +1,4 @@
-`@extends('layouts.flex')
+@extends('layouts.flex')
 
 @section('hero')
   @include('partials.components.title-banner', [
