@@ -92,7 +92,9 @@ add_action('widgets_init', function () {
         'admissions' => 'Admissions',
         'athletics' => 'Athletics',
         'explore' => 'Explore',
-        'giving' => 'Giving'
+        'giving' => 'Giving',
+        'library' => 'Library',
+        'parents' => 'Parents',
     ];
     foreach( $sidebars as $id => $name) {
         register_sidebar([

@@ -19,7 +19,10 @@
                 "about": "About",
                 "admissions": "Admissions",
                 "athletics": "Athletics",
-                "explore": "Explore"
+                "explore": "Explore",
+                "giving: Giving": "giving: Giving",
+                "library: Library": "library: Library",
+                "parents: Parents": "parents: Parents"
             },
             "default_value": [],
             "allow_null": 1,
@@ -387,5 +390,5 @@
     "hide_on_screen": "",
     "active": 1,
     "description": "",
-    "modified": 1543440467
+    "modified": 1544453401
 }
