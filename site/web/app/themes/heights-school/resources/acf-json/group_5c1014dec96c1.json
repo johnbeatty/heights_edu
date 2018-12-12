@@ -1,0 +1,138 @@
+{
+    "key": "group_5c1014dec96c1",
+    "title": "[Template] Parents",
+    "fields": [
+        {
+            "key": "field_5c10160360a21",
+            "label": "Cards",
+            "name": "Cards",
+            "type": "flexible_content",
+            "instructions": "Create cards to be placed on the Parents Dashboard.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layouts": {
+                "5c1014ff49e13": {
+                    "key": "5c1014ff49e13",
+                    "name": "existing_post",
+                    "label": "Existing Post",
+                    "display": "table",
+                    "sub_fields": [
+                        {
+                            "key": "field_5c10164060a22",
+                            "label": "Post Type",
+                            "name": "post_type",
+                            "type": "select",
+                            "instructions": "Choose the type of post to use as the card.",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "post": "Post",
+                                "event": "Event"
+                            },
+                            "default_value": [],
+                            "allow_null": 0,
+                            "multiple": 0,
+                            "ui": 0,
+                            "return_format": "value",
+                            "ajax": 0,
+                            "placeholder": ""
+                        },
+                        {
+                            "key": "field_5c10168060a23",
+                            "label": "Post",
+                            "name": "post",
+                            "type": "post_object",
+                            "instructions": "Choose a post to use as the card.",
+                            "required": 1,
+                            "conditional_logic": [
+                                [
+                                    {
+                                        "field": "field_5c10164060a22",
+                                        "operator": "==",
+                                        "value": "post"
+                                    }
+                                ]
+                            ],
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "post_type": [
+                                "post"
+                            ],
+                            "taxonomy": "",
+                            "allow_null": 0,
+                            "multiple": 0,
+                            "return_format": "id",
+                            "ui": 1
+                        },
+                        {
+                            "key": "field_5c1016bd60a24",
+                            "label": "Event",
+                            "name": "event",
+                            "type": "post_object",
+                            "instructions": "Choose an event to use as the card.",
+                            "required": 1,
+                            "conditional_logic": [
+                                [
+                                    {
+                                        "field": "field_5c10164060a22",
+                                        "operator": "==",
+                                        "value": "event"
+                                    }
+                                ]
+                            ],
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "post_type": [
+                                "event"
+                            ],
+                            "taxonomy": "",
+                            "allow_null": 0,
+                            "multiple": 0,
+                            "return_format": "id",
+                            "ui": 1
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                }
+            },
+            "button_label": "Add Card",
+            "min": "",
+            "max": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_template",
+                "operator": "==",
+                "value": "views\/template-parents.blade.php"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "seamless",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": 1,
+    "description": "",
+    "modified": 1544558036
+}

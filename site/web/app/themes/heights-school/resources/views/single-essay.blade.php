@@ -20,11 +20,9 @@
             @php the_content() @endphp
           </div>{{-- is-two-thirds --}}
           <div class="column is-one-third">
-            @if ( ! empty(get_field('sidebar')) )
-              @include( 'partials.components.sidebar', [
-                'sidebars' => get_field('sidebar'),
-                ] )
-            @endif
+            @include( 'partials.components.sidebar', [
+              'sidebars' => ['about'],
+              ] )
           </div>{{-- is-one-third --}}
         </div>{{-- columns --}}
       </div>{{-- container --}}

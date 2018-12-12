@@ -1,0 +1,15 @@
+.hs-post-card {
+  // box-shadow: $shadow-2;
+
+  .hs-card-image {
+    height: 150px;
+  }
+
+  .card-content {
+    padding: 1rem;
+
+    h3 {
+      margin: 4px 0;
+    }
+  }
+}

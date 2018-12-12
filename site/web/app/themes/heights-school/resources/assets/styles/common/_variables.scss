@@ -4,7 +4,7 @@
 // Kathryn Suggestion : #a61c19
 
 $primary:               rgb(132, 19, 19);
-$primary-bg:            $primary;
+$primary-bg:            #944138;
 $light:                 #afafaf;
 $light-med:             #d8d8d8;
 $lighter:               rgb(233, 233, 233);
@@ -31,6 +31,9 @@ $shadow-1:
   0 16px 24px 2px rgba(0, 0, 0, 0.14),
   0 6px 30px 5px rgba(0, 0, 0, 0.12),
   0 8px 10px -5px rgba(0, 0, 0, 0.4);
+
+$shadow-2:
+  -3px 3px 10px rgba(0, 0, 0, 0.15);
 
 /** Transitions */
 $ease:                  ease-in-out 1s;

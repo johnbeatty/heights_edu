@@ -17,44 +17,27 @@
                 <span class="date">March 15, 2018</span>
                 <span class="description">The varsity lacrosse game scheduled for Wednesday at Home will be postponed to Friday.</span>
               </div>
-              <aside class="menu has-padding-1">
-                <p class="menu-label">
-                  Information
-                </p>
-                <ul class="menu-list">
-                  <li><a>School Supplies</a></li>
-                  <li><a>Summer Assignments</a></li>
-                  <li><a>Summer Reading</a></li>
-                  <li><a>Students Handbook</a></li>
-                  <li><a>FAQs</a></li>
-                  <li><a>Immunization Forms</a></li>
-                </ul>
-                <p class="menu-label">
-                  Events and Enrichment
-                </p>
-                <ul class="menu-list">
-                  <li><a>School Events</a></li>
-                  <li><a>Lecture Series</a></li>
-                  <li><a>Parents Association</a></li>
-                  <li><a>Recommended Reading</a></li>
-                </ul>
-                <p class="menu-label">
-                  Financial
-                </p>
-                <ul class="menu-list">
-                  <li><a>Enrollment</a></li>
-                  <li><a>Lunch Plan</a></li>
-                  <li><a>After School Activity Buses</a></li>
-                </ul>
-              </aside>
             </div>
 
             <div class="column is-9">
-              <div class="hs-parents-search">
-                <i class="fa fa-search"></i>
-                <input placeholder="Search Parent Resources..." />
-                <div class="search-go">
-                  <i class="fa fa-arrow-right"></i>
+              <div class="columns is-wrap">
+                <div class="column is-3">
+                  @include('partials.components.card-repeater')
+                </div>
+                <div class="column is-3">
+                  @include('partials.components.card-repeater')
+                </div>
+                <div class="column is-3">
+                  @include('partials.components.card-repeater')
+                </div>
+                <div class="column is-3">
+                  @include('partials.components.card-repeater')
+                </div>
+                <div class="column is-3">
+                  @include('partials.components.card-repeater')
+                </div>
+                <div class="column is-3">
+                  @include('partials.components.card-repeater')
                 </div>
               </div>
             </div>
