@@ -37,3 +37,31 @@
     }
   }
 }
+
+.hs-news-featured-container {
+  padding-bottom: 0;
+
+  .hs-news-featured {
+    min-height: 300px;
+
+    @media screen and (max-width: 520px) {
+      min-height: 180px;
+    }
+  }
+
+  .hs-news-featured-date {
+    margin: 0.5rem 0 0 0 !important;
+    display: block;
+    color: #888;
+  }
+
+  h2 {
+    margin: 0 !important;
+    font-weight: bolder;
+    font-size: 1.5rem;
+  }
+
+  hr {
+    margin: 0.75rem 0 0 0;
+  }
+}

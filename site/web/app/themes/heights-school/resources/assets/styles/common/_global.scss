@@ -13,6 +13,13 @@
   min-height: calc(100vh - 208px);
 }
 
+// Columns
+.is-one-eighth-desktop {
+  @media screen and (min-width: 1024px) {
+    width: 12.5% !important;
+  }
+}
+
 // Helpers
 .has-shadow-1 {
   box-shadow: $shadow-1;
@@ -107,15 +114,32 @@
   flex-direction: column;
 }
 
+.is-flex-start {
+  align-items: flex-start;
+}
+
 .is-flex-column-mobile {
   @media screen and (max-width: 768px) {
     flex-direction: column;
   }
 }
 
+.is-flex-row-mobile {
+  @media screen and (max-width: 768px) {
+    flex-direction: row;
+  }
+}
+
 .is-marginless-mobile {
   @media screen and (max-width: 768px) {
     margin: 0 !important;
+  }
+}
+
+.is-flex-start-mobile {
+  @media screen and (max-width: 768px) {
+    align-items: flex-start;
+    justify-content: flex-start;
   }
 }
 
@@ -157,4 +181,8 @@
 
 .m-l-1 {
   margin-left: 1rem !important;
+}
+
+.has-no-radius {
+  border-radius: 0;
 }

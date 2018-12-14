@@ -15,6 +15,7 @@ $hs-green:              #158e3f;
 
 /** Clears */
 $primary-clear:         rgba($primary, 0.85);
+$primary-clearer:       rgba($primary, 0.2);
 $dark-clear:            rgba(0, 0, 0, 0.7);
 $medium-clear:          rgba(0, 0, 0, 0.25);
 $medium-less-clear:     rgba(0, 0, 0, 0.35);
@@ -33,7 +34,10 @@ $shadow-1:
   0 8px 10px -5px rgba(0, 0, 0, 0.4);
 
 $shadow-2:
-  -3px 3px 10px rgba(0, 0, 0, 0.15);
+  -3px 3px 10px rgba(0, 0, 0, 0.35);
+
+$shadow-3:
+  -2px 2px 4px rgba(0, 0, 0, 0.5);
 
 /** Transitions */
 $ease:                  ease-in-out 1s;

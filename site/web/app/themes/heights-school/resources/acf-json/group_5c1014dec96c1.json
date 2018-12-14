@@ -18,16 +18,16 @@
             "layouts": {
                 "5c1014ff49e13": {
                     "key": "5c1014ff49e13",
-                    "name": "existing_post",
-                    "label": "Existing Post",
-                    "display": "table",
+                    "name": "standard_card",
+                    "label": "Standard Card",
+                    "display": "block",
                     "sub_fields": [
                         {
-                            "key": "field_5c10164060a22",
-                            "label": "Post Type",
-                            "name": "post_type",
-                            "type": "select",
-                            "instructions": "Choose the type of post to use as the card.",
+                            "key": "field_5c115163ed202",
+                            "label": "Title",
+                            "name": "title",
+                            "type": "text",
+                            "instructions": "What should the title for this card be?",
                             "required": 1,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -35,77 +35,110 @@
                                 "class": "",
                                 "id": ""
                             },
-                            "choices": {
-                                "post": "Post",
-                                "event": "Event"
-                            },
-                            "default_value": [],
-                            "allow_null": 0,
-                            "multiple": 0,
-                            "ui": 0,
-                            "return_format": "value",
-                            "ajax": 0,
-                            "placeholder": ""
+                            "default_value": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "maxlength": ""
                         },
                         {
-                            "key": "field_5c10168060a23",
-                            "label": "Post",
-                            "name": "post",
-                            "type": "post_object",
-                            "instructions": "Choose a post to use as the card.",
+                            "key": "field_5c11517ded203",
+                            "label": "Description",
+                            "name": "description",
+                            "type": "textarea",
+                            "instructions": "The description for this card. (Should only be a sentence or two)",
                             "required": 1,
-                            "conditional_logic": [
-                                [
-                                    {
-                                        "field": "field_5c10164060a22",
-                                        "operator": "==",
-                                        "value": "post"
-                                    }
-                                ]
-                            ],
+                            "conditional_logic": 0,
                             "wrapper": {
                                 "width": "",
                                 "class": "",
                                 "id": ""
                             },
-                            "post_type": [
-                                "post"
-                            ],
-                            "taxonomy": "",
-                            "allow_null": 0,
-                            "multiple": 0,
-                            "return_format": "id",
-                            "ui": 1
+                            "default_value": "",
+                            "placeholder": "",
+                            "maxlength": "",
+                            "rows": 4,
+                            "new_lines": ""
                         },
                         {
-                            "key": "field_5c1016bd60a24",
-                            "label": "Event",
-                            "name": "event",
-                            "type": "post_object",
-                            "instructions": "Choose an event to use as the card.",
+                            "key": "field_5c1151c5ed204",
+                            "label": "Image",
+                            "name": "image",
+                            "type": "image",
+                            "instructions": "Include an image to use with this card.",
                             "required": 1,
-                            "conditional_logic": [
-                                [
-                                    {
-                                        "field": "field_5c10164060a22",
-                                        "operator": "==",
-                                        "value": "event"
-                                    }
-                                ]
-                            ],
+                            "conditional_logic": 0,
                             "wrapper": {
                                 "width": "",
                                 "class": "",
                                 "id": ""
                             },
-                            "post_type": [
-                                "event"
-                            ],
-                            "taxonomy": "",
-                            "allow_null": 0,
-                            "multiple": 0,
                             "return_format": "id",
-                            "ui": 1
+                            "preview_size": "thumbnail",
+                            "library": "all",
+                            "min_width": "",
+                            "min_height": "",
+                            "min_size": "",
+                            "max_width": "",
+                            "max_height": "",
+                            "max_size": "",
+                            "mime_types": ""
+                        },
+                        {
+                            "key": "field_5c115226ed205",
+                            "label": "Buttons",
+                            "name": "buttons",
+                            "type": "repeater",
+                            "instructions": "Include buttons for this card (up to two).",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "collapsed": "field_5c115244ed206",
+                            "min": 0,
+                            "max": 2,
+                            "layout": "table",
+                            "button_label": "Add Button",
+                            "sub_fields": [
+                                {
+                                    "key": "field_5c115244ed206",
+                                    "label": "Button Text",
+                                    "name": "button_text",
+                                    "type": "text",
+                                    "instructions": "Text for the button.",
+                                    "required": 1,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "placeholder": "",
+                                    "prepend": "",
+                                    "append": "",
+                                    "maxlength": ""
+                                },
+                                {
+                                    "key": "field_5c115265ed207",
+                                    "label": "Button Link",
+                                    "name": "button_link",
+                                    "type": "url",
+                                    "instructions": "Where should this button link to?",
+                                    "required": 1,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "placeholder": ""
+                                }
+                            ]
                         }
                     ],
                     "min": "",
@@ -134,5 +167,5 @@
     "hide_on_screen": "",
     "active": 1,
     "description": "",
-    "modified": 1544558036
+    "modified": 1544638073
 }

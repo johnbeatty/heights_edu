@@ -1,0 +1,119 @@
+// Section Headers
+.section-title {
+  margin-bottom: 1.5rem !important;
+}
+
+// Events Block
+.hs-cal-date {
+  display: block;
+  width: 70px;
+  background: #fff;
+  text-align: center;
+  font-family: 'Helvetica', sans-serif;
+  position: relative;
+  box-shadow: $shadow-1;
+
+  @media screen and (max-width: 768px) {
+    min-width: 50px;
+    max-width: 50px;
+  }
+
+  .cal-month {
+    background: $medium;
+    display: block;
+    padding: 0;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: bolder;
+    text-transform: uppercase;
+    box-shadow: inset 0 -1px 0 0 #666;
+
+    @media screen and (max-width: 768px) {
+      font-size: 0.9rem;
+    }
+  }
+
+  .cal-day {
+    color: $dark;
+    display: block;
+    margin: 0;
+    padding: 0;
+    font-size: 2.25rem;
+    position: relative;
+
+    @media screen and (max-width: 768px) {
+      font-size: 1.5rem;
+    }
+  }
+}
+
+.hs-event-description {
+  margin-top: 1.25rem;
+
+  @media screen and (max-width: 768px) {
+    padding-left: 1rem;
+    text-align: left;
+    margin-top: 0;
+
+    h3 {
+      margin-bottom: 0.25rem;
+      font-size: 1.25rem;
+      font-weight: bolder;
+    }
+  }
+}
+
+// Quick Facts Block
+.hs-facts-section-container {
+  position: relative;
+  overflow: hidden;
+
+  .hs-facts-section-background {
+    position: absolute;
+    filter: blur(5px);
+    width: 120%;
+    height: 120%;
+    z-index: -1;
+    bottom: -20px;
+    right: -20px;
+  }
+
+  .overlay {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    background: rgba(0, 0, 0, 0.25);
+  }
+}
+
+.hs-quick-fact {
+  padding: 0.5rem;
+
+  .stats-container {
+    padding: 0.25rem;
+    height: 100%;
+
+    .stats {
+      border: 1px solid $white;
+      height: 100%;
+      padding: 0.5rem;
+
+      .big-stat {
+        font-weight: bolder;
+        font-size: 2.5rem;
+        display: block;
+        margin: 0;
+        line-height: 2.5rem;
+        margin-bottom: 0.25rem;
+        color: $white;
+      }
+
+      .small-stat {
+        display: block;
+        font-size: 1rem;
+        line-height: 1.25rem;
+        color: $white;
+      }
+    }
+  }
+}

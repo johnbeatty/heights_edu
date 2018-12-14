@@ -1,6 +1,6 @@
 <section
   class="hero is-fullheight"
-  style="background:url({{wp_get_attachment_url(get_post_thumbnail_id(get_the_ID()))}}) no-repeat center center fixed;
+  style="background:url({{wp_get_attachment_url(get_post_thumbnail_id(get_the_ID()))}}) no-repeat center center;
   -webkit-background-size: cover;
   -moz-background-size: cover;
   -o-background-size: cover;

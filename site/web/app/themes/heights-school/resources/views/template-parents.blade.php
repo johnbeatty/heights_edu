@@ -21,29 +21,20 @@
     <div class="section">
       <div class="container">
         <div class="columns">
-          <div class="column is-two-thirds">
+          <div class="column is-three-quarters">
             <div class="columns is-wrap">
-              <div class="column is-4-desktop is-6-tablet is-12-mobile">
-                @include('partials.components.card-repeater')
-              </div>
-              <div class="column is-4-desktop is-6-tablet is-12-mobile">
-                @include('partials.components.card-repeater')
-              </div>
-              <div class="column is-4-desktop is-6-tablet is-12-mobile">
-                @include('partials.components.card-repeater')
-              </div>
-              <div class="column is-4-desktop is-6-tablet is-12-mobile">
-                @include('partials.components.card-repeater')
-              </div>
-              <div class="column is-4-desktop is-6-tablet is-12-mobile">
-                @include('partials.components.card-repeater')
-              </div>
-              <div class="column is-4-desktop is-6-tablet is-12-mobile">
-                @include('partials.components.card-repeater')
-              </div>
+              @if ( have_rows( 'Cards' ) )
+                @while ( have_rows( 'Cards' ) ) @php the_row() @endphp
+                  @if (get_row_layout() == 'standard_card')
+                    <div class="column is-4-desktop is-6-tablet is-12-mobile">
+                      @include('partials.components.card-repeater')
+                    </div>
+                  @endif
+                @endwhile
+              @endif
             </div>
           </div>{{-- is-two-thirds --}}
-          <div class="column is-one-third">
+          <div class="column is-one-quarter">
             @include('partials.components.sidebar', [
               'sidebars' => ['parents'],
             ])

@@ -1,17 +1,20 @@
 <div class="card hs-post-card">
   <div class="card-image">
-    <div class="hs-card-image has-background-cover" style="background-image:url(/app/uploads/2018/07/061018-1068-the-heights-1600x900.jpg);">
+    <div class="hs-card-image has-background-cover" style="background-image:url({{ wp_get_attachment_image_src( get_sub_field('image'), 'medium' )[0] }});">
     </div>
   </div>
   <div class="card-content">
     <div class="content">
       {{-- <small>January 1, 2018</small> --}}
-      <h3>The Title of the Post</h3>
-      <p>This is the blurb. A small description of the post would go here. I don't know how long it should be.</p>
+      <h3>{{ get_sub_field('title') }}</h3>
+      <p>{{ get_sub_field('description') }}</p>
     </div>
   </div>
-  <footer class="card-footer">
-    <a href="#" class="card-footer-item">Learn More</a>
-    <a href="#" class="card-footer-item">Click Here</a>
-  </footer>
+  @if (have_rows('buttons'))
+    <footer class="card-footer">
+      @while (have_rows('buttons')) @php the_row() @endphp
+        <a href="{{ get_sub_field('button_link')}}" class="card-footer-item">{{ get_sub_field('button_text') }}</a>
+      @endwhile
+    </footer>
+  @endif
 </div>
