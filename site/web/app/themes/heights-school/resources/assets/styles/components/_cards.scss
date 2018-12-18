@@ -1,6 +1,13 @@
 .hs-post-card {
   // box-shadow: $shadow-2;
 
+  &.hs-alert-card {
+    margin-bottom: 1rem;
+    box-shadow: $shadow-2;
+    background-color: $primary;
+    color: $white;
+  }
+
   .hs-card-image {
     height: 150px;
   }

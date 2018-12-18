@@ -6,6 +6,7 @@
  */
 if( function_exists('get_field') ) {
 
+    require_once dirname( __FILE__ ) . '/widgets/AlertWidget.php';
     require_once dirname( __FILE__ ) . '/widgets/ContactInfoWidget.php';
     require_once dirname( __FILE__ ) . '/widgets/ButtonWidget.php';
     require_once dirname( __FILE__ ) . '/widgets/CtaWidget.php';
@@ -16,6 +17,7 @@ if( function_exists('get_field') ) {
      */
     function register_heights_widgets()
     {
+      register_widget( 'AlertWidget' );
       register_widget( 'ContactInfoWidget' );
       register_widget( 'ButtonWidget' );
       register_widget( 'CtaWidget' );

@@ -1,5 +1,5 @@
 {{--
-  Template Name: [Page] Parents Page
+  Template Name: [Page] Card Selector
 --}}
 
 @extends('layouts.flex')
@@ -28,6 +28,14 @@
                   @if (get_row_layout() == 'standard_card')
                     <div class="column is-4-desktop is-6-tablet is-12-mobile">
                       @include('partials.components.card-repeater')
+                    </div>
+                  @elseif (get_row_layout() == 'event_card')
+                    <div class="column is-4-desktop is-6-tablet is-12-mobile">
+                      @include('partials.components.card-event')
+                    </div>
+                  @elseif (get_row_layout() == 'post_card')
+                    <div class="column is-4-desktop is-6-tablet is-12-mobile">
+                      @include('partials.components.card-post')
                     </div>
                   @endif
                 @endwhile

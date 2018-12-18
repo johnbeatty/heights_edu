@@ -1,0 +1,62 @@
+{
+    "key": "group_5c19007e9ad57",
+    "title": "[Widget] Alert",
+    "fields": [
+        {
+            "key": "field_5c19008c9832b",
+            "label": "Header",
+            "name": "header",
+            "type": "text",
+            "instructions": "The header for this alert.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "maxlength": ""
+        },
+        {
+            "key": "field_5c19009f9832c",
+            "label": "Message",
+            "name": "message",
+            "type": "textarea",
+            "instructions": "The message for this alert.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "maxlength": "",
+            "rows": 4,
+            "new_lines": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "widget",
+                "operator": "==",
+                "value": "alert_widget"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": 1,
+    "description": "",
+    "modified": 1545142449
+}

@@ -1,6 +1,6 @@
 {
     "key": "group_5c1014dec96c1",
-    "title": "[Template] Parents",
+    "title": "[Template] Card Selector",
     "fields": [
         {
             "key": "field_5c10160360a21",
@@ -143,6 +143,108 @@
                     ],
                     "min": "",
                     "max": ""
+                },
+                "layout_5c17fc53b6d9b": {
+                    "key": "layout_5c17fc53b6d9b",
+                    "name": "event_card",
+                    "label": "Event Card",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_5c17fc59b6d9c",
+                            "label": "Event",
+                            "name": "event",
+                            "type": "post_object",
+                            "instructions": "Select the event to use as this card.",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "post_type": [
+                                "event"
+                            ],
+                            "taxonomy": "",
+                            "allow_null": 0,
+                            "multiple": 0,
+                            "return_format": "id",
+                            "ui": 1
+                        },
+                        {
+                            "key": "field_5c17fc92b6d9f",
+                            "label": "Description",
+                            "name": "description",
+                            "type": "text",
+                            "instructions": "A description to use for the card.",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "maxlength": ""
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_5c17fc83b6d9d": {
+                    "key": "layout_5c17fc83b6d9d",
+                    "name": "post_card",
+                    "label": "Post Card",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_5c17fc8db6d9e",
+                            "label": "Post",
+                            "name": "post",
+                            "type": "post_object",
+                            "instructions": "Select the post to use for the card.",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "post_type": [
+                                "post"
+                            ],
+                            "taxonomy": "",
+                            "allow_null": 0,
+                            "multiple": 0,
+                            "return_format": "id",
+                            "ui": 1
+                        },
+                        {
+                            "key": "field_5c17fcdfb6da0",
+                            "label": "Description",
+                            "name": "description",
+                            "type": "text",
+                            "instructions": "Add a description to the card. If not provided, the default excerpt will be used.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "maxlength": ""
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
                 }
             },
             "button_label": "Add Card",
@@ -155,7 +257,7 @@
             {
                 "param": "post_template",
                 "operator": "==",
-                "value": "views\/template-parents.blade.php"
+                "value": "views\/template-cardselector.blade.php"
             }
         ]
     ],
@@ -167,5 +269,5 @@
     "hide_on_screen": "",
     "active": 1,
     "description": "",
-    "modified": 1544638073
+    "modified": 1545076243
 }
