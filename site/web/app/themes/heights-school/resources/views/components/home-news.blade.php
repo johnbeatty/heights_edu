@@ -25,7 +25,7 @@
           @php $first = false @endphp
         @else
           <li class="hs-repeater-course-item">
-            <a href="#">
+            <a href="{{ $link }}">
               <div class="hs-repeater-course-id is-hidden-mobile">
                 <div class="hs-repeater-id has-background-cover" style="background-image: url('@php echo get_the_post_thumbnail_url($id, 'small') @endphp');">
                 </div>

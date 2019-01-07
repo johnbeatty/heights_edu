@@ -26,3 +26,9 @@ add_action('customize_preview_init', function () {
 add_action('admin_init', function () {
     remove_post_type_support( 'page', 'editor' );
 });
+
+/**
+ * For adding a class to ACF WYSIWYG editors
+ */
+
+ add_editor_style();

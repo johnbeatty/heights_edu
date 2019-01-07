@@ -4,9 +4,9 @@
       <h1 class="title">
         {{ get_sub_field('title') }}
       </h1>
-      <h2 class="subtitle">
+      <span class="subtitle">
         {{ get_sub_field('subtitle') }}
-      </h2>
+      </span>
       <a
         href="{{ get_sub_field('button_link') }}"
         class="button is-primary is-inverted is-outlined is-self-centered">

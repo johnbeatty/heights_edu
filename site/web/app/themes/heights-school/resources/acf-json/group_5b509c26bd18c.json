@@ -93,6 +93,25 @@
             "step": 1
         },
         {
+            "key": "field_5c1d2fbfc0ace",
+            "label": "Hide Record?",
+            "name": "hide_record",
+            "type": "true_false",
+            "instructions": "Hide the record for each season?",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 0,
+            "ui": 0,
+            "ui_on_text": "",
+            "ui_off_text": ""
+        },
+        {
             "key": "field_5b509d622d612",
             "label": "Coach Contacts",
             "name": "coach_contacts",
@@ -192,5 +211,5 @@
     "hide_on_screen": "",
     "active": 1,
     "description": "",
-    "modified": 1543440390
+    "modified": 1545416331
 }

@@ -42,7 +42,34 @@
           </div>
         </div>
         <div class="column is-three-quarters">
-          @php echo do_shortcode('[ajax_load_more repeater="template_1" post_type="course" posts_per_page="20" scroll="false" progress_bar="true" progress_bar_color="951b1b" button_label="More Courses" button_loading_label="Loading Courses..." orderby="meta_value" order="ASC" meta_key="abbreviation"]') @endphp
+          @php
+            $allCourses = new WP_Query(
+              array(
+                'post_type' => 'course',
+                'posts_per_page' => -1,
+                'meta_query' => array(
+                  array(
+                    'relation' => 'AND',
+                    'number' => array(
+                      'key' => 'course_number',
+                      'compare' => 'EXISTS',
+                    ),
+                    'abbr' => array(
+                      'key' => 'abbreviation',
+                      'compare' => 'EXISTS',
+                    )
+                  )
+                ),
+                'orderby' => array(
+                  'abbr' => 'ASC',
+                  'number', 'ASC',
+                ),
+                'fields' => 'ids',
+              )
+            );
+            $postIn = implode(',', $allCourses->posts);
+          @endphp
+          @php echo do_shortcode('[ajax_load_more repeater="template_1" post_type="course" posts_per_page="25" scroll="true" progress_bar="true" progress_bar_color="951b1b" button_label="More Courses" button_loading_label="Loading Courses..." post__in="' . $postIn . '" orderby="post__in"]') @endphp
         </div>{{-- is-three-quarters --}}
       @endslot
     @endcomponent

@@ -28,7 +28,7 @@ if(!class_exists('AlertWidget')) {
         }
         $widget_id = 'widget_' . $args['widget_id'];
         $payload = '';
-        $payload .= '<div class="card hs-post-card hs-alert-card">';
+        $payload .= '<div class="card hs-post-card hs-alert-card is-hidden-touch">';
         $payload .= '<div class="card-content">';
         $payload .= '<div class="content">';
         $payload .= sprintf(

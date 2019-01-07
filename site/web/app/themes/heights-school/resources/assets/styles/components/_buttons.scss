@@ -77,3 +77,38 @@ a.underline:hover {
     }
   }
 }
+
+// Paddle Buttons
+.menu-wrapper {
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: hidden;
+}
+
+.paddle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2em;
+  background-color: $primary-clear;
+  border: none;
+  color: $white;
+  font-size: 1.25rem;
+  padding: 0;
+}
+
+.left-paddle {
+  left: 0;
+}
+
+.right-paddle {
+  right: 0;
+}
+
+.paddle-padding-l {
+  padding-left: 32px;
+}
+
+.paddle-padding-r {
+  padding-right: 32px;
+}

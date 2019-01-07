@@ -1,6 +1,6 @@
 <section class="hs-nav-tabs">
-  <div class="container">
-    <div class="tabs">
+  <div class="container hs-horizontal-menu">
+    <div class="tabs is-marginless">
       @php
       if( $parentData['isChild'] && ! $parentData['isParent'] ) {
         wp_nav_menu( array(
@@ -20,5 +20,13 @@
       }
       @endphp
     </div>
+    <div class="paddles">
+  		<button class="left-paddle paddle is-hidden">
+  			<i class="fa fa-angle-left"></i>
+  		</button>
+  		<button class="right-paddle paddle is-hidden">
+  			<i class="fa fa-angle-right"></i>
+  		</button>
+  	</div>
   </div>
 </section>

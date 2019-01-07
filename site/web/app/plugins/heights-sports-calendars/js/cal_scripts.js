@@ -83,6 +83,14 @@
   // Function for adding game results to event object.
   function get_sport_data(sport_event) {
   	var resultExp = /\(([^)]+)\)/;
+    var messageExp = /\[(.*?)\]/;
+    // Check if event has message
+    var message_s = messageExp.exec(sport_event.summary);
+    if( message_s ) {
+      sport_event.results = null;
+  		sport_event.title = /\](.*)/.exec(sport_event.summary)[1].trim();
+      return;
+    }
   	var result_s = resultExp.exec(sport_event.summary);
   	if( result_s ) {
   		sport_event.results = {};

@@ -21,7 +21,10 @@
         </select>
       </div>
     </div>
-    <div class="hs-sports-record-container">
+    @php
+      $hide_record = 'is-hidden';
+    @endphp
+    <div class="hs-sports-record-container is-hidden">
       <span>Record this season:</span>
       <span id="hs-sports-record">0-0-0</span>
     </div>
