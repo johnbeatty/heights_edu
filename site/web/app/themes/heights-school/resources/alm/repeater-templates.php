@@ -37,7 +37,7 @@
       <span class="required is-block is-hidden-desktop">* Required Course</span>
   	<?php endif; ?>
   	<?php if( get_field( 'is_ap' ) ): ?>
-      <span class="ap has-text-green is-block">* AP Course</span>
+      <span class="ap has-text-green is-block is-hidden">* AP Course</span>
     <?php endif; ?>
   </div>
 </li>
@@ -95,5 +95,21 @@
     <span class="department">Grades: <?php echo $grades['lowest_grade'] . '-' . $grades['highest_grade']; ?> | Location: <?php the_field('location'); ?></span>
     <h2 class="course_name"><a href="<?php echo get_permalink(); ?>"><?php the_title(); ?></a></h2>
     <span>Advisors: <?php coauthors_posts_links(); ?></span>
+  </div>
+</li>
+
+<!-- Posts -->
+<!-- template_6 -->
+<li class="hs-repeater-course-item">
+  <a href="<?php echo get_permalink(); ?>">
+    <div class="hs-repeater-course-id is-hidden-mobile">
+      <div class="hs-repeater-id has-background-cover" style="background-image: url('<?php echo get_the_post_thumbnail_url(); ?>');">
+      </div>
+    </div>
+  </a>
+  <div class="hs-repeater-course-info">
+    <span class="department"><?php echo get_the_date(); ?></span>
+    <h2 class="course_name"><a href="<?php echo get_permalink(); ?>"><?php the_title(); ?></a></h2>
+    <span>by <?php coauthors_posts_links(); ?></span>
   </div>
 </li>
