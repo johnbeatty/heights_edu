@@ -3,6 +3,7 @@
 
   .hs-mfa-container {
     padding: 2.25rem;
+    z-index: 1;
   }
 
   .hs-hot-links {
@@ -84,6 +85,8 @@
 
 // Mobile Hero
 .hs-mfa-container-mobile {
+  z-index: 1;
+
   img.crest {
     max-width: 80px;
   }
@@ -127,7 +130,7 @@
   background: radial-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0));
   overflow: visible;
   background-repeat: no-repeat;
-  z-index: -1;
+  z-index: 0;
 }
 
 // Image Hero

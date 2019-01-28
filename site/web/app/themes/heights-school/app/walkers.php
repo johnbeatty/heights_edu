@@ -66,11 +66,22 @@
   */
   class Mobile_Walker_Nav_Menu extends Walker_Nav_Menu {
 
+      private $curName = null;
+      private $curUrl = null;
+
       function start_el(&$output, $item, $depth=0, $args=array(), $id=0 ) {
           if(in_array('menu-item-has-children', $item->classes) && ($depth == 0)) {
               // Display the element.
               $output .= sprintf(
                   '<li class="hs-accordion-top"><a class="mobile-nav-item">%s</a><i class="fa fa-angle-down"></i>',
+                  $item->title
+              );
+              $this->curName = $item->title;
+              $this->curUrl = $item->url;
+          } elseif (! in_array('menu-item-has-children', $item->classes) && ($depth == 0)) {
+              $output .= sprintf(
+                  '<li><a href="%s" class="mobile-nav-item">%s</a>',
+                  $item->url,
                   $item->title
               );
           } else {
@@ -89,6 +100,11 @@
       function start_lvl(&$output, $depth=0, $args=Array()) {
           // For first branch, add container divs with parent data.
           $output .= '<ul class="hs-accordion-content">';
+          $output .= sprintf(
+              '<li class="hs-accordion-child"><a href="%s">%s</a>',
+              $this->curUrl,
+              $this->curName . ' Page'
+          );
       }
 
       function end_lvl(&$output, $depth=0, $args=Array()) {
