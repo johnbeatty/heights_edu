@@ -179,60 +179,63 @@ export default {
 
 		// For Horizontal Scroll Paddles
     // Note to self: Make this less ugly soon.
-		function scroll_paddles( $ ) {
-      // For checking if overflow
-      var e = $('.hs-horizontal-menu .tabs');
-      function isOver() {
-        if( e[0].scrollWidth > e.width() ) {
-          return true;
-        } else {
-          return false;
-        }
-      }
-      function toggle_paddles(turnOn=false) {
-        var pLeft = $('.paddles .left-paddle');
-        var pRight = $('.paddles .right-paddle');
-        var first = $('.hs-horizontal-menu .tabs .menu .menu-item:first-child');
-        var last = $('.hs-horizontal-menu .tabs .menu .menu-item:last-child');
-        if (turnOn) {
-          pLeft.removeClass('is-hidden');
-          pRight.removeClass('is-hidden');
-          first.addClass('paddle-padding-l');
-          last.addClass('paddle-padding-r');
-        } else {
-          pLeft.addClass('is-hidden');
-          pRight.addClass('is-hidden');
-          first.removeClass('paddle-padding-l');
-          last.removeClass('paddle-padding-r');
-        }
-      }
-      // Initial check for overflow
-      $(document).ready( () => {
-        if (isOver()) {
-          toggle_paddles(true);
-        } else {
-          toggle_paddles(false);
-        }
-      })
-      // On Window resize
-      $(window).resize(function() {
-        if (isOver()) {
-          toggle_paddles(true);
-        } else {
-          toggle_paddles(false);
-        }
-      });
-			var scrollDuration = 300;
-			// scroll to left
-			$('.paddles .right-paddle').on('click', function() {
-				$('.tabs').animate( { scrollLeft: "+=200px"}, scrollDuration);
-			});
 
-			// scroll to right
-			$('.paddles .left-paddle').on('click', function() {
-				$('.tabs').animate( { scrollLeft: '-=200px' }, scrollDuration);
-			});
-		}
+    // DISABLED UNTIL I FIND A BETTER SOLUTION.
+
+		// function scroll_paddles( $ ) {
+    //   // For checking if overflow
+    //   var e = $('.hs-horizontal-menu .tabs');
+    //   function isOver() {
+    //     if( e[0].scrollWidth > e.width() ) {
+    //       return true;
+    //     } else {
+    //       return false;
+    //     }
+    //   }
+    //   function toggle_paddles(turnOn=false) {
+    //     var pLeft = $('.paddles .left-paddle');
+    //     var pRight = $('.paddles .right-paddle');
+    //     var first = $('.hs-horizontal-menu .tabs .menu .menu-item:first-child');
+    //     var last = $('.hs-horizontal-menu .tabs .menu .menu-item:last-child');
+    //     if (turnOn) {
+    //       pLeft.removeClass('is-hidden');
+    //       pRight.removeClass('is-hidden');
+    //       first.addClass('paddle-padding-l');
+    //       last.addClass('paddle-padding-r');
+    //     } else {
+    //       pLeft.addClass('is-hidden');
+    //       pRight.addClass('is-hidden');
+    //       first.removeClass('paddle-padding-l');
+    //       last.removeClass('paddle-padding-r');
+    //     }
+    //   }
+    //   // Initial check for overflow
+    //   $(document).ready( () => {
+    //     if (isOver()) {
+    //       toggle_paddles(true);
+    //     } else {
+    //       toggle_paddles(false);
+    //     }
+    //   })
+    //   // On Window resize
+    //   $(window).resize(function() {
+    //     if (isOver()) {
+    //       toggle_paddles(true);
+    //     } else {
+    //       toggle_paddles(false);
+    //     }
+    //   });
+		// 	var scrollDuration = 300;
+		// 	// scroll to left
+		// 	$('.paddles .right-paddle').on('click', function() {
+		// 		$('.tabs').animate( { scrollLeft: "+=200px"}, scrollDuration);
+		// 	});
+    //
+		// 	// scroll to right
+		// 	$('.paddles .left-paddle').on('click', function() {
+		// 		$('.tabs').animate( { scrollLeft: '-=200px' }, scrollDuration);
+		// 	});
+		// }
 
 		// Enable functionality
 		hs_image_modal( jQuery );
@@ -244,7 +247,7 @@ export default {
 		expand_box( jQuery );
 		open_search( jQuery );
 		jQuery(document).ready( clone_alert );
-		scroll_paddles( jQuery );
+		// scroll_paddles( jQuery );
 	},
 	finalize() {
 		// JavaScript to be fired on all pages, after page specific JS is fired

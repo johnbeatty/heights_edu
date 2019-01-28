@@ -6,11 +6,17 @@
 
 <footer class="footer">
   <div class="container content">
-    <p>
-      <strong>The Heights School Theme</strong> by <a href="https://heights.edu">George Martin</a>.
-    </p>
-    <p>
-      I'll add information to this later.
-    </p>
+    <div class="columns">
+      <div class="column is-hs-footer-left">
+        @php
+          dynamic_sidebar( 'footer-left' )
+        @endphp
+      </div>
+      <div class="column is-hs-footer-right">
+        @php
+          dynamic_sidebar( 'footer-right' )
+        @endphp
+      </div>
+    </div>
   </div>
 </footer>

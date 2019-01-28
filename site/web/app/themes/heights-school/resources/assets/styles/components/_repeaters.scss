@@ -76,7 +76,7 @@
 
       h2 {
         margin: 0;
-        font-weight: bolder;
+        font-weight: 300;
         font-size: 1.5rem;
       }
 
@@ -97,4 +97,12 @@
   .button {
     margin: 15px 0;
   }
+}
+
+.hs-camp-week-title {
+  margin: 0.3rem 0 0.6rem 0 !important;
+  padding: 0.3em 0 !important;
+  color: $primary !important;
+  font-size: 1.25rem !important;
+  border-bottom: 1px solid $primary;
 }

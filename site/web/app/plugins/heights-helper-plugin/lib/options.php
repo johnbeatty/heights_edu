@@ -1,0 +1,101 @@
+<?php
+
+function hhelper_create_plugin_settings_page() {
+    // Add the menu item and page
+    $page_title = 'Heights Helper Settings';
+    $menu_title = 'Heights Helper';
+    $capability = 'manage_options';
+    $slug = 'hhelper_options';
+    $callback = 'hhelper_plugin_settings_page_content';
+    $icon = 'dashicons-admin-generic';
+    $position = 100;
+
+    add_menu_page( $page_title, $menu_title, $capability, $slug, $callback, $icon, $position );
+}
+
+function hhelper_plugin_settings_page_content() { ?>
+    <div class="wrap">
+        <h2>Heights Helper Settings</h2>
+        <form method="post" action="options.php">
+            <?php
+                settings_fields( 'hhelper_options' );
+                do_settings_sections( 'hhelper_options' );
+                submit_button();
+            ?>
+        </form>
+    </div> <?
+}
+
+add_action( 'admin_init', 'hhelper_setup_sections' );
+add_action( 'admin_menu', 'hhelper_create_plugin_settings_page' );
+add_action( 'admin_init', 'hhelper_setup_fields' );
+
+
+function hhelper_setup_sections() {
+    add_settings_section( 'hhelper_weather_alert', 'Weather Alert Notification', 'hhelper_section_callback', 'hhelper_options' );
+}
+
+function hhelper_section_callback( $arguments ) {
+    switch( $arguments['id'] ){
+        case 'hhelper_weather_alert':
+            echo 'Display and edit the weather alert that will appear underneath the main nav bar.';
+            break;
+    }
+}
+
+function hhelper_setup_fields() {
+    $fields = array(
+        array(
+            'uid' => 'alert_message',
+            'label' => 'Alert Message',
+            'section' => 'hhelper_weather_alert',
+            'type' => 'textarea',
+            'options' => false,
+            'placeholder' => 'Write message here...',
+            'helper' => '',
+            'supplemental' => 'Keep message brief.',
+            'default' => ''
+        ),
+        array(
+            'uid' => 'enable_alert',
+            'label' => 'Enable Alert',
+            'section' => 'hhelper_weather_alert',
+            'type' => 'checkbox',
+            'options' => false,
+            'placeholder' => '',
+            'helper' => '',
+            'supplemental' => 'Check this box to enable alert message.',
+            'default' => ''
+        )
+    );
+    foreach( $fields as $field ){
+        add_settings_field( $field['uid'], $field['label'], 'hhelper_field_callback', 'hhelper_options', $field['section'], $field );
+        register_setting( 'hhelper_options', $field['uid'] );
+    }
+}
+
+function hhelper_field_callback( $arguments ) {
+    $value = get_option( $arguments['uid'] );
+    if( ! $value ){
+        $value = $arguments['default'];
+    }
+    switch( $arguments['type'] ){
+        case 'text':
+            printf( '<input name="%1$s" id="%1$s" type="%2$s" placeholder="%3$s" value="%4$s" style="width:100%%;max-width:600px;" />', $arguments['uid'], $arguments['type'], $arguments['placeholder'], $value );
+            break;
+        case 'checkbox':
+            printf( '<input name="%1$s" id="%1$s" type="%2$s" placeholder="%3$s" value="1" ', $arguments['uid'], $arguments['type'], $arguments['placeholder'], $value );
+            checked(1, $value, true);
+            echo '/>';
+            break;
+        case 'textarea':
+            printf( '<textarea name="%1$s" id="%1$s" placeholder="%2$s" rows="5" cols="50">%3$s</textarea>', $arguments['uid'], $arguments['placeholder'], $value );
+            break;
+    }
+    if( $helper = $arguments['helper'] ){
+        printf( '<span class="helper"> %s</span>', $helper ); // Show it
+    }
+    if( $supplimental = $arguments['supplemental'] ){
+        printf( '<p class="description">%s</p>', $supplimental ); // Show it
+    }
+}

@@ -1,6 +1,6 @@
 <div class="hero is-primary-bg">
   <div class="hero-body">
-    <h1 class="has-text-centered has-text-white section-title">Upcoming Events</h1>
+    <h1 class="has-text-centered has-text-white hs-fp-section-title">Upcoming Events</h1>
     <div class="container">
       <div class="columns is-flex-start">
         @while ( have_rows('upcoming_events') ) @php the_row() @endphp

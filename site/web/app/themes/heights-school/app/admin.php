@@ -28,7 +28,6 @@ add_action('admin_init', function () {
 });
 
 /**
- * For adding a class to ACF WYSIWYG editors
+ * Temporary fix for overriding minireset.scss which overrides everything else.
  */
-
  add_editor_style();

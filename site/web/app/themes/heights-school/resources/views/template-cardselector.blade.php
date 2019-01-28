@@ -43,9 +43,11 @@
             </div>
           </div>{{-- is-two-thirds --}}
           <div class="column is-one-quarter">
-            @include('partials.components.sidebar', [
-              'sidebars' => ['parents'],
-            ])
+            @if (get_field('sidebar_sidebar'))
+              @include('partials.components.sidebar', [
+                'sidebars' => get_field('sidebar_sidebar'),
+              ])
+            @endif
           </div>{{-- is-one-third --}}
         </div>{{-- columns --}}
       </div>{{-- container --}}

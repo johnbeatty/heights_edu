@@ -20,13 +20,14 @@
       }
       @endphp
     </div>
-    <div class="paddles">
+    {{-- Paddles commented out because they do more harm than good. --}}
+    {{-- <div class="paddles">
   		<button class="left-paddle paddle is-hidden">
   			<i class="fa fa-angle-left"></i>
   		</button>
   		<button class="right-paddle paddle is-hidden">
   			<i class="fa fa-angle-right"></i>
   		</button>
-  	</div>
+  	</div> --}}
   </div>
 </section>

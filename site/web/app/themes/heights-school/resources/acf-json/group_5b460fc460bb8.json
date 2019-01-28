@@ -98,6 +98,61 @@
             "delay": 0
         },
         {
+            "key": "field_5c4f03cd08a9d",
+            "label": "Summer Assignment",
+            "name": "summer_assignment",
+            "type": "group",
+            "instructions": "Use this section to add a summer assignment to your course.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_5c4f040a08a9e",
+                    "label": "Enable Summer Assignment",
+                    "name": "enable_summer_assignment",
+                    "type": "true_false",
+                    "instructions": "Enable the summer assignment for this course?",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "message": "This will make it appear on the syllabus, as well as the \"Summer Assignments\" page.",
+                    "default_value": 0,
+                    "ui": 1,
+                    "ui_on_text": "Enabled",
+                    "ui_off_text": "Disabled"
+                },
+                {
+                    "key": "field_5c4f046208a9f",
+                    "label": "Summer Assignment",
+                    "name": "summer_assignment",
+                    "type": "wysiwyg",
+                    "instructions": "Use this area to write your summer assignment. You can include links to additional documents as well.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "tabs": "all",
+                    "toolbar": "full",
+                    "media_upload": 1,
+                    "delay": 1
+                }
+            ]
+        },
+        {
             "key": "field_5b462d8a0712b",
             "label": "Semesters",
             "name": "semesters",
@@ -225,11 +280,6 @@
                 "param": "post_type",
                 "operator": "==",
                 "value": "course"
-            },
-            {
-                "param": "current_user_role",
-                "operator": "==",
-                "value": "administrator"
             }
         ]
     ],
@@ -241,5 +291,5 @@
     "hide_on_screen": "",
     "active": 1,
     "description": "",
-    "modified": 1543440407
+    "modified": 1548683599
 }

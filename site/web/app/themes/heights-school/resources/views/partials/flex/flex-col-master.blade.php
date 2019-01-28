@@ -1,5 +1,9 @@
-@if ( have_rows( 'page_content' ) )
-  @while ( have_rows( 'page_content' ) ) @php the_row() @endphp
+@if ( ! isset($flex_field) )
+  @php $flex_field = 'page_content' @endphp
+@endif
+
+@if ( have_rows( $flex_field ) )
+  @while ( have_rows( $flex_field ) ) @php the_row() @endphp
     @if (get_row_layout() == 'text' )
       @include('partials.flex.flex-col-content')
     @elseif (get_row_layout() == 'accordion' )

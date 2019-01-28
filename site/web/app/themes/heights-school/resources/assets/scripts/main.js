@@ -13,7 +13,9 @@ import templateSidebarFixed from './routes/fixedSidebar';
 import templateCourses from './routes/courses';
 import templateSportsData from './routes/sportsDirectory';
 import singleSport from './routes/sports';
-import authors from './routes/authors';
+import templateAuthors from './routes/authors';
+import templateCamps from './routes/camps';
+import templateSummerAssignments from './routes/summerAssignments';
 
 /** Populate Router instance with DOM routes */
 const routes = new Router({
@@ -32,7 +34,11 @@ const routes = new Router({
   // Single Sports Template
   singleSport,
   // Faculty & Staff Directory Template
-  authors,
+  templateAuthors,
+  // Camps Template
+  templateCamps,
+  // Summer Assignments Template
+  templateSummerAssignments,
 });
 
 // Load Events

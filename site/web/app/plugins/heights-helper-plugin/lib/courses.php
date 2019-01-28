@@ -45,8 +45,12 @@ if( function_exists('get_coauthors') && function_exists('get_field') ) {
      * Function for getting custom fields from course post-type.
      * @return Array
      */
-    function hs_get_course_info() {
-        global $post;
+    function hs_get_course_info($postObj = null) {
+        if ($postObj == null) {
+            global $post;
+        } else {
+            $post = $postObj;
+        }
         if( get_post_type() != 'course' ) {
             return;
         }

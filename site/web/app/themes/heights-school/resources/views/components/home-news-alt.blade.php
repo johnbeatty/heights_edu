@@ -1,7 +1,7 @@
 {{-- I'm 99% sure I made this to test stuff and it's not used anywhere, but I didn't delete it because I'm not certain. --}}
 <section id="news-block">
   <div class="container is-fluid content">
-    <h1 class="has-text-centered">Heights News</h1>
+    <h1 class="has-text-centered hs-fp-section-title">Heights News</h1>
     <div class="tile is-ancestor">
       <div class="tile is-4 is-parent">
         <div

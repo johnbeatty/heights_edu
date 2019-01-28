@@ -18,6 +18,7 @@
             "choices": {
                 "about": "About",
                 "admissions": "Admissions",
+                "alumni": "Alumni",
                 "athletics": "Athletics",
                 "explore": "Explore",
                 "giving": "Giving",
@@ -395,5 +396,5 @@
     "hide_on_screen": "",
     "active": 1,
     "description": "",
-    "modified": 1544731241
+    "modified": 1548692477
 }

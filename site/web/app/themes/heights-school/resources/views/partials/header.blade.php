@@ -64,6 +64,19 @@
       @endphp
     </nav>{{-- .hs-bottom-nav --}}
 
+    {{-- For desktop weather alert --}}
+    @if ( function_exists( 'hhelper_create_plugin_settings_page' ) )
+      @php
+      $alertEnabled = get_option('enable_alert');
+      $alertMessage = get_option('alert_message');
+      @endphp
+      @if ( $alertEnabled )
+        <div class="hs-weather-alert-container is-flex is-centered">
+          <span class="hs-weather-alert-message">@php echo $alertMessage @endphp</span>
+        </div>
+      @endif
+    @endif
+
   </div>{{-- .hs-navs-container --}}
 
 {{-- END FULL NAVBARS --}}
@@ -137,3 +150,16 @@
 
 
 </header>
+
+{{-- For mobile weather alert --}}
+@if ( function_exists( 'hhelper_create_plugin_settings_page' ) )
+  @php
+  $alertEnabled = get_option('enable_alert');
+  $alertMessage = get_option('alert_message');
+  @endphp
+  @if ( $alertEnabled )
+    <div class="hs-weather-alert-container is-flex is-centered is-hidden-desktop" @if (is_front_page()) style="position:absolute;" @endif>
+      <span class="hs-weather-alert-message">@php echo $alertMessage @endphp</span>
+    </div>
+  @endif
+@endif

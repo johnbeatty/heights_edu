@@ -90,11 +90,14 @@ add_action('widgets_init', function () {
     $sidebars = [
         'about' => 'About',
         'admissions' => 'Admissions',
+        'alumni' => 'Alumni',
         'athletics' => 'Athletics',
         'explore' => 'Explore',
         'giving' => 'Giving',
         'library' => 'Library',
         'parents' => 'Parents',
+        'footer-left' => 'Footer (Left)',
+        'footer-right' => 'Footer (Right)'
     ];
     foreach( $sidebars as $id => $name) {
         register_sidebar([
@@ -102,10 +105,6 @@ add_action('widgets_init', function () {
             'id'            => 'sidebar-' . $id
         ] + $config);
     }
-    register_sidebar([
-        'name'          => __('Footer', 'sage'),
-        'id'            => 'sidebar-footer'
-    ] + $config);
 });
 
 /**

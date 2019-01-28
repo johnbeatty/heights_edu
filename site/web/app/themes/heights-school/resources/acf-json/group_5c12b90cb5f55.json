@@ -3,6 +3,62 @@
     "title": "[Page] Front Page",
     "fields": [
         {
+            "key": "field_5c4b241814ea6",
+            "label": "Hero Buttons",
+            "name": "hero_buttons",
+            "type": "repeater",
+            "instructions": "Buttons for the bottom of the hero on the home page.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "collapsed": "field_5c4b243a14ea7",
+            "min": 0,
+            "max": 4,
+            "layout": "table",
+            "button_label": "Add Button...",
+            "sub_fields": [
+                {
+                    "key": "field_5c4b243a14ea7",
+                    "label": "Button Text",
+                    "name": "button_text",
+                    "type": "text",
+                    "instructions": "What should the button say?",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "maxlength": ""
+                },
+                {
+                    "key": "field_5c4b245414ea8",
+                    "label": "Button Link",
+                    "name": "button_link",
+                    "type": "url",
+                    "instructions": "Where should this button link?",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "placeholder": ""
+                }
+            ]
+        },
+        {
             "key": "field_5c12b943353c5",
             "label": "News Selector",
             "name": "news_selector",
@@ -206,6 +262,25 @@
             "max_height": "",
             "max_size": "",
             "mime_types": ""
+        },
+        {
+            "key": "field_5c4b6b90c135d",
+            "label": "Forum API endpoint",
+            "name": "forum_api_endpoint",
+            "type": "text",
+            "instructions": "Specify a url endpoint for the Forum API (don't mess with this unless you know what you're doing).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "maxlength": ""
         }
     ],
     "location": [
@@ -225,5 +300,5 @@
     "hide_on_screen": "",
     "active": 1,
     "description": "",
-    "modified": 1544799704
+    "modified": 1548446638
 }

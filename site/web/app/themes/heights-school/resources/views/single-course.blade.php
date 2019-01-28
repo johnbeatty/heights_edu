@@ -4,7 +4,10 @@
 
 @extends('layouts.flex')
 
-@php $course_info = hs_get_course_info() @endphp
+@php
+  $course_info = hs_get_course_info();
+  $summer_assignment = get_field('summer_assignment');
+@endphp
 
 @while(have_posts()) @php the_post() @endphp
   @section('hero')
@@ -20,7 +23,10 @@
           <li><a href="#course-requirements">Requirements</a></li>
           <li><a href="#successful-students">Successful Students</a></li>
           @if (get_field('additional_resources'))
-            <li><a href="#additiona-resources">Additional Resources</a></li>
+            <li><a href="#additional-resources">Additional Resources</a></li>
+          @endif
+          @if ($summer_assignment['enable_summer_assignment'])
+            <li><a href="#summer-assignment">Summer Assignment</a></li>
           @endif
         </ul>
       @endslot
@@ -53,10 +59,15 @@
           <span class='hs-anchor' id='successful-students'></span>
           <h2>Successful Students</h2>
           @php the_field('successful_students') @endphp
-          @if (get_field('additiona_resources'))
+          @if (get_field('additional_resources'))
             <span class='hs-anchor' id='additional-resources'></span>
             <h2>Additional Resources</h2>
             @php the_field('additional_resources') @endphp
+          @endif
+          @if ($summer_assignment['enable_summer_assignment'])
+            <span class='hs-anchor' id='summer-assignment'></span>
+            <h2>Summer Assignment</h2>
+            @php echo $summer_assignment['summer_assignment'] @endphp
           @endif
         </div>{{-- is-two-thirds --}}
       @endslot

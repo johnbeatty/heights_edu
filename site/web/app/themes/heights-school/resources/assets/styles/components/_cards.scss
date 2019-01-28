@@ -20,3 +20,8 @@
     }
   }
 }
+
+// Fixes modal card title overflow.
+.modal-card-title {
+  flex-shrink: unset !important;
+}
