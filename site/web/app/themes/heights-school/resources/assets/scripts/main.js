@@ -16,6 +16,7 @@ import singleSport from './routes/sports';
 import templateAuthors from './routes/authors';
 import templateCamps from './routes/camps';
 import templateSummerAssignments from './routes/summerAssignments';
+import error404 from './routes/404.js';
 
 /** Populate Router instance with DOM routes */
 const routes = new Router({
@@ -39,6 +40,8 @@ const routes = new Router({
   templateCamps,
   // Summer Assignments Template
   templateSummerAssignments,
+  // 404 page
+  error404,
 });
 
 // Load Events

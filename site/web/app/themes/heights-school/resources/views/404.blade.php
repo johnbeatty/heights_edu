@@ -1,12 +1,28 @@
-@extends('layouts.app')
+@extends('layouts.flex')
 
-@section('content')
-  @include('partials.page-header')
-
-  @if (!have_posts())
-    <div class="alert alert-warning">
-      {{ __('Sorry, but the page you were trying to view does not exist.', 'sage') }}
+@section('hero')
+  <section class="hero is-primary has-background-cover has-comp-padding">
+    <div class="hero-body">
+      <div class="container">
+        <div class="hs-404-quote">
+          <h1 class="hs-blockquote is-marginless has-text-white" id="hs-404-quote"></h1>
+          <h2 class="hs-blockquote-cite is-marginless has-text-white" id="hs-404-quote-author"></h2>
+        </div>
+      </div>
     </div>
-    {!! get_search_form(false) !!}
-  @endif
+  </section>
+@endsection
+
+@section('content-flex')
+  <div class="container">
+    <div class="section">
+      <h1>
+        Sorry, the page could not be found!
+      </h1>
+      <p>
+        You can use the search bar below to try to find what you are looking for.
+      </p>
+      @php echo get_search_form() @endphp
+    </div>
+  </div>
 @endsection

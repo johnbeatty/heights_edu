@@ -32,6 +32,7 @@
               'items_wrap' => '%3$s',
               'echo' => false,
               'depth'=> 1,
+
             );
             print ( wp_nav_menu( $calendar_args ) );
             @endphp

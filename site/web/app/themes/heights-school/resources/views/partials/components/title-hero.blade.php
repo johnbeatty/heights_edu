@@ -1,6 +1,11 @@
+@php
+  $bg_position = get_field('featured_image_position');
+  $bg_position = $bg_position ? $bg_position : 'center';
+@endphp
+
 <section
   class="hero is-primary is-medium has-background-cover has-comp-padding is-bold"
-  style="background-image:url({{ get_the_post_thumbnail_url(null, '16-9')}})">
+  style="background-image:url({{ get_the_post_thumbnail_url(null, '16-9')}}); background-position: center {{$bg_position}}">
   <div class="hero-body has-overlay">
     <div class="container">
       <div class="columns">

@@ -160,7 +160,11 @@
   text-align: left;
   font-family: filosofia, serif;
   font-style: italic;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+
+  @media screen and (max-width: 1023px) {
+    font-size: 1.5rem !important;
+    padding: 0 15px;
+  }
 
   &::before {
     content: "\201C";
@@ -171,12 +175,21 @@
     padding-left: 10px;
     top: -10px;
     left: -20px;
+
+    @media screen and (max-width: 1023px) {
+      font-size: 3rem !important;
+    }
   }
 }
 
 .hs-blockquote-cite {
   font-family: filosofia-basic-small-caps, serif;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
   text-align: left;
+  font-size: 1.5rem;
   padding: 10px 40px;
+
+  @media screen and (max-width: 1023px) {
+    font-size: 1.25rem !important;
+    padding: 10px 15px;
+  }
 }

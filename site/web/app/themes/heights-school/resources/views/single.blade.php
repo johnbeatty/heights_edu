@@ -4,6 +4,7 @@
   @section('hero')
     @include('partials.components.title-hero',[
       'crumb' => ['url' => get_permalink( get_option( 'page_for_posts' )), 'title' => 'News'],
+      'subheading' => get_field('subheading'),
     ])
   @endsection
 
