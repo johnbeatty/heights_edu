@@ -5,7 +5,7 @@
       <div class="hs-mfa-container-mobile is-hidden-desktop is-flex-column is-centered">
         <img class="crest" src="@php echo get_template_directory_uri() . '/assets/images/crest.svg' @endphp" />
         <h2 class="is-hs-font has-text-white">The Heights School</h2>
-        <img class="mfa" src="https://heights.edu/wp-content/uploads/2017/07/mfa.svg" />
+        <img class="mfa" src="@php echo get_template_directory_uri() . '/assets/images/crest.svg' @endphp" />
         <div class="hs-fp-mobile-list is-flex is-centered">
           @while (have_rows('hero_buttons')) @php the_row() @endphp
             <a href="{{get_sub_field('button_link')}}" class="button is-primary is-outlined is-inverted hs-fp-list-button">{{get_sub_field('button_text')}}</a>
