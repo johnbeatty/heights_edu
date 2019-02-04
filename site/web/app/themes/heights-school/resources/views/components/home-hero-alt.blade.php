@@ -18,7 +18,7 @@
       <div class="hs-mfa-container has-text-centered is-centered is-hidden-touch is-flex is-flex-column is-centered">
         <h2 class="is-hs-font has-size-3 has-text-white is-marginless">The Heights School</h2>
         <span class="is-hs-font hs-fp-subtitle has-text-white">An independent day-school for boys grades 3-12</span>
-        <img src="https://heights.edu/wp-content/uploads/2017/07/mfa.svg" />
+        <img src="@php echo get_template_directory_uri() . '/assets/images/crest.svg' @endphp" />
       </div>{{-- .hs-mfa-container --}}
       <div class="hs-fp-bg-shadow">
       </div>
