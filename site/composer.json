@@ -45,8 +45,8 @@
     "wpackagist-plugin/custom-post-type-ui": "1.5.8",
     "wpackagist-plugin/wordpress-seo": "8.3.0",
     "wpackagist-plugin/wp-smushit": "2.9.1",
-    "wpackagist-plugin/redirection": "3.7.3"
-
+    "wpackagist-plugin/redirection": "3.7.3",
+    "wpackagist-plugin/postmark-approved-wordpress-plugin": "1.11.2"
   },
   "require-dev": {
     "squizlabs/php_codesniffer": "^3.0.2"
