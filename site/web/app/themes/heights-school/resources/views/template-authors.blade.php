@@ -51,11 +51,11 @@
                 'value' => 'staff',
                 'compare' => 'LIKE'
               ),
-              array(
-                'key' => 'employee_type',
-                'value' => 'coach',
-                'compare' => 'LIKE'
-              )
+              // array(
+              //   'key' => 'employee_type',
+              //   'value' => 'coach',
+              //   'compare' => 'LIKE'
+              // )
             ),
             'meta_key' => 'last_name',
             'orderby' => 'meta_value',
