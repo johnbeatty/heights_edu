@@ -248,3 +248,10 @@
     opacity: 0;
   }
 }
+
+// Sectioned Content Fix
+.hs-section {
+  div:last-child {
+    min-height: 60vh;
+  }
+}
