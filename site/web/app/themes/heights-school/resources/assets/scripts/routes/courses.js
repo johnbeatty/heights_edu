@@ -1,5 +1,8 @@
 export default {
   init() {
+
+    /*global ajaxloadmore*/
+
     var alm_is_animating = false;
 
     jQuery(document).ready( () => {
@@ -56,7 +59,7 @@ export default {
       form.data( 'meta-value', values );
       form.data( 'meta-compare', compare );
       var data = form.data();
-      jQuery.fn.almFilter(300, 'slide', data);
+      ajaxloadmore.filter(300, 'slide', data);
       alm_is_animating = false;
     }
 
@@ -76,7 +79,7 @@ export default {
           form.data( 'taxonomy-operator' , 'IN' );
         }
         var data = form.data();
-        jQuery.fn.almFilter(300, 'slide', data);
+        ajaxloadmore.filter(300, 'slide', data);
         alm_is_animating = false;
       }
     }

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "925bc8a7659b0cc9604ce2417ff5f752",
+    "content-hash": "fab5242a809a224eaf6fcb9a44c14165",
     "packages": [
         {
             "name": "composer/installers",
@@ -485,7 +485,7 @@
         },
         {
             "name": "wpackagist-plugin/ajax-load-more",
-            "version": "3.7",
+            "version": "5.0.2",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/ajax-load-more/",
@@ -493,7 +493,7 @@
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/ajax-load-more.zip?timestamp=1537379735",
+                "url": "https://downloads.wordpress.org/plugin/ajax-load-more.zip?timestamp=1554404313",
                 "reference": null,
                 "shasum": null
             },
