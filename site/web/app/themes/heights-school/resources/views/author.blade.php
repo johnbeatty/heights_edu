@@ -34,7 +34,7 @@
                 <ul>
                   <li><i class="fa fa-graduation-cap"></i>{{ get_field('degrees', $uid) }}</li>
                   <li><i class="fa fa-trophy"></i>At The Heights since {{ get_field('year_hired', $uid) }}</li>
-                  <li><a href="tel:3013650772,{{ get_field('extension', $uid)}}"><i class="fa fa-phone"></i>301.365.0772 ext. {{ get_field('extension', $uid)}}</a></li>
+                  <li><a href="tel:3013650772,{{ get_field('extension', $uid)}}"><i class="fa fa-phone"></i>301.365.0227 ext. {{ get_field('extension', $uid)}}</a></li>
                   <li><a href="mailto:{{ get_the_author_meta('user_email', $authorID) }}"><i class="fa fa-envelope"></i>{{ get_the_author_meta('user_email', $authorID) }}</a></li>
                 </ul>
               </div>
