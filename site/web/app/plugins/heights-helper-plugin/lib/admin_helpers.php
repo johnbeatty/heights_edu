@@ -1,0 +1,49 @@
+<?php
+
+function hs_notify_post_update_email( $post_id ) {
+
+    // Jump out of function if post is revision.
+    if ( wp_is_post_revision( $post_id ) ) {
+		return;
+    }
+
+    // Specify Emails.
+    $admins = array( 'gmartin@heights.edu' );
+
+    // Get the post type.
+    $postType = get_post_type( $post_id );
+    $monitoredTypes = array( 'page', 'course', 'sport', 'club', 'camp' );
+
+    // Jump out of function if we don't care about the post type.
+    if ( ! in_array( $postType, $monitoredTypes ) ) {
+        return;
+    }
+
+    // Global Post Information
+    $title = get_the_title( $post_id );
+    $url = get_the_permalink( $post_id );
+    $time  = get_post_modified_time( 'n.j.y g:ia', null, $post_id, null );
+    $last_id = get_post_meta( $post_id, '_edit_last', true );
+    $last_user = get_userdata( $last_id )->display_name;
+
+    $subject = sprintf(
+        '%s UPDATE: %s at %s.',
+        strtoupper($postType),
+        $title,
+        $time
+    );
+
+    $message = "The following %s was updated.\n\n";
+    $message .= "Please review the changes here: %s.\n";
+    $message .= "Update made by: %s.";
+    $message = sprintf(
+        $message,
+        $postType,
+        $url,
+        $last_user
+    );
+
+    wp_mail( $admins, $subject, $message );
+}
+
+add_action( 'save_post', 'hs_notify_post_update_email' );
