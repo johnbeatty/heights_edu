@@ -4,7 +4,7 @@ function hs_notify_post_update_email( $post_id ) {
 
     // Jump out of function if post is revision.
     if ( wp_is_post_revision( $post_id ) ) {
-		return;
+        return;
     }
 
     // Specify Emails.
@@ -34,16 +34,32 @@ function hs_notify_post_update_email( $post_id ) {
     );
 
     $message = "The following %s was updated.\n\n";
+    $message .= "%s\n\n";
     $message .= "Please review the changes here: %s.\n";
     $message .= "Update made by: %s.";
     $message = sprintf(
         $message,
         $postType,
+        $title,
         $url,
         $last_user
     );
 
-    wp_mail( $admins, $subject, $message );
+    function hs_parse_emails( $field ) {
+        $emails = explode(',', $field);
+        $emails = array_map('trim', $emails);
+        return $emails;
+    }
+
+    function hs_send_email_notification( $postType, $subject, $message ) {
+        $option = sprintf( "hs_%s_updates", $postType );
+        $emails = hs_parse_emails( get_option($option) );
+        wp_mail( $emails, $subject, $message );
+        return;
+    }
+
+    hs_send_email_notification( $postType, $subject, $message );
+    return;
 }
 
 add_action( 'save_post', 'hs_notify_post_update_email' );
