@@ -68,8 +68,8 @@
     {{-- For desktop weather alert --}}
     @if ( function_exists( 'hhelper_create_plugin_settings_page' ) )
       @php
-      $alertEnabled = get_option('enable_alert');
-      $alertMessage = get_option('alert_message');
+      $alertEnabled = get_option('hs_enable_alert');
+      $alertMessage = get_option('hs_alert_message');
       @endphp
       @if ( $alertEnabled )
         <div class="hs-weather-alert-container is-flex is-centered">

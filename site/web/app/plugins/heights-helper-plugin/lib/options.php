@@ -33,6 +33,7 @@ add_action( 'admin_init', 'hhelper_setup_fields' );
 
 function hhelper_setup_sections() {
     add_settings_section( 'hhelper_weather_alert', 'Weather Alert Notification', 'hhelper_section_callback', 'hhelper_options' );
+    add_settings_section( 'hhelper_notify_emails', 'Notification Emails', 'hhelper_section_callback', 'hhelper_options' );
 }
 
 function hhelper_section_callback( $arguments ) {
@@ -40,13 +41,16 @@ function hhelper_section_callback( $arguments ) {
         case 'hhelper_weather_alert':
             echo 'Display and edit the weather alert that will appear underneath the main nav bar.';
             break;
+        case 'hhelper_notify_emails':
+            echo 'Specify where to send emails when content is updated on the site.';
+            break;
     }
 }
 
 function hhelper_setup_fields() {
     $fields = array(
         array(
-            'uid' => 'alert_message',
+            'uid' => 'hs_alert_message',
             'label' => 'Alert Message',
             'section' => 'hhelper_weather_alert',
             'type' => 'textarea',
@@ -57,7 +61,7 @@ function hhelper_setup_fields() {
             'default' => ''
         ),
         array(
-            'uid' => 'enable_alert',
+            'uid' => 'hs_enable_alert',
             'label' => 'Enable Alert',
             'section' => 'hhelper_weather_alert',
             'type' => 'checkbox',
@@ -65,6 +69,61 @@ function hhelper_setup_fields() {
             'placeholder' => '',
             'helper' => '',
             'supplemental' => 'Check this box to enable alert message.',
+            'default' => ''
+        ),
+        array(
+            'uid' => 'hs_page_updates',
+            'label' => 'Pages',
+            'section' => 'hhelper_notify_emails',
+            'type' => 'text',
+            'options' => false,
+            'placeholder' => '',
+            'helper' => '',
+            'supplemental' => 'Use commas to separate multiple email addresses.',
+            'default' => ''
+        ),
+        array(
+            'uid' => 'hs_course_updates',
+            'label' => 'Courses',
+            'section' => 'hhelper_notify_emails',
+            'type' => 'text',
+            'options' => false,
+            'placeholder' => '',
+            'helper' => '',
+            'supplemental' => 'Use commas to separate multiple email addresses.',
+            'default' => ''
+        ),
+        array(
+            'uid' => 'hs_sport_updates',
+            'label' => 'Sports',
+            'section' => 'hhelper_notify_emails',
+            'type' => 'text',
+            'options' => false,
+            'placeholder' => '',
+            'helper' => '',
+            'supplemental' => 'Use commas to separate multiple email addresses.',
+            'default' => ''
+        ),
+        array(
+            'uid' => 'hs_club_updates',
+            'label' => 'Clubs',
+            'section' => 'hhelper_notify_emails',
+            'type' => 'text',
+            'options' => false,
+            'placeholder' => '',
+            'helper' => '',
+            'supplemental' => 'Use commas to separate multiple email addresses.',
+            'default' => ''
+        ),
+        array(
+            'uid' => 'hs_camp_updates',
+            'label' => 'Camps',
+            'section' => 'hhelper_notify_emails',
+            'type' => 'text',
+            'options' => false,
+            'placeholder' => '',
+            'helper' => '',
+            'supplemental' => 'Use commas to separate multiple email addresses.',
             'default' => ''
         )
     );
@@ -95,7 +154,7 @@ function hhelper_field_callback( $arguments ) {
     if( $helper = $arguments['helper'] ){
         printf( '<span class="helper"> %s</span>', $helper ); // Show it
     }
-    if( $supplimental = $arguments['supplemental'] ){
-        printf( '<p class="description">%s</p>', $supplimental ); // Show it
+    if( $supplemental = $arguments['supplemental'] ){
+        printf( '<p class="description">%s</p>', $supplemental ); // Show it
     }
 }
