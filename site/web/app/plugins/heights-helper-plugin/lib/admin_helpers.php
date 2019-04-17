@@ -3,12 +3,9 @@
 function hs_notify_post_update_email( $post_id ) {
 
     // Jump out of function if post is revision.
-    if ( wp_is_post_revision( $post_id ) ) {
+    if ( wp_is_post_revision( $post_id ) || get_post_status( $post_id ) !== 'publish' ) {
         return;
     }
-
-    // Specify Emails.
-    $admins = array( 'gmartin@heights.edu' );
 
     // Get the post type.
     $postType = get_post_type( $post_id );
