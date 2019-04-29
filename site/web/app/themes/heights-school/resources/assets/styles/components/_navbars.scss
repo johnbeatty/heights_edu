@@ -15,6 +15,11 @@
   padding-left: 40px;
 }
 
+// Adding padding to Bulma Tabs
+.tabs a {
+  padding-bottom: 12px;
+}
+
 .hs-navs-container {
   position: fixed;
   width: 100%;
