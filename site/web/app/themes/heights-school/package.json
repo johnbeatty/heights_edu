@@ -103,6 +103,8 @@
     "yargs": "~11.0.0"
   },
   "dependencies": {
+    "@fortawesome/fontawesome-svg-core": "^1.2.17",
+    "@fortawesome/free-brands-svg-icons": "^5.8.1",
     "@glidejs/glide": "^3.2.2",
     "bulma": "^0.5.3",
     "jquery": "^3.3.1",
