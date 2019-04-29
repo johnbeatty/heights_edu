@@ -47,9 +47,9 @@ const routes = new Router({
 // import FontAwesome
 import { library, dom } from '@fortawesome/fontawesome-svg-core';
 // import the icons
-import { faFacebook, faTwitter, faLinkedin } from "@fortawesome/free-brands-svg-icons";
+import { faFacebook, faTwitterSquare, faLinkedin } from "@fortawesome/free-brands-svg-icons";
 // add the imported icons to the library
-library.add(faFacebook, faTwitter, faLinkedin);
+library.add(faFacebook, faTwitterSquare, faLinkedin);
 
 // tell FontAwesome to watch the DOM and add the SVGs when it detects icon markup
 dom.watch();
