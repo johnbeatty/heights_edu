@@ -57,9 +57,9 @@
   }
 
   .hs-top-link, {
-    margin: 11px 8px;
+    margin: 8px;
 
-    @include hs-nav-font(0.7rem, #fff, inherit);
+    @include hs-nav-font(0.8rem, #fff, inherit);
   }
 
   h1.hs-nav-title {
