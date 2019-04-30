@@ -15,7 +15,7 @@
               <i class="fa fa-angle-left"></i> <a class="underline" href="{{ $crumb['url'] }}">{{ $crumb['title'] }}</a>
             @endif
           @endisset
-          <h1 class="title is-2">
+          <h1 class="title is-2 is-hs-font-alt has-text-weight-normal is-italic">
             {{ the_title() }}
           </h1>
           @isset($subheading)
