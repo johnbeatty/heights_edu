@@ -15,7 +15,7 @@
         <div class="column is-two-thirds">
           @isset($crumb)
             @if($crumb['url'])
-              <i class="fa fa-angle-left"></i> <a class="underline" href="{{ $crumb['url'] }}">{{ $crumb['title'] }}</a>
+              <i class="fa fa-angle-left"></i> <a class="underline" href="{{ $crumb['url'] }}">@php echo $crumb['title'] @endphp</a>
             @endif
           @endisset
           <h1 class="title is-2 is-hs-font-alt has-text-weight-normal is-italic">
