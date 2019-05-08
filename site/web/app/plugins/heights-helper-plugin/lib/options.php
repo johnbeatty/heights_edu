@@ -34,6 +34,7 @@ add_action( 'admin_init', 'hhelper_setup_fields' );
 function hhelper_setup_sections() {
     add_settings_section( 'hhelper_weather_alert', 'Weather Alert Notification', 'hhelper_section_callback', 'hhelper_options' );
     add_settings_section( 'hhelper_notify_emails', 'Notification Emails', 'hhelper_section_callback', 'hhelper_options' );
+    add_settings_section( 'hhelper_enable_courses_api', 'Courses Status API Endpoint', 'hhelper_section_callback', 'hhelper_options' );
 }
 
 function hhelper_section_callback( $arguments ) {
@@ -43,6 +44,9 @@ function hhelper_section_callback( $arguments ) {
             break;
         case 'hhelper_notify_emails':
             echo 'Specify where to send emails when content is updated on the site.';
+            break;
+        case 'hhelper_enable_courses_api':
+            echo 'Enable the Courses Status API endpoint at /heightshelper/v1/courses';
             break;
     }
 }
@@ -124,6 +128,17 @@ function hhelper_setup_fields() {
             'placeholder' => '',
             'helper' => '',
             'supplemental' => 'Use commas to separate multiple email addresses.',
+            'default' => ''
+        ),
+        array(
+            'uid' => 'hs_enable_courses_api',
+            'label' => 'Enable Courses API Endpoint',
+            'section' => 'hhelper_enable_courses_api',
+            'type' => 'checkbox',
+            'options' => false,
+            'placeholder' => '',
+            'helper' => '',
+            'supplemental' => 'Check this box to enable the endpoint.',
             'default' => ''
         )
     );
