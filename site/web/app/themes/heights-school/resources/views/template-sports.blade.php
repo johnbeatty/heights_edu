@@ -44,7 +44,7 @@
                   }
                 @endphp
                 @component('partials.sports.panel', [
-                  'image' => get_sub_field('background_image'),
+                  'image' => wp_get_attachment_image_src(get_sub_field('background_image'), 'large')[0],
                   'title' => get_sub_field('name'),
                 ])
                   @slot('items')

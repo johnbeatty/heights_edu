@@ -53,9 +53,9 @@
                         "class": "",
                         "id": ""
                     },
-                    "return_format": "url",
+                    "return_format": "id",
                     "preview_size": "medium",
-                    "library": "uploadedTo",
+                    "library": "all",
                     "min_width": "",
                     "min_height": "",
                     "min_size": "",
@@ -179,9 +179,9 @@
                         "class": "",
                         "id": ""
                     },
-                    "return_format": "url",
+                    "return_format": "id",
                     "preview_size": "medium",
-                    "library": "uploadedTo",
+                    "library": "all",
                     "min_width": "",
                     "min_height": "",
                     "min_size": "",
@@ -305,9 +305,9 @@
                         "class": "",
                         "id": ""
                     },
-                    "return_format": "url",
+                    "return_format": "id",
                     "preview_size": "medium",
-                    "library": "uploadedTo",
+                    "library": "all",
                     "min_width": "",
                     "min_height": "",
                     "min_size": "",
@@ -398,5 +398,5 @@
     "hide_on_screen": "",
     "active": 1,
     "description": "",
-    "modified": 1543440481
+    "modified": 1557407282
 }
