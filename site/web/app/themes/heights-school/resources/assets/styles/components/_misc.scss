@@ -16,6 +16,14 @@
   }
 }
 
+.modal-card {
+  padding-top: 80px;
+
+  @media screen and (max-width: 1024px) {
+    padding-top: 0;
+  }
+}
+
 // Sidebar Events
 
 .hs-events-widget {
