@@ -19,7 +19,7 @@ class URE_Content_View_Restrictions {
     const ACCESS_ERROR_URL = 'ure_view_access_error_url';
     
     private $lib = null;
-    private $posts_view_access = null;
+    private $posts_view_access = null;				
     
     
     public function __construct() {        
@@ -27,7 +27,6 @@ class URE_Content_View_Restrictions {
         $this->lib = URE_Lib_Pro::get_instance();
         
         $this->posts_view_access = new URE_Posts_View_Access();
-        $this->checked_posts = array();
         
         add_action('add_meta_boxes', array($this, 'add_post_meta_box'));        
         add_action('admin_enqueue_scripts', array($this, 'admin_css_action'));
@@ -45,6 +44,7 @@ class URE_Content_View_Restrictions {
         add_filter('get_the_excerpt', array($this, 'restrict'), 999);
         add_filter('the_excerpt', array($this, 'restrict'), 999);
         add_filter('the_content_feed', array($this, 'restrict'), 999);
+        add_filter('the_excerpt_rss', array($this, 'restrict'), 999);
         add_filter('comment_text_rss', array($this, 'restrict'), 999);
         
         // Apply WordPress formatting filters for the post access error message.
@@ -69,8 +69,8 @@ class URE_Content_View_Restrictions {
             add_action('wp_dashboard_setup', array($this, 'wlb_dashboard_restrict'), 1000000);
         }
         
-        add_action('init', array($this, 'plugins_compatibility'));
-        add_action('template_redirect', array($this, 'redirect'));
+        add_action( 'init', array($this, 'plugins_compatibility') );
+        add_action( 'template_redirect', array($this, 'redirect'), 9 );
         
     }
     // end of __construct()
@@ -84,8 +84,8 @@ class URE_Content_View_Restrictions {
         return $allowed;
         
     }
-    // end of auth_post_meta()
-    
+    // end of auth_post_meta()    
+				
     
     public function add_post_meta_box() {
 
@@ -291,8 +291,13 @@ class URE_Content_View_Restrictions {
         if (!current_user_can(self::view_posts_access_cap)) {
             return false;
         }
-        
-        if (!$this->lib->can_edit($post_id)) {
+        								
+								$post = get_post($post_id);
+								if (empty($post)) {
+												return false;
+								}
+								
+        if (!URE_Content_View_Restrictions_Posts_List::can_edit($post)) {
             return false;
         }
         
@@ -644,20 +649,25 @@ class URE_Content_View_Restrictions {
         global $post;
         
         $post1 = $post; // do not touch global variable, work with its copy
-        if (empty($post1) && !in_the_loop()) {
+        if ( empty( $post1 ) && !in_the_loop() ) {
             $post1 = self::get_post_from_last_query();
-            if (empty($post1)) {
+            if ( empty($post1) ) {
+                return $content;
+            }
+        }
+        if (empty($post1->ID)) { 
+            return $content;
+        }        
+        if ( !is_a( $post1, 'WP_Post' ) ) {
+            $post1 = get_post( $post1->ID );
+            if ( empty( $post1 ) ) {
                 return $content;
             }
         }
         
-        if (empty($post1->ID)) { 
-            return $content;
-        }
-        
         $restrict_even_if_can_edit = apply_filters('ure_restrict_content_view_for_authors_and_editors', false);        
         // no restrictions for users who can edit this post
-        if ($this->lib->can_edit($post1) && !$restrict_even_if_can_edit) {
+        if (URE_Content_View_Restrictions_Posts_List::can_edit($post1) && !$restrict_even_if_can_edit) {
             return $content;
         }
         
@@ -856,8 +866,12 @@ class URE_Content_View_Restrictions {
         
         $restrict_even_if_can_edit = apply_filters('ure_restrict_content_view_for_authors_and_editors', false);        
         // no restrictions for users who can edit this post
-        $lib = URE_Lib_Pro::get_instance();
-        if ($lib->can_edit($post_id) && !$restrict_even_if_can_edit) {
+        $post = get_post($post_id);
+								if (empty($post)) {
+												return false;
+								}
+								
+        if ( URE_Content_View_Restrictions_Posts_List::can_edit($post) && !$restrict_even_if_can_edit ) {
             return false;
         }
                 
@@ -914,22 +928,29 @@ class URE_Content_View_Restrictions {
 
     
     private static function get_page_path_from_url() {
-        
-        $url = substr(untrailingslashit( $_SERVER['REQUEST_URI'] ), 1 );
-        $home_url = basename( untrailingslashit( home_url() ) );
-        $path = substr($url, strlen($home_url));
+
+        $url = substr( untrailingslashit( parse_url( $_SERVER['REQUEST_URI'] , PHP_URL_PATH) ), 1);
+        $home_url = basename( untrailingslashit( parse_url( home_url(), PHP_URL_PATH ) ) );
+        $path = substr( $url, strlen( $home_url ) );
+        if (substr( $path, 0, 1)==DIRECTORY_SEPARATOR) {
+            $path = substr( $path, 1);
+        }        
         
         return $path;
     }
     // end of get_page_path_from_url()
     
-
+    
     private static function get_redirect_url($post_id) {
         
-        $url =  get_post_meta($post_id, self::ACCESS_ERROR_URL, true);
-        if (empty($url)) {
+        $url =  get_post_meta( $post_id, self::ACCESS_ERROR_URL, true );
+        if ( empty( $url ) ) {
             $lib = URE_Lib_Pro::get_instance();
-            $url = wp_login_url($lib->get_current_url(), true);   // redirect to current URL after login
+												$url = $lib->get_option( 'content_view_access_error_url', '' );
+												if ( empty( $url ) ) {
+																// Redirect to current URL after login
+																$url = wp_login_url( $lib->get_current_url(), true );   
+												}
         }           
         
         return $url;
@@ -937,10 +958,9 @@ class URE_Content_View_Restrictions {
     // end of get_redirect_url()
     
     
-    public function redirect() {
-        
+    public function redirect() {        
         global $post;
-                          
+                                 
         if (empty($post) || empty($post->ID)) {
             $page_path = self::get_page_path_from_url();
             $post_types = apply_filters( 'ure_view_redirect_get_page_by_path_post_types', array('post', 'page', 'attachment') );

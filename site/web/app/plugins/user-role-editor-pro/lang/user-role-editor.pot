@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: User Role Editor 2.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2018-09-24 10:43+0700\n"
+"POT-Creation-Date: 2018-11-12 09:20+0700\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Vladimir Garagulya <support@role-editor.com>\n"
 "Language-Team: ShinePHP.com <vladimir@shinephp.com>\n"
@@ -94,34 +94,38 @@ msgstr ""
 msgid "Error: this capability is used internally by WordPress"
 msgstr ""
 
-#: ../includes/classes/capability.php:72 ../includes/classes/capability.php:179
+#: ../includes/classes/capability.php:54
+msgid "Error: this word is used by WordPress as a role ID"
+msgstr ""
+
+#: ../includes/classes/capability.php:79 ../includes/classes/capability.php:190
 #: ../includes/classes/lib.php:1161 ../includes/classes/lib.php:1405
 #: ../includes/classes/lib.php:1520 ../includes/classes/lib.php:1567
 #: ../includes/classes/user-role-editor.php:641
 msgid "Insufficient permissions to work with User Role Editor"
 msgstr ""
 
-#: ../includes/classes/capability.php:94
+#: ../includes/classes/capability.php:101
 #, php-format
 msgid "Capability %s was added successfully"
 msgstr ""
 
-#: ../includes/classes/capability.php:96
+#: ../includes/classes/capability.php:103
 #, php-format
 msgid "Capability %s exists already"
 msgstr ""
 
-#: ../includes/classes/capability.php:186
-#: ../includes/classes/capability.php:191
+#: ../includes/classes/capability.php:197
+#: ../includes/classes/capability.php:202
 msgid "There are no capabilities available for deletion!"
 msgstr ""
 
-#: ../includes/classes/capability.php:197
+#: ../includes/classes/capability.php:208
 #, php-format
 msgid "Capability %s was removed successfully"
 msgstr ""
 
-#: ../includes/classes/capability.php:200
+#: ../includes/classes/capability.php:211
 msgid "capabilities were removed successfully"
 msgstr ""
 
@@ -1064,7 +1068,7 @@ msgstr ""
 
 #: ../includes/settings-template.php:121 ../includes/settings-template.php:156
 #: ../includes/settings-template.php:188 ../includes/settings-template.php:220
-#: ../pro/includes/classes/content-view-restrictions.php:256
+#: ../pro/includes/classes/content-view-restrictions.php:255
 #: ../pro/includes/classes/themes-access.php:150
 msgid "Save"
 msgstr ""
@@ -1167,11 +1171,11 @@ msgstr ""
 msgid "Add New User"
 msgstr ""
 
-#: ../pro/includes/classes/admin-menu-url-allowed-args.php:197
+#: ../pro/includes/classes/admin-menu-url-allowed-args.php:206
 msgid "Wrong request: Missed base URL"
 msgstr ""
 
-#: ../pro/includes/classes/admin-menu-url-allowed-args.php:216
+#: ../pro/includes/classes/admin-menu-url-allowed-args.php:225
 msgid "Allowed arguments list was updated successfully"
 msgstr ""
 
@@ -1263,84 +1267,85 @@ msgstr ""
 msgid "Administrator menu access data was updated successfully"
 msgstr ""
 
-#: ../pro/includes/classes/bbpress.php:184
+#: ../pro/includes/classes/bbpress.php:183
 msgid "bbPress"
 msgstr ""
 
-#: ../pro/includes/classes/content-view-restrictions.php:100
+#: ../pro/includes/classes/content-view-restrictions.php:99
 msgid "Content View Restrictions"
 msgstr ""
 
-#: ../pro/includes/classes/content-view-restrictions.php:183
+#: ../pro/includes/classes/content-view-restrictions.php:182
 msgid "View Access:"
 msgstr ""
 
-#: ../pro/includes/classes/content-view-restrictions.php:185
+#: ../pro/includes/classes/content-view-restrictions.php:184
 #: ../pro/includes/settings-content-view-defaults.php:15
 msgid "Allow View"
 msgstr ""
 
-#: ../pro/includes/classes/content-view-restrictions.php:186
+#: ../pro/includes/classes/content-view-restrictions.php:185
 #: ../pro/includes/settings-content-view-defaults.php:18
 msgid "Prohibit View"
 msgstr ""
 
-#: ../pro/includes/classes/content-view-restrictions.php:191
+#: ../pro/includes/classes/content-view-restrictions.php:190
 #: ../pro/includes/settings-content-view-defaults.php:22
 msgid "For Users:"
 msgstr ""
 
-#: ../pro/includes/classes/content-view-restrictions.php:194
+#: ../pro/includes/classes/content-view-restrictions.php:193
 #: ../pro/includes/settings-content-view-defaults.php:25
 msgid "All visitors (logged in or not)"
 msgstr ""
 
-#: ../pro/includes/classes/content-view-restrictions.php:196
+#: ../pro/includes/classes/content-view-restrictions.php:195
 #: ../pro/includes/settings-content-view-defaults.php:27
 msgid "Any User Role (logged in only)"
 msgstr ""
 
-#: ../pro/includes/classes/content-view-restrictions.php:198
+#: ../pro/includes/classes/content-view-restrictions.php:197
 msgid "Selected User Roles"
 msgstr ""
 
-#: ../pro/includes/classes/content-view-restrictions.php:200
-#: ../pro/includes/classes/content-view-restrictions.php:254
+#: ../pro/includes/classes/content-view-restrictions.php:199
+#: ../pro/includes/classes/content-view-restrictions.php:253
 #: ../pro/includes/classes/front-end-menu-view.php:45
 msgid "Edit Roles List"
 msgstr ""
 
-#: ../pro/includes/classes/content-view-restrictions.php:206
+#: ../pro/includes/classes/content-view-restrictions.php:205
 #: ../pro/includes/settings-content-view-defaults.php:33
 msgid "Action:"
 msgstr ""
 
-#: ../pro/includes/classes/content-view-restrictions.php:210
+#: ../pro/includes/classes/content-view-restrictions.php:209
 #: ../pro/includes/settings-content-view-defaults.php:42
 msgid "Return HTTP 404 error"
 msgstr ""
 
-#: ../pro/includes/classes/content-view-restrictions.php:213
+#: ../pro/includes/classes/content-view-restrictions.php:212
 msgid "Show access error message"
 msgstr ""
 
-#: ../pro/includes/classes/content-view-restrictions.php:216
+#: ../pro/includes/classes/content-view-restrictions.php:215
 msgid "Show custom access error message"
 msgstr ""
 
-#: ../pro/includes/classes/content-view-restrictions.php:220
+#: ../pro/includes/classes/content-view-restrictions.php:219
+#: ../pro/includes/settings-content-view-defaults.php:49
 msgid "Redirect to URL"
 msgstr ""
 
-#: ../pro/includes/classes/content-view-restrictions.php:224
+#: ../pro/includes/classes/content-view-restrictions.php:223
 msgid "User Role Editor Pro"
 msgstr ""
 
-#: ../pro/includes/classes/content-view-restrictions.php:255
+#: ../pro/includes/classes/content-view-restrictions.php:254
 msgid "Roles List restrict/allow content view"
 msgstr ""
 
-#: ../pro/includes/classes/content-view-restrictions.php:257
+#: ../pro/includes/classes/content-view-restrictions.php:256
 #: ../pro/includes/classes/themes-access.php:151
 #: ../pro/includes/classes/user-role-editor-pro.php:226
 msgid "Close"
@@ -1600,26 +1605,30 @@ msgid "Other Roles Access"
 msgstr ""
 
 #: ../pro/includes/classes/other-roles-access.php:62
+msgid "Blocking any role for \"administrator\" is not allowed."
+msgstr ""
+
+#: ../pro/includes/classes/other-roles-access.php:63
 msgid ""
 "Turn ON \"edit_users\" capability to manage access of current role to other "
 "roles"
 msgstr ""
 
-#: ../pro/includes/classes/other-roles-access.php:88
+#: ../pro/includes/classes/other-roles-access.php:89
 #: ../pro/includes/classes/posts-edit-access-role-controller.php:131
 #: ../pro/includes/classes/posts-view-access.php:79
 msgid "URE: you have not enough permissions to use this add-on."
 msgstr ""
 
-#: ../pro/includes/classes/other-roles-access.php:93
+#: ../pro/includes/classes/other-roles-access.php:94
 msgid "URE: other roles access: Wrong object type. Data was not updated."
 msgstr ""
 
-#: ../pro/includes/classes/other-roles-access.php:98
+#: ../pro/includes/classes/other-roles-access.php:99
 msgid "URE: other roles access: Empty object name. Data was not updated"
 msgstr ""
 
-#: ../pro/includes/classes/other-roles-access.php:108
+#: ../pro/includes/classes/other-roles-access.php:109
 msgid "Other roles access data was updated successfully"
 msgstr ""
 

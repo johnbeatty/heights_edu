@@ -9,12 +9,13 @@
 **/
 class URE_Front_End_Menu_View {
     
-    public static function show($item_id) {
+    public static function show($menu_id, $item) {
         
         if (!current_user_can('ure_front_end_menu_access')) {
             return;
         }
         
+        $item_id = $item->ID;   // menu item ID
         $data = URE_Front_End_Menu_Controller::get($item_id);
         $roles = array();
         $roles_list = '';

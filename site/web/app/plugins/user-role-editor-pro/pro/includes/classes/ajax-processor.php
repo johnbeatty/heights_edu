@@ -160,7 +160,7 @@ class URE_Pro_Ajax_Processor extends URE_Ajax_Processor {
         
         return $cap;
     }
-    // end of get_permission()
+    // end of get_required_cap()
                 
     
     /**
@@ -169,7 +169,7 @@ class URE_Pro_Ajax_Processor extends URE_Ajax_Processor {
     protected function _dispatch() {
         
         $answer = parent::_dispatch($this->action);
-        if (substr($answer['message'], 0, 14)!='unknown action') {
+        if (substr($answer['message'], 0, 14)!='Unknown action') {
             return $answer;
         }
         

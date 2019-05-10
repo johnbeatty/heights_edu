@@ -374,11 +374,11 @@ class URE_Meta_Boxes {
 ?>
 <form name="ure_meta_boxes_access_form" id="ure_meta_boxes_access_form" method="POST"
       action="<?php echo URE_WP_ADMIN_URL . ($network_admin ? 'network/':'')  . URE_PARENT.'?page=users-'.URE_PLUGIN_FILE;?>" >
-<table id="ure_meta_boxes_access_table">
-    <th style="color:red;"><?php esc_html_e('Block', 'user-role-editor');?></th>
-    <th class="ure-cell"><?php esc_html_e('Title', 'user-role-editor');?></th>        
-    <th class="ure-cell"><?php esc_html_e('Id','user-role-editor');?></th>
-    <th style="width: 50px;">&nbsp;</th>
+<table id="ure_meta_boxes_access_table" style="width:100%; table-layout:fixed;">
+    <th style="color:red;width:7%;"><?php esc_html_e('Block', 'user-role-editor');?></th>
+    <th class="ure-cell" style="width:44%;"><?php esc_html_e('Title', 'user-role-editor');?></th>        
+    <th class="ure-cell" style="width:44%;"><?php esc_html_e('Id','user-role-editor');?></th>
+    <th style="width: 5%;">&nbsp;</th>
 <?php
         $current_screen = '-';
         foreach($meta_boxes_list as $key=>$item) {            
@@ -402,8 +402,8 @@ class URE_Meta_Boxes {
     }
 ?>
         </td>
-        <td class="ure-cell"><?php echo $item->title;?></td>
-        <td class="ure-cell"><?php echo $item->id;?></td>    
+        <td class="ure-cell" style="width:45%;word-wrap:break-word;"><?php echo $item->title;?></td>
+        <td class="ure-cell" style="width:40%;word-wrap:break-word;"><?php echo $item->id;?></td>    
         <td style="text-align: center;">
             <a href="#" onclick="ure_meta_boxes_remove_from_list('<?php echo $key; ?>');" title="<?php esc_html_e('Delete from the list of available meta boxes', 'user-role-editor');?>">
                 <img id="remove_<?php echo $key; ?>" src="<?php echo URE_PLUGIN_URL .'images/remove-16.png'?>"/>

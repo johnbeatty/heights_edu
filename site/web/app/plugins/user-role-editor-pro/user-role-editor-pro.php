@@ -3,7 +3,7 @@
 Plugin Name: User Role Editor Pro
 Plugin URI: https://www.role-editor.com
 Description: Change/add/delete WordPress user roles and capabilities.
-Version: 4.48
+Version: 4.50.5
 Author: Vladimir Garagulia
 Author URI: https://www.role-editor.com
 Text Domain: user-role-editor
@@ -11,7 +11,7 @@ Domain Path: /lang/
 */
 
 /*
- Copyright 2010-2018  Vladimir Garagulia  (email: support@role-editor.com)
+ Copyright 2010-2019  Vladimir Garagulia  (email: support@role-editor.com)
 */
 
 if ( ! function_exists( 'get_option' ) ) {
@@ -23,7 +23,7 @@ if ( defined( 'URE_PLUGIN_URL') ) {
    wp_die( 'It seems that other version of User Role Editor is active. Please deactivate it before use this version' );
 }
     
-define( 'URE_VERSION', '4.48' );
+define( 'URE_VERSION', '4.50.5' );
 define( 'URE_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'URE_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'URE_PLUGIN_BASE_NAME', plugin_basename( __FILE__ ) );
@@ -36,7 +36,7 @@ require_once( URE_PLUGIN_DIR .'includes/classes/lib.php' );
 require_once( URE_PLUGIN_DIR .'pro/includes/classes/lib-pro.php' );
 
 // check PHP version
-$ure_required_php_version = '5.4';
+$ure_required_php_version = '5.5';
 $exit_msg = 'User Role Editor requires PHP '. $ure_required_php_version .' or newer. '. 
             '<a href="http://wordpress.org/about/requirements/">Please update!</a>';
 URE_Lib_Pro::check_version( PHP_VERSION, $ure_required_php_version, $exit_msg, __FILE__ );

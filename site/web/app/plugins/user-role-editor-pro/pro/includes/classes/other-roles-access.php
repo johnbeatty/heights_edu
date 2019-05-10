@@ -59,8 +59,9 @@ class URE_Other_Roles_Access {
                     'other_roles' => esc_html__('Other Roles', 'user-role-editor'),
                     'dialog_title' => esc_html__('Other Roles Access', 'user-role-editor'),
                     'update_button' => esc_html__('Update', 'user-role-editor'),
-                    'edit_users_required' => esc_html__('Turn ON "edit_users" capability to manage access of current role to other roles', 'user-role-editor')                    
-                ));
+																				'not_applicable_to_admin' => esc_html__('Blocking any role for "administrator" is not allowed.', 'user-role-editor'),
+                    'edit_users_required' => esc_html__('Turn ON "edit_users" capability to manage access of current role to other roles', 'user-role-editor'),
+                ) );
     }
     // end of add_js()    
     
@@ -84,18 +85,19 @@ class URE_Other_Roles_Access {
             return;
         }
         
+        $editor = URE_Editor::get_instance();
         if (!current_user_can(self::OTHER_ROLES_ACCESS_CAP)) {
-            $this->lib->set_notification( esc_html__('URE: you have not enough permissions to use this add-on.', 'user-role-editor') );
+            $editor->set_notification( esc_html__('URE: you have not enough permissions to use this add-on.', 'user-role-editor') );
             return;
         }
         $ure_object_type = filter_input(INPUT_POST, 'ure_object_type', FILTER_SANITIZE_STRING);
         if ($ure_object_type!=='role' && $ure_object_type!=='user') {
-            $this->lib->set_notification( esc_html__('URE: other roles access: Wrong object type. Data was not updated.', 'user-role-editor') );
+            $editor->set_notification( esc_html__('URE: other roles access: Wrong object type. Data was not updated.', 'user-role-editor') );
             return;
         }
         $ure_object_name = filter_input(INPUT_POST, 'ure_object_name', FILTER_SANITIZE_STRING);
         if (empty($ure_object_name)) {
-            $this->lib->set_notification( esc_html__('URE: other roles access: Empty object name. Data was not updated', 'user-role-editor') );
+            $editor->set_notification( esc_html__('URE: other roles access: Empty object name. Data was not updated', 'user-role-editor') );
             return;
         }
                         
@@ -105,7 +107,7 @@ class URE_Other_Roles_Access {
             $this->objects->save_access_data_for_user($ure_object_name);
         }
         
-        $this->lib->set_notification( esc_html__('Other roles access data was updated successfully', 'user-role-editor') );
+        $editor->set_notification( esc_html__('Other roles access data was updated successfully', 'user-role-editor') );
         
     }
     // end of update_data()

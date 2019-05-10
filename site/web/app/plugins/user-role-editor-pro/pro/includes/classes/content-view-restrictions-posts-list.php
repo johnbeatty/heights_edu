@@ -8,6 +8,11 @@ class URE_Content_View_Restrictions_Posts_List {
     protected static $instance = null; // object exemplar reference
     private $lib = null;
     private $prohibited_posts = null;
+				private $restrict_even_if_can_edit = false;
+											
+				
+				// List of post ID which current user can edit
+				public static $checked_posts = null;
           
     
     /**
@@ -45,7 +50,10 @@ class URE_Content_View_Restrictions_Posts_List {
     protected function __construct() {
         
         $this->lib = URE_Lib_Pro::get_instance();
-        
+								if (empty(self::$checked_posts)) {
+												self::$checked_posts = array();
+								}
+				        
         add_action('pre_get_posts', array($this, 'hide_prohibited_posts'), 999);    // to fire as late as possible
         add_filter('posts_where', array($this, 'hide_prohibited_posts2'), 999, 2);
         add_filter('get_previous_post_where', array($this, 'update_adjacent_post_where'), 999, 5);
@@ -60,23 +68,37 @@ class URE_Content_View_Restrictions_Posts_List {
     }
     // end of __construct()
 
-    
-    private function do_not_restrict_editors($post) {
-        if (!is_a( $post, 'WP_Post' )) {
-            $post = get_post($post);
-            if (empty($post)) {
+				
+				public static function can_edit( WP_Post $post ) {
+        
+								if( isset( self::$checked_posts[$post->ID] ) ) {
+												$can_it = self::$checked_posts[$post->ID];
+								} else {
+												$post_type_obj = get_post_type_object( $post->post_type );
+												if ( empty( $post_type_obj ) ) {
+																return false;
+												}
+
+												$can_it = current_user_can( $post_type_obj->cap->edit_post, $post->ID );
+												self::$checked_posts[$post->ID] = $can_it;
+								}
+								
+        return $can_it;
+    }
+    // end of can_edit()
+
+				    
+    private function do_not_restrict_editors( $post ) {
+        if ( !is_a( $post, 'WP_Post' ) ) {
+            $post = get_post( $post );
+            if ( empty($post) ) {
                 return false;
             }
-        }
-        
-        $restrict_even_if_can_edit = apply_filters('ure_restrict_content_view_for_authors_and_editors', false);
-        
-        remove_action('pre_get_posts', array($this, 'hide_prohibited_posts'), 999); // to exclude recursion call by WP_Query, when query posts available for editing
-        $can_edit_post = $this->lib->can_edit($post);
-        add_action('pre_get_posts', array($this, 'hide_prohibited_posts'), 999);    // restore content view restrictions
-        
+        }                
+                
+        $can_edit_post = self::can_edit( $post );
         // no restrictions for users who can edit this post/page
-        if ($can_edit_post && !$restrict_even_if_can_edit) {
+        if ( $can_edit_post && !$this->restrict_even_if_can_edit ) {
             return true;
         }
         
@@ -104,7 +126,7 @@ class URE_Content_View_Restrictions_Posts_List {
             return true;
         }
 
-        if ($this->do_not_restrict_editors($post)) {
+        if ( $this->do_not_restrict_editors( $post ) ) {
             return true;
         }
 
@@ -194,6 +216,10 @@ class URE_Content_View_Restrictions_Posts_List {
             return $pages;
         }
                 
+								$this->restrict_even_if_can_edit = apply_filters('ure_restrict_content_view_for_authors_and_editors', false);
+								// to exclude recursion call by WP_Query, when query posts available for editing
+								remove_action('pre_get_posts', array($this, 'hide_prohibited_posts'), 999);
+								
         $pages1 = array();
         foreach($pages as $page) {
             if ($this->do_not_hide_at_post_level($page) &&
@@ -201,7 +227,10 @@ class URE_Content_View_Restrictions_Posts_List {
                 $pages1[] = $page;
             }
         }
-                
+             
+								// restore hide prohibited posts hook
+								add_action('pre_get_posts', array($this, 'hide_prohibited_posts'), 999);
+								
         return $pages1;
     }
     // end of hide_prohibited_pages()
@@ -216,6 +245,7 @@ class URE_Content_View_Restrictions_Posts_List {
             return $events;
         }
         
+								$this->restrict_even_if_can_edit = apply_filters('ure_restrict_content_view_for_authors_and_editors', false);
         $events1 = array();
         foreach($events as $event) {
             $post = get_post($event->post_id);
@@ -285,19 +315,19 @@ class URE_Content_View_Restrictions_Posts_List {
             return;
         }
         
-        $current_user = wp_get_current_user();
         $logged_in = $this->lib->is_user_logged_in();        
         if ($logged_in) {
+												$user = wp_get_current_user();
             foreach($roles as $role) {
-                if ($this->lib->user_can_role($current_user, $role)) {
-                    $this->prohibited_posts[$current_user->ID][] = $post_id;
+                if ($this->lib->user_can_role($user, $role)) {
+                    $this->prohibited_posts[] = $post_id;
                     break;
                 }
             }
         } else {
             foreach($roles as $role) {
                 if ($role=='no_role') {
-                    $this->prohibited_posts[0][] = $post_id;
+                    $this->prohibited_posts[] = $post_id;
                     break;
                 }
             }    
@@ -319,12 +349,12 @@ class URE_Content_View_Restrictions_Posts_List {
             return;
         }
         
-        $current_user = wp_get_current_user();
         $logged_in = $this->lib->is_user_logged_in();        
         $allowed = false;
         if ($logged_in) {
+												$user = wp_get_current_user();
             foreach($roles as $role) {
-                if ($this->lib->user_can_role($current_user, $role)) {
+                if ($this->lib->user_can_role($user, $role)) {
                     $allowed = true;
                     break;
                 }
@@ -338,7 +368,7 @@ class URE_Content_View_Restrictions_Posts_List {
             }
         }
         if (!$allowed) {
-            $this->prohibited_posts[$current_user->ID][] = $post_id;
+            $this->prohibited_posts[] = $post_id;
         }
         
     }
@@ -354,9 +384,13 @@ class URE_Content_View_Restrictions_Posts_List {
         $data = $this->load_post_level_data();
         if (empty($data)) {
             return false;
-        }
-        
-        $current_user_id = get_current_user_id();
+        }        
+								
+								$current_user_id = get_current_user_id();
+        self::$checked_posts = get_transient( 'ure_posts_view_access_checked_posts_'. $current_user_id );
+								if (!is_array(self::$checked_posts)) {
+												self::$checked_posts = array();
+								}
         foreach($data as $post_id => $restriction) {
             if (!isset($restriction[URE_Content_View_Restrictions::content_view_whom])) {
                 $restriction[URE_Content_View_Restrictions::content_view_whom] = 3; // Use "for selected roles only" as the default value
@@ -371,11 +405,11 @@ class URE_Content_View_Restrictions_Posts_List {
             }
             if ($restriction[URE_Content_View_Restrictions::prohibit_allow_flag]==1) { // Prohibit
                 if ($restriction[URE_Content_View_Restrictions::content_view_whom]==1) {    // All
-                    $this->prohibited_posts[$current_user_id][] = $post_id;
+                    $this->prohibited_posts[] = $post_id;
                     continue;
                 }
                 if ($restriction[URE_Content_View_Restrictions::content_view_whom]==2 && $this->lib->is_user_logged_in()) {    // Logged in only (any role)
-                    $this->prohibited_posts[$current_user_id][] = $post_id;
+                    $this->prohibited_posts[] = $post_id;
                     continue;
                 }
             }
@@ -403,6 +437,8 @@ class URE_Content_View_Restrictions_Posts_List {
                 $this->check_roles_for_allowed($roles, $post_id);                
             }
         }
+								
+								set_transient( 'ure_checked_posts_'. $current_user_id, self::$checked_posts, 30 );
         
         return true;
     }
@@ -440,9 +476,9 @@ class URE_Content_View_Restrictions_Posts_List {
             $authors = $data['authors'];
         }
         if (isset($data['own_data_only']) && $data['own_data_only']==1) {
-            $current_user_id = get_current_user_id();
-            if (!in_array($current_user_id, $authors)) {
-                $authors[] = $current_user_id;
+												$user = wp_get_current_user();
+            if (!in_array($user->ID, $authors)) {
+                $authors[] = $user->ID;
             }
         }        
         if (count($authors)==0) {
@@ -469,12 +505,12 @@ class URE_Content_View_Restrictions_Posts_List {
      */    
     private function get_role_level_restrictions() {
         
-        $current_user = wp_get_current_user();        
-        if ($current_user->ID==0) {
+        $user = wp_get_current_user();        
+        if ($user->ID==0) {
             return;
         }
         
-        $blocked = URE_Content_View_Restrictions_Controller::load_access_data_for_user($current_user);
+        $blocked = URE_Content_View_Restrictions_Controller::load_access_data_for_user($user);
         if (empty($blocked)) {
             return;
         }
@@ -513,11 +549,11 @@ class URE_Content_View_Restrictions_Posts_List {
             $posts1[] = $post_id;
         }
         
-        if (count($posts1)) {
-            if (!isset($this->prohibited_posts[$current_user->ID]) || !is_array($this->prohibited_posts[$current_user->ID])) {
-                $this->prohibited_posts[$current_user->ID] = array();
+        if ( count($posts1) ) {
+            if ( !is_array($this->prohibited_posts) ) {
+                $this->prohibited_posts = array();
             }
-            $this->prohibited_posts[$current_user->ID] = array_merge($this->prohibited_posts[$current_user->ID], $posts1);
+            $this->prohibited_posts = array_merge( $this->prohibited_posts, $posts1 );
         }
     }
     // end of get_role_level_restrictons()
@@ -525,16 +561,25 @@ class URE_Content_View_Restrictions_Posts_List {
     
     public function get_current_user_prohibited_posts() {
         
-        $current_user_id = get_current_user_id();
-        $this->prohibited_posts = get_transient('ure_posts_view_access_prohibited_posts');
-        if (!is_array($this->prohibited_posts) || !isset($this->prohibited_posts[$current_user_id])) {
-            $this->prohibited_posts = array($current_user_id => array());
+								$user = wp_get_current_user();
+        $transient_key = 'ure_posts_view_access_prohibited_posts_'. $user->ID;
+        $this->prohibited_posts = get_transient( $transient_key );
+        if ( !is_array( $this->prohibited_posts ) ) {
+												$this->restrict_even_if_can_edit = apply_filters( 'ure_restrict_content_view_for_authors_and_editors', false );
+												// to exclude recursion call by WP_Query, when query posts available for editing
+												remove_action( 'pre_get_posts', array($this, 'hide_prohibited_posts'), 999 );
+												
+            $this->prohibited_posts = array();
             $this->get_post_level_restrictions();
             $this->get_role_level_restrictions();
-            set_transient('ure_posts_view_access_prohibited_posts', $this->prohibited_posts, 30);
+												
+												// restore hide prohibited posts hook
+												add_action( 'pre_get_posts', array($this, 'hide_prohibited_posts'), 999 );
+								
+            set_transient( $transient_key, $this->prohibited_posts, 30 );
         }
         
-        return $this->prohibited_posts[$current_user_id];
+        return $this->prohibited_posts;
     }
     // end of get_current_user_prohibited_posts()
         
@@ -599,12 +644,42 @@ class URE_Content_View_Restrictions_Posts_List {
     // end of exclude_prohibited_posts_from_post_in()
     
     
-    public function hide_prohibited_posts($wp_query) {
+    /**
+     *  Check if it's a bbPress topic and reply query
+     *  Fix for conflict with bbpress/includes/core/filters.php, #232
+     *  add_filter( 'posts_request', '_bbp_has_replies_where', 10, 2 ); 
+     *  which is not applied to a query in case it contains 'post__not_in' or 'post__in' parameter
+     */
+    protected function is_bbpress_topic_reply_query( $query_post_type ) {
+
+        $bbpress = $this->lib->get('bbpress');
+        if ( empty( $bbpress ) ) {  // URE_bbPress class is not initialized
+            return false;
+        }
+        if ( !$bbpress->is_active() ) { // bbPress plugin is not installed or active
+            return false;
+        }
+                
+        $expected_post_type = array( bbp_get_topic_post_type(), bbp_get_reply_post_type() );
+        if ( $expected_post_type !== $query_post_type ) {   // It's not a bbPress topic and reply query
+            return false;
+        }        
+        
+        return true;
+    }
+    // end of is_bbpress_topic_reply_query()
+    
+    
+    public function hide_prohibited_posts( $wp_query ) {
                 
         if (is_admin()) {   // execute for front-end only
             return;
         }        
         if ($this->lib->is_super_admin()) { // no limits for super admin
+            return;
+        }
+        $query_post_type = $wp_query->get( 'post_type' );
+        if ( $this->is_bbpress_topic_reply_query( $query_post_type ) ) {
             return;
         }
         
@@ -691,6 +766,10 @@ class URE_Content_View_Restrictions_Posts_List {
     public function wlb_dashboard_restrict() {        
         global $wp_meta_boxes;
         
+								$this->restrict_even_if_can_edit = apply_filters('ure_restrict_content_view_for_authors_and_editors', false);		
+								// to exclude recursion call by WP_Query, when query posts available for editing
+								remove_action('pre_get_posts', array($this, 'hide_prohibited_posts'), 999);
+								
         foreach($wp_meta_boxes['dashboard'] as $widgets) {
             foreach($widgets['core'] as $key=>$widget) {
                 if (strpos($key, 'wlbdash_')!==false) {
@@ -704,6 +783,9 @@ class URE_Content_View_Restrictions_Posts_List {
                 }
             }
         }
+								
+								// restore hide prohibited posts hook
+								add_action('pre_get_posts', array($this, 'hide_prohibited_posts'), 999);
 
     }
     // end of wlb_dashboard_restrict    

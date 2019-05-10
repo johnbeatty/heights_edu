@@ -34,24 +34,17 @@ class URE_Lib_Pro extends URE_Lib {
     // end of is_it_pro()
     
     
-    public function reset_active_addons() {
-        $this->active_addons = array();
-    }
-    // end of init_active_addons()
-    
-    
-    public function add_active_addon($addon_id) {
-        $this->active_addons[$addon_id] = 1;
-    }
-    // end of add_active_addon()
-    
-    
-    public function get_active_addons() {
+    public function get_bbpress() {
         
-        return $this->active_addons;
+        if ($this->bbpress===null) {
+            $this->bbpress = new URE_bbPress_Pro();
+        }
+        
+        return $this->bbpress;
+        
     }
-    // end of get_active_addon()
-    
+    // end of get_bbpress()
+                            
     
     /**
      * Return WP_User object
@@ -73,27 +66,15 @@ class URE_Lib_Pro extends URE_Lib {
         return $user;
     }
     // end of get_user()
-                        
+                                   
     
     /**
-     * if returns true - make full synchronization of roles for all sites with roles from the main site
-     * else - only currently selected role update is replicated
-     * 
-     * @return boolean
+     * Returns 1st capability from the list of capabilities $caps which is granted to user $user
+     * Returns empty string if not one capability from the list is granted to user
+     * @param WP_User $user
+     * @param array $caps
+     * @return string
      */
-    public function is_full_network_synch() {
-        
-        if (is_network_admin()) {
-            $result = true;
-        } else {
-            $result = parent::is_full_network_synch();
-        }
-        
-        return $result;
-    }
-    // end of is_full_network_synch()
-       
-    
     public function user_can_which($user, $caps) {
     
         foreach($caps as $cap){
@@ -107,6 +88,13 @@ class URE_Lib_Pro extends URE_Lib {
     // end of user_can_which()
  
     
+    /**
+     * Returns true if user has role $role
+     * Return false in other case
+     * @param WP_User $user
+     * @param string $role
+     * @return boolean
+     */
     public function user_can_role($user, $role) {
         
         if (empty($user) || !is_a($user, 'WP_USER') || empty($user->roles)) {
@@ -121,99 +109,14 @@ class URE_Lib_Pro extends URE_Lib {
         
         return false;
     }
-    // end of user_can_role()
-    
+    // end of user_can_role()                            
+
     
     /**
-     * if existing user was not added to the current blog - add him
-     * @global type $blog_id
-     * @param type $user
-     * @return bool
+     * Helper for building JSON response on AJAX queries
+     * Initiates stdClass variable with 'success' and 'message' properties
+     * @return \stdClass
      */
-    protected function check_blog_user($user) {
-        global $blog_id;
-        
-        $result = true;
-        if (is_network_admin()) {
-            if (!array_key_exists($blog_id, get_blogs_of_user($user->ID)) ) {
-                $result = add_existing_user_to_blog( array( 'user_id' => $user->ID, 'role' => 'subscriber' ) );
-            }
-        }
-
-        return $result;
-    }
-    // end of check_blog_user()
-    
-    
-    /** Get user roles and capabilities from the main blog
-     * 
-     * @param int $user_id
-     * @return boolean
-     */
-    protected function get_user_caps_from_main_blog($user_id) {
-        global $wpdb;
-        
-        $meta_key = $wpdb->prefix.'capabilities';
-        $query = $wpdb->prepare(
-                    "SELECT meta_value
-                        FROM {$wpdb->usermeta}
-                        WHERE user_id=%d and meta_key=%s
-                        LIMIT 0, 1",
-                    array($user_id, $meta_key)
-                            );
-        $user_caps = $wpdb->get_var($query);
-        if (empty($user_caps)) {
-            return false;
-        }
-        return $user_caps;      
-     
-    }
-    // end of get_user_caps_from_main_blog()
-    
-    
-    protected function update_user_caps_for_blog($blog_id, $user_id, $user_caps) {
-        global $wpdb;
-        
-        $meta_key = $wpdb->prefix.$blog_id.'_capabilities';
-        $query = $wpdb->prepare(
-                    "UPDATE {$wpdb->usermeta}
-                        SET meta_value=%s
-                        WHERE user_id=%d and meta_key=%s
-                        LIMIT 1",
-                    array($user_caps, $user_id, $meta_key)
-                            );
-        $result = $wpdb->query($query);
-        
-        return $result;
-    }
-    // end of update_user_caps_for_blog()
-    
-    
-    protected function network_update_user($user) {        
-                        
-        $user_caps = $this->get_user_caps_from_main_blog($user->ID);
-        $user_blogs = get_blogs_of_user($user->ID); // list of blogs, where user was registered           
-        $blog_ids = $this->blog_ids;    // full list of blogs
-        unset($blog_ids[0]);  // do not touch the main blog, it was updated already
-        foreach($blog_ids as $blog_id) {
-            if (!array_key_exists($blog_id, $user_blogs)) {
-                $result = add_user_to_blog($blog_id, $user->ID, 'subscriber');
-                if ($result!==true) {
-                   return false;
-                }
-                do_action('added_existing_user', $user->ID, $result);                
-            }
-            $result = $this->update_user_caps_for_blog($blog_id, $user->ID, $user_caps);
-            if ($result===false) {
-                return false;
-            }
-        }
-        
-        return true;
-    }
-    // end of network_update_user()
-
-    
     public function init_result() {
         
         $result = new stdClass();
@@ -223,111 +126,15 @@ class URE_Lib_Pro extends URE_Lib {
         return $result;
     }
     // end of init_result()
-                    
-         
+                                         
+          
     /**
-     * Initializes roles and capabiliteis list if it is not done yet
+     * Returns the list of edit capabilities for all custom post type, including WordPress built-in post and page
      * 
+     * @return array
      */
-    protected function init_caps() {
-        if (empty($this->full_capabilities)) {
-            $this->roles = $this->get_user_roles();
-            $this->init_full_capabilities();
-        }        
-    }
-    // end of init_caps()
-    
-    
-    public function build_html_caps_blocked_for_single_admin() {
-        $this->init_caps();
-        $allowed_caps = $this->get_option('caps_allowed_for_single_admin', array());
-        $html = '';
-        // Core capabilities list
-        foreach ($this->full_capabilities as $capability) {
-            if (!$capability['wp_core']) { // show WP built-in capabilities 1st
-                continue;
-            }
-            if (!in_array($capability['inner'], $allowed_caps)) {
-                $html .= '<option value="' . $capability['inner'] . '">' . $capability['inner'] . '</option>' . "\n";
-            }
-        }
-        // Custom capabilities
-        $quant = count($this->full_capabilities) - count($this->get_built_in_wp_caps());
-        if ($quant > 0) {            
-            // Custom capabilities list
-            foreach ($this->full_capabilities as $capability) {
-                if ($capability['wp_core']) { // skip WP built-in capabilities 1st
-                    continue;
-                }
-                if (!in_array($capability['inner'], $allowed_caps)) {
-                    $html .= '<option value="' . $capability['inner'] . '" style="color: blue;">' . $capability['inner'] . '</option>' . "\n";
-                }
-            }
-        }
-
-        return $html;
-    }
-    // end of build_html_caps_blocked_for_single_admin()
-
-
-    public function build_html_caps_allowed_for_single_admin() {
-        $allowed_caps = $this->get_option('caps_allowed_for_single_admin', array());
-        if (count($allowed_caps)==0) {
-            return '';
-        }
-        $this->init_caps();
-        $build_in_wp_caps = $this->get_built_in_wp_caps();
-        $html = '';
-        // Core capabilities list
-        foreach ($allowed_caps as $cap) {
-            if (!isset($build_in_wp_caps[$cap])) { // show WP built-in capabilities 1st
-                continue;
-            }
-            $html .= '<option value="' . $cap . '">' . $cap . '</option>' . "\n";
-        }
-        // Custom capabilities
-        $quant = count($this->full_capabilities) - count($this->get_built_in_wp_caps());
-        if ($quant > 0) {
-            // Custom capabilities list
-            foreach ($allowed_caps as $cap) {
-                if (isset($build_in_wp_caps[$cap])) { // skip WP built-in capabilities 1st
-                    continue;
-                }
-                $html .= '<option value="' . $cap . '" style="color: blue;">' . $cap . '</option>' . "\n";
-            }
-        }
-
-        return $html;
-    }
-    // end of build_html_caps_allowed_for_single_admin()
-    
-
-    /**
-     * Exclude unexisting capabilities
-     * @param string $user_caps_array - name of POST variable with array of capabilities from user input
-     */
-    public function filter_existing_caps_input($user_caps_array) {
-        
-        if (isset($_POST[$user_caps_array]) && is_array($_POST[$user_caps_array])) {
-            $user_caps = $_POST[$user_caps_array];
-        } else {
-            $user_caps = array();
-        }
-        if (count($user_caps)) {
-            $this->init_caps();            
-            foreach ($user_caps as $cap) {
-                if (!isset($this->full_capabilities[$cap])) {
-                    unset($user_caps[$cap]);
-                }
-            }
-        }
-
-        return $user_caps;
-    }
-    // end of filter_existing_caps_input()
-            
-    
     public function get_edit_custom_post_type_caps() {
+        
         $caps = get_transient('ure_edit_custom_post_type_caps');
         if (empty($caps)) {
             // Such CPT as a WooCommerce shop_order has public set to false, but show_ui to true
@@ -346,39 +153,8 @@ class URE_Lib_Pro extends URE_Lib {
         
         return $caps;
     }
-    // end of get_edit_custom_post_type_caps()
-    
-    
-    /**
-     * Update roles for all network using direct database access - quicker in several times
-     * 
-     * @global wpdb $wpdb
-     * @return boolean
-     */
-    public function direct_network_roles_update() {
-        $result = parent::direct_network_roles_update();
-        if (!$result) {
-            return false;
-        }
+    // end of get_edit_custom_post_type_caps()        
         
-        // replicate addons access data from the main site to the whole network
-        $replicator = new URE_Network_Addons_Data_Replicator();
-        $result = $replicator->replicate_for_all_network();
-        
-        return $result;
-    }
-    // end of direct_network_roles_update()
-    
-    
-/*    
-    // create assign_role object
-    public function get_assign_role() {
-        $assign_role = new URE_Assign_Role_Pro();
-        
-        return $assign_role;
-    }
-    // end of get_assign_role()
-*/
     
     /**
      * Returns a list of post IDs for provided terms ID list
@@ -412,42 +188,7 @@ class URE_Lib_Pro extends URE_Lib {
         return $post_ids;
     }
     // end of get_posts_by_terms()
-        
-    
-    /**
-     * Check if current user can edit a post
-     * 
-     * @param int/WP_Post $post
-     * @return boolean
-     */
-    public function can_edit($post) {        
-                
-        if (!is_a( $post, 'WP_Post' )) {
-            $post = get_post($post);
-            if (empty($post)) {
-                return false;
-            }
-        }
-        
-        $current_user_id = get_current_user_id();
-        $checked_posts = get_transient('ure_checked_posts');
-        if (!is_array($checked_posts)) { 
-            $checked_posts = array();
-        }
-        if (!isset($checked_posts[$post->ID]) || !isset($checked_posts[$post->ID][$current_user_id])) {
-            $post_type_obj = get_post_type_object($post->post_type);
-            if (empty($post_type_obj)) {
-                return false;
-            }
-            $can_it = current_user_can($post_type_obj->cap->edit_post, $post->ID);            
-            $checked_posts[$post->ID][$current_user_id] = $can_it;
-            set_transient('ure_checked_posts', $checked_posts, 30);
-        }
-        
-        return $checked_posts[$post->ID][$current_user_id];
-    }
-    // end of can_edit()
-
+            
     
     public function is_new_post() {
         global $pagenow;
@@ -476,6 +217,11 @@ class URE_Lib_Pro extends URE_Lib {
      * @since    1.0.0
      */
     public function post_exists($post_id) {
+                
+        $post_id = (int) $post_id;
+        if ( empty($post_id) ) {
+            return false;
+        }
         
         $post = WP_Post::get_instance($post_id);
         if (is_object($post) && $post->ID>0) {
@@ -492,10 +238,9 @@ class URE_Lib_Pro extends URE_Lib {
     public function get_all_editable_roles() {
         
         $roles = get_editable_roles();  // WordPress roles
-        if (!empty($this->bbpress)) {
-            $bbp_roles = $this->bbpress->get_bbp_editable_roles();    // bbPress roles
-            $roles = array_merge($roles, $bbp_roles);
-        }
+        $bbpress = $this->get_bbpress();        
+        $bbp_roles = $bbpress->get_bbp_editable_roles();    // bbPress roles
+        $roles = array_merge($roles, $bbp_roles);        
         
         return $roles;
     }
@@ -515,6 +260,37 @@ class URE_Lib_Pro extends URE_Lib {
         return $result;
     }
     // end of is_user_logged_in()
+
+
+    /**
+     * Returns post-new.php from URL like https://domain.com/wp-admin/post-new.php
+     * 
+     * @param string $url
+     * @return string
+     */
+    public function extract_command_from_url( $url ) {
+        
+        $path = parse_url( $url, PHP_URL_PATH );
+        $path_parts = explode( '/', $path );
+        $url_script = end( $path_parts );
+        $url_query = parse_url( $url, PHP_URL_QUERY );
+        
+        $command = $url_script;
+        if ( !empty( $url_query ) ) {
+            $command .= '?'. $url_query;
+        }
+        if ( !empty( $command ) ) {
+            $command = str_replace( '&', '&amp;', $command );
+        } elseif( $this->is_right_admin_path() ) {
+            $command = 'index.php';
+        }
+        
+        return $command;
+        
+    }
+    // end of extract_command_from_url()
+
+    
 
     public function about() {
 ?>       

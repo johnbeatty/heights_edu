@@ -2,8 +2,9 @@
 Contributors: Vladimir Garagulya (https://www.role-editor.com)
 Tags: user, role, editor, security, access, permission, capability
 Requires at least: 4.4
-Tested up to: 4.9.8
-Stable tag: 4.48
+Tested up to: 5.1.1
+Stable tag: 4.50.5
+Requires PHP: 5.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -38,72 +39,66 @@ You will have to configure lost part of the settings at the User Role Editor Pro
 Right decision in this case is to delete free version folder (user-role-editor) after deactivation via FTP, not via WordPress.
 
 == Changelog ==
-= [4.48] 25.09.2018 =
-* Core version: 4.46
-* Update: Edit posts/pages restrictions add-on: non-public taxonomies are not included into restricted database queries. URE will build now much shorter database queries for the sites which have a lot of such taxonomies at the database. For example sites with WP SEO Premium plugin, where 'yst_prominent_words' taxonomy may count thousands records at wp_terms and wp_term_taxonomy db tables.
-* Update: Content view restrictions add-on: "Content View Restrictions" meta box markup was changed at post/page editor for better compatibility with Gutenberg. It will work as a usual meta box, located under main editor area.
-* Update: Widgets admin access add-on: ure_widgets_edit_access_user custom filter was added. It allows to set final list of widgets blocked for editing by current user.
-* Fix: Admin menu blocking add-on: URL processing were enhanced for the links with 'customize.php' inside, like "Appearance->Header" or "Appearance->Background". Those links did not work (redirection to dashboard took place) in case of the restricted admin menu. 
-* Fix: wp-admin pages permissions viewer add-on: 
-    - typo at word 'pemissions' was corrected at the "Settings->User Role Editor->Additional modules" tab.
-    - source code .php file reading file(...) call was wrapped by 'try ...catch' to exclude PHP warning generation in case of a problem with access to a source code file.
-* Core version was updated to 4.46:
-* Update: "Users" page, "Without role" button: underlying SQL queries were replaced with more robust versions (about 10 times faster).
-  It is critical for sites with large quant of users.New query does not take into account though some cases with incorrect users data (usually imported from the external sources).
-  It's possible to use older (comprehensive but slower) query version defining a PHP constant: "define('URE_COUNT_USERS_WITHOUT_ROLE_THOROUGHLY', true);" or
-  return false from a custom 'ure_count_users_without_role_quick' filter.
-* Update: Error checking was enhanced after default role change for the WordPress multisite subsite.
-* Update: URE settings page template: HTML helper checked() is used where applicable.
-* Fix: 2 spelling mistakes were fixed in the text labels.
 
-= [4.47.3] 18.08.2018 =
-* Core version: 4.45
-* Update: Admin menu access add-on: admin menu copy creation priority was increased from 9999 to 9999999997 in order to execute code after that FooGallery plugin added all its menu items.
-* Update: Content view restrictions add-on: meta box is added with 'low' priority now instead of 'default'. It's done for compatibility with custom post types (like "LearnPress->Courses") for which this meta box was not shown.
-* Fix: Content view restrictions add-on: try to access the restricted child page returned "page not found" error instead of redirect to URL. Redirection did not work in case global $post was not define to the moment. Find the page ID by its path from the URL for this case now.
-* Fix: Syntax error was fixed which produced "PHP Warning: A non-numeric value encountered in .../wp-content/plugins/user-role-editor-pro/pro/includes/classes/meta-boxes.php on line 434".
-* Core version was updated to 4.45:
-* Fix: Capability checkbox was shown as turned ON incorrectly for not granted capability included into a role, JSON: "caps":{"sample_cap":"false"}. Bug took place after the changing a currently selected role.
-* Fix: Custom capabilities groups "User Role Editor" and "WooCommerce" were registered at the wrong 3rd tree level - changed to 2. 
+= [4.50.5] 01.04.2019 =
+* Core version: 4.50.2
+* Fix: Posts/pages edit restrictions add-on: PHP "Notice: Undefined index: HTTP_REFERER in /wp-content/plugins/user-role-editor-pro/pro/includes/classes/posts-edit-access.php on line 514" was fixed.
 
-= [4.47.2] 05.07.2018 =
-* Core version: 4.44
-* Update: Widgets admin access add-on: It's possible now to block the access to sidebars (widgets areas) created by a user with help of Divi theme.
-* Fix: Content view restrictions add-on: 'warning index not defined' (content-view-restrictions-posts-list.php, line #395) was fixed. 
-* Core version was updated to 4.44:
-* Update: URE had executed 'profile_update' action after update of user permissions from the user permissions editor page: Users->selected user->Capabilities. 
-  It was replaced with 'ure_user_permissions_update' action now. It will allow to exclude conflicts with other plugins - "WP Members" [lost checkbox fields values](https://wordpress.org/support/topic/conflict-with-wp-members-2/), for example.
-* Update: Additional options for role (like "Hide admin bar" at the bottom of URE page) did not applied to the user with 'ure_edit_roles' capability. This condition was removed.
-* Update: fix PHP notice 'Undefined offset: 0 in ...' at includes/classes/protect-admin.php, not_edit_admin(), where the 1st element of $caps array not always has index 0.
-* Update: PHP required version was increased up to 5.4.
+= [4.50.4] 01.04.2019 =
+* Core version: 4.50.2
+* Fix: Content view restrictions add-on: Option "Redirection to URL" does not work correctly for page containing GravityView shortcode, like "[gravityview id='43']". Redirection code is hooked to the 'template_redirect' action with priority 9 now in order to be executed earlier than related code from Gravity View.
+* Fix: Admin menu access add-on: Endless redirection loop could took place in rare cases. If current URL is blocked URE selected automatically the 1st available admin menu item and redirects to it.  Automatically selected menu item is checked against blocked URLs list to exclude such issue.
+* Fix: Posts/pages edit restrictions add-on: Categories list is restricted for the Gutenberg editor too.
+* Fix: WordPress multisite: add-ons data from the main site was not copied to a new subsite in case new subsite was created from front-end.
+* Core version was updated to 4.50.2
+* Fix: WordPress multisite: PHP Notice "wpmu_new_blog is deprecated since version 5.1.0! Use wp_insert_site instead." was removed. URE uses 'wp_initialize_site' action now instead of deprecated 'wpmu_new_blog'. This fix provides correct roles replication from the main blog/site to a new created blog/site.
 
-= [4.47.1] 05.06.2018 =
-* Core version: 4.43
-* Core version was updated to 4.43:
-* Update: references to non-existed roles are removed from the URE role additional options data storage after any role update.
-* Fix: Additional options section view for the current role was not refreshed properly after other current role selection.
+= [4.50.3] 16.03.2019 =
+* Core version: 4.50.1
+* Fix: Admin menu access add-on: 
+*   - "return=<...>" argument was not removed properly from "customize.php" URLs linked to "Appearance->Customize" and "Appearance->Header" submenu items. 
+  Attention! Reopen your "Admin menu" settings from the restricted roles and check if these submenu items are still blocked after installing this update.
+*   - "Forms->System Status" menu item of "Gravity Forms" plugin was not supported properly. PHP Notice: "Undefined index: gf_system_status in \wp-content\plugins\user-role-editor-pro\pro\includes\classes\admin-menu-view.php on line 108" was generated and broke the JSON response.
+* Fix: Network Admin->Users->Capabilities->Network Update: Fatal error: Warning: call_user_func_array() expects parameter 1 to be a valid callback, class 'URE_Editor_Pro' not found
+* Fix: Network Admin->Users->Capabilities->Network Update: Fatal error: Uncaught Error: Using $this when not in object context in /wp-content/plugins/user-role-editor-pro/pro/includes/classes/editor-ext.php on line 103
+* Core version was updated to 4.50.1:
+* Fix: WP Multisite: Users->Capabilities->Update: "Fatal error: Uncaught Error: Call to undefined method URE_Editor::check_blog_user() in /wp-content/plugins/user-role-editor-pro/includes/classes/editor.php on line 576" was fixed. 
+* Fix: WooCommerce group was not shown under Custom capabilities section.
 
-= [4.47] 22.05.2018 =
-* Core version: 4.42
-* New: support for new user capabilities introduced by WordPress 4.9.6 was added: manage_privacy_options (Settings->Privacy), export_others_personal_data (Tools->Export Personal Data), erase_others_personal_data (Tools->Erase Personal Data).
-* Fix: Divi theme et_pb_layout (Divi Library) custom post type (CPT) was unavailable even for admin when "Force custom post types to use their own capabilities" URE option was turned ON.
-et_pb_layout CPT is not available by default at User Role Editor pages (users.php), and we have to tell Divi to load et_pb_layout for URE pages via Divi's custom filter 'et_builder_should_load_framework'.
+= [4.50.2] 05.03.2019 =
+* Core version: 4.50
+* Fix: Meta boxes access add-on: PHP fatal error was fixed: Uncaught Error: Call to undefined method URE_Lib_Pro::set_notification() in /wp-content/plugins/user-role-editor-pro/pro/includes/classes/meta-boxes-access.php:104
+* Fix: Posts view access add-on: PHP fatal error was fixed: Uncaught Error: Call to undefined method URE_Lib_Pro::set_notification() in /wp-content/plugins/user-role-editor-pro/pro/includes/classes/posts-view-access.php:99
+
+= [4.50.1] 04.03.2019 =
+* Core version: 4.50
+* Fix: Role import: Input data control was added to exclude PHP warnings, like "PHP Warning:  array_walk_recursive() expects parameter 1 to be array, null given". Error message was replaced with "Role file is broken or has invalid format".
+* Fix: Front-end menu access add-on: Bug prevented this add-on normal loading.
+* Fix: Other roles access add-on: PHP fatal error was fixed: Uncaught Error: Call to undefined method URE_Lib_Pro::set_notification() in /wp-content/plugins/user-role-editor-pro/pro/includes/classes/other-roles-access.php:109
+
+= [4.50] 04.03.2019 =
+* Core version: 4.50
+* New: It's possible to export all user roles from current site to CSV file. Go to "Settings->User Role Editor->Tools" and click "Export" button at "Export user roles to CSV file" section.
+* New: Multisite: Plugins list access for activation/deactivation restrictions is possible to replicate from the main site to the whole network. User "Update Network" button from "Network admin->Users->User Role Editor".
+* Fix: Content view restrictions add-on: There was a conflict with bbPress 'posts_request' filter 'bbp_has_replies_where', which returned wrong result in       case content view restrictions add-on was active. Description was not shown for the not restricted topics.
+* Core version was updated to 4.50:
+* PHP version 5.5 was marked as required.
+* Update: General code restructure and optimization.
+* Update: URE_Base_Lib::get_blog_ids() returns null, if it's called under WordPress single site (not multisite).
+* Update: URE_Editor::prepare_capabilities_to_save() : "Invalid argument supplied for foreach()" warning was excluded in case there was no valid data structures initialization.
+* Update: 'administrator' role protection was enhanced. URE always does not allow to revoke capability from 'administrator' role. That was possible earlier after the 'administrator' role update.
+* Update: 2 new actions 'ure_settings_tools_show' and 'ure_settings_tools_exec' allows to extends the list of sections available at the Settings->User Role Editor->Tools tab.
+
+Full list of changes is available in changelog.txt file.
 
 == Upgrade Notice ==
-= [4.48] 25.09.2018 =
-* Core version: 4.46
-* Update: Edit posts/pages restrictions add-on: non-public taxonomies are not included into restricted database queries. URE will build now much shorter database queries for the sites which have a lot of such taxonomies at the database. For example sites with WP SEO Premium plugin, where 'yst_prominent_words' taxonomy may count thousands records at wp_terms and wp_term_taxonomy db tables.
-* Update: Content view restrictions add-on: "Content View Restrictions" meta box markup was changed at post/page editor for better compatibility with Gutenberg. It will work as a usual meta box, located under main editor area.
-* Update: Widgets admin access add-on: ure_widgets_edit_access_user custom filter was added. It allows to set final list of widgets blocked for editing by current user.
-* Fix: Admin menu blocking add-on: URL processing were enhanced for the links with 'customize.php' inside, like "Appearance->Header" or "Appearance->Background". Those links did not work (redirection to dashboard took place) in case of the restricted admin menu. 
-* Fix: wp-admin pages permissions viewer add-on: 
-    - typo at word 'pemissions' was corrected at the "Settings->User Role Editor->Additional modules" tab.
-    - source code .php file reading file(...) call was wrapped by 'try ...catch' to exclude PHP warning generation in case of a problem with access to a source code file.
-* Core version was updated to 4.46:
-* Update: "Users" page, "Without role" button: underlying SQL queries were replaced with more robust versions (about 10 times faster).
-  It is critical for sites with large quant of users.New query does not take into account though some cases with incorrect users data (usually imported from the external sources).
-  It's possible to use older (comprehensive but slower) query version defining a PHP constant: "define('URE_COUNT_USERS_WITHOUT_ROLE_THOROUGHLY', true);" or
-  return false from a custom 'ure_count_users_without_role_quick' filter.
-* Update: Error checking was enhanced after default role change for the WordPress multisite subsite.
-* Update: URE settings page template: HTML helper checked() is used where applicable.
-* Fix: 2 spelling mistakes were fixed in the text labels.
+
+= [4.50.4] 01.04.2019 =
+* Core version: 4.50.2
+* Fix: Content view restrictions add-on: Option "Redirection to URL" does not work correctly for page containing GravityView shortcode, like "[gravityview id='43']". Redirection code is hooked to the 'template_redirect' action with priority 9 now in order to be executed earlier than related code from Gravity View.
+* Fix: Admin menu access add-on: Endless redirection loop could took place in rare cases. If current URL is blocked URE selected automatically the 1st available admin menu item and redirects to it.  Automatically selected menu item is checked against blocked URLs list to exclude such issue.
+* Fix: Posts/pages edit restrictions add-on: Categories list is restricted for the Gutenberg editor too.
+* Fix: WordPress multisite: add-ons data from the main site was not copied to a new subsite in case new subsite was created from front-end.
+* Core version was updated to 4.50.2
+* Fix: WordPress multisite: PHP Notice "wpmu_new_blog is deprecated since version 5.1.0! Use wp_insert_site instead." was removed. URE uses 'wp_initialize_site' action now instead of deprecated 'wpmu_new_blog'. This fix provides correct roles replication from the main blog/site to a new created blog/site.
+

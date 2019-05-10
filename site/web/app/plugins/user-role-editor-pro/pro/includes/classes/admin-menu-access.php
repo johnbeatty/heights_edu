@@ -399,30 +399,7 @@ class URE_Admin_Menu_Access {
         $this->refresh_blocked_urls_transient();        
     }
     // end of remove_blocked_menu_items()
-    
-        
-    protected function extract_command_from_url($url) {
-        
-        $path = parse_url($url, PHP_URL_PATH);
-        $path_parts = explode('/', $path);
-        $url_script = end($path_parts);
-        $url_query = parse_url($url, PHP_URL_QUERY);
-        
-        $command = $url_script;
-        if (!empty($url_query)) {
-            $command .= '?'. $url_query;
-        }
-        if (!empty($command)) {
-            $command = str_replace('&', '&amp;', $command);
-        } elseif($this->lib->is_right_admin_path()) {
-            $command = 'index.php';
-        }
-        
-        return $command;
-        
-    }
-    // end of extract_command_from_url()
-    
+                
     
     private function get_link_from_submenu_copy($subkey) {
         
@@ -458,6 +435,11 @@ class URE_Admin_Menu_Access {
                 $link = $menu_copy[$key1][3];
             }
             if (empty($link)) {
+                continue;
+            }
+            // in spite of all blocked URLs should be excluded from admin menu
+            // make another check to exclude incidents with endless redirection loop
+            if ( in_array( $link, $this->blocked_urls ) ) {
                 continue;
             }
             if (strpos($link, $site_admin_url)===false) {
@@ -565,6 +547,9 @@ class URE_Admin_Menu_Access {
         }
         
         foreach(array_keys($args_to_check) as $arg) {
+            if ($arg==='page') {
+                continue;
+            }
             if (!in_array($arg, $allowed_args[$page])) {
                 return false;
             }
@@ -889,7 +874,7 @@ class URE_Admin_Menu_Access {
             return;
         }
         
-        $command = $this->extract_command_from_url($_SERVER['REQUEST_URI']);
+        $command = $this->lib->extract_command_from_url( $_SERVER['REQUEST_URI'] );
         $item_id1 = URE_Admin_Menu::calc_menu_item_id('menu', $command);
         $item_id2 = URE_Admin_Menu::calc_menu_item_id('submenu', $command);        
         $command1 = strtolower($command);
@@ -951,7 +936,7 @@ class URE_Admin_Menu_Access {
             return false;
         }
         
-        $command = $this->extract_command_from_url($menu_item->href);        
+        $command = $this->lib->extract_command_from_url( $menu_item->href );
                 
         return $command;
     }
@@ -962,7 +947,7 @@ class URE_Admin_Menu_Access {
         
         $current_user = wp_get_current_user();        
         $blocked = URE_Admin_Menu::load_data_for_user($current_user);                
-        $command = $this->extract_command_from_url($link);
+        $command = $this->lib->extract_command_from_url( $link );
         $item_id1 = URE_Admin_Menu::calc_menu_item_id('menu', $command);
         $item_id2 = URE_Admin_Menu::calc_menu_item_id('submenu', $command);        
         if ($blocked['access_model']==1) {  // block selected

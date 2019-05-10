@@ -14,11 +14,10 @@ class URE_bbPress_Pro extends URE_bbPress {
     private $caps = null;
     
     
-    public function __construct(URE_Lib_Pro $lib) {
+    public function __construct() {
         
-        parent::__construct($lib);
+        parent::__construct();
         
-        add_action('plugins_loaded', array($this, 'detect_bbpress'), 8);                
         add_action('plugins_loaded', array($this, 'do_not_reload_roles'), 9);
         add_filter('bbp_get_caps_for_role', array($this, 'get_caps_for_role'), 10, 2);
         add_action('wp_roles_init', array($this, 'add_forums_roles'), 10);

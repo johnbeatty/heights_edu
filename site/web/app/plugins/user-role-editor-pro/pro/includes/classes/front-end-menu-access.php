@@ -21,7 +21,7 @@ class URE_Front_End_Menu_Access {
         // switch the admin walker
         add_filter('wp_edit_nav_menu_walker', array($this, 'get_walker'), 10, 1);
         
-        add_action('wp_nav_menu_item_custom_fields', 'URE_Front_End_Menu_View::show');        
+        add_action('wp_nav_menu_item_custom_fields', 'URE_Front_End_Menu_View::show', 10, 2);        
         add_action('admin_enqueue_scripts' , array($this, 'add_js'));
         add_action('wp_update_nav_menu_item', array('URE_Front_End_Menu_Controller', 'update'), 10, 2 );
         

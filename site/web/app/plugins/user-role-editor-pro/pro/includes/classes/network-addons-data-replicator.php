@@ -14,7 +14,9 @@ class URE_Network_Addons_Data_Replicator {
     private $addons = null;
     
     public function __construct() {
+        
         $this->lib = URE_Lib_Pro::get_instance();
+        
     }
     // end of __construct()
 
@@ -92,9 +94,12 @@ class URE_Network_Addons_Data_Replicator {
     public function replicate_for_all_network() {
         global $wpdb;
         
-        $this->what_to_replicate();                                                        
+        $this->what_to_replicate();  
+        if ( empty( $this->addons ) ) { // addons list may be not empty at the Network admin only
+            return;
+        }
         
-        $blog_ids = $this->lib->get('blog_ids');
+        $blog_ids = $this->lib->get_blog_ids();
         foreach ($blog_ids as $blog_id) {
             $prefix = $wpdb->get_blog_prefix($blog_id);
             $options_table_name = $prefix . 'options';            
@@ -121,7 +126,7 @@ class URE_Network_Addons_Data_Replicator {
     public static function get_for_new_blog($addons_list) {
         
         $addons_manager = URE_Addons_Manager::get_instance();
-        $all_addons = $addons_manager->get_active();
+        $all_addons = $addons_manager->get_all();
         $addons_list = array();
         foreach($all_addons as $addon) {            
            if (!isset($addon->access_data_key))  {
