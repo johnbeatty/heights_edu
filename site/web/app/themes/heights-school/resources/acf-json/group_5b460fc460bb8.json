@@ -19,7 +19,7 @@
             "tabs": "all",
             "toolbar": "full",
             "media_upload": 1,
-            "delay": 1
+            "delay": 0
         },
         {
             "key": "field_5b47af2318272",
@@ -38,7 +38,7 @@
             "tabs": "all",
             "toolbar": "full",
             "media_upload": 1,
-            "delay": 1
+            "delay": 0
         },
         {
             "key": "field_5b47aee5bf08e",
@@ -57,7 +57,7 @@
             "tabs": "all",
             "toolbar": "full",
             "media_upload": 1,
-            "delay": 1
+            "delay": 0
         },
         {
             "key": "field_5bd89b7aa5250",
@@ -76,7 +76,7 @@
             "tabs": "all",
             "toolbar": "full",
             "media_upload": 1,
-            "delay": 1
+            "delay": 0
         },
         {
             "key": "field_5bd89c1cdbc44",
@@ -291,5 +291,5 @@
     "hide_on_screen": "",
     "active": 1,
     "description": "",
-    "modified": 1548683599
+    "modified": 1557494070
 }
