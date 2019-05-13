@@ -64,7 +64,7 @@ add_action( 'save_post', 'hs_notify_post_update_email' );
 // replace WordPress "Howdy."
 function replace_howdy( $wp_admin_bar ) {
     $my_account=$wp_admin_bar->get_node('my-account');
-    $greetings = array('Salve,', 'χαῖρε,', "Go get 'em,", 'Rise up,', "Don't start any fires,");
+    $greetings = array('Salve,', 'χαῖρε,', "Go get 'em,", 'Rise up,', "Don't start any fires,", "You're in the matrix.");
     $choice = array_rand($greetings);
     $newtitle = str_replace( 'Howdy,', $greetings[$choice], $my_account->title );
     $wp_admin_bar->add_node( array(
