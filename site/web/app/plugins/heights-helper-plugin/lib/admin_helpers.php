@@ -60,3 +60,16 @@ function hs_notify_post_update_email( $post_id ) {
 }
 
 add_action( 'save_post', 'hs_notify_post_update_email' );
+
+// replace WordPress "Howdy."
+function replace_howdy( $wp_admin_bar ) {
+    $my_account=$wp_admin_bar->get_node('my-account');
+    $greetings = array('Salve,', 'χαῖρε,', "Go get 'em,", 'Rise up,', "Don't start any fires,");
+    $choice = array_rand($greetings);
+    $newtitle = str_replace( 'Howdy,', $greetings[$choice], $my_account->title );
+    $wp_admin_bar->add_node( array(
+        'id' => 'my-account',
+        'title' => $newtitle,
+    ) );
+}
+add_filter( 'admin_bar_menu', 'replace_howdy',25 );
