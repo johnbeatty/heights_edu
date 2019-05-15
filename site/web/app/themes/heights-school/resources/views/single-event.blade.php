@@ -1,5 +1,5 @@
 {{--
-  Template for Drama Productions
+  Template for Events
 --}}
 
 @extends('layouts.flex')
