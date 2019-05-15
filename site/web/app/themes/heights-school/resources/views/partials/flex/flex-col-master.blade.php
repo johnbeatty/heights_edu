@@ -12,6 +12,8 @@
       @include('partials.flex.flex-col-hero')
     @elseif (get_row_layout() == 'image_gallery')
       @include('partials.flex.flex-col-image-gallery')
+    @elseif (get_row_layout() == 'table_cells')
+      @include('partials.flex.flex-col-cells')
     @endif
   @endwhile
 @endif

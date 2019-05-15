@@ -360,6 +360,113 @@
                     ],
                     "min": "",
                     "max": ""
+                },
+                "layout_5cdc0d0487e80": {
+                    "key": "layout_5cdc0d0487e80",
+                    "name": "table_cells",
+                    "label": "Table Cells",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_5cdc1410c0309",
+                            "label": "Header",
+                            "name": "header",
+                            "type": "text",
+                            "instructions": "Header for this section.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "maxlength": ""
+                        },
+                        {
+                            "key": "field_5cdc0d0b87e81",
+                            "label": "Cells",
+                            "name": "cells",
+                            "type": "repeater",
+                            "instructions": "Add cells to this block.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "collapsed": "field_5cdc0d4787e83",
+                            "min": 0,
+                            "max": 0,
+                            "layout": "table",
+                            "button_label": "Add Cell...",
+                            "sub_fields": [
+                                {
+                                    "key": "field_5cdc0d2c87e82",
+                                    "label": "Full width",
+                                    "name": "full_width",
+                                    "type": "true_false",
+                                    "instructions": "Should this cell be full width?",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "message": "",
+                                    "default_value": 0,
+                                    "ui": 0,
+                                    "ui_on_text": "",
+                                    "ui_off_text": ""
+                                },
+                                {
+                                    "key": "field_5cdc0d4787e83",
+                                    "label": "Header",
+                                    "name": "header",
+                                    "type": "text",
+                                    "instructions": "Header for this cell",
+                                    "required": 1,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "placeholder": "",
+                                    "prepend": "",
+                                    "append": "",
+                                    "maxlength": ""
+                                },
+                                {
+                                    "key": "field_5cdc0d5f87e84",
+                                    "label": "Content",
+                                    "name": "content",
+                                    "type": "wysiwyg",
+                                    "instructions": "Content for this cell.",
+                                    "required": 1,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "tabs": "all",
+                                    "toolbar": "basic",
+                                    "media_upload": 0,
+                                    "delay": 1
+                                }
+                            ]
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
                 }
             },
             "button_label": "Add block...",
@@ -396,5 +503,5 @@
     "hide_on_screen": "",
     "active": 1,
     "description": "",
-    "modified": 1548692477
+    "modified": 1557926947
 }

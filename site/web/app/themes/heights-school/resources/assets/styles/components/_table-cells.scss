@@ -1,0 +1,13 @@
+.hs-table-cells {
+  .hs-cells-container {
+    .hs-cell-title {
+      background-color: $primary-bg;
+      padding: 0.75rem;
+    }
+
+    .hs-cell-content {
+      padding: 0.75rem;
+      background-color: $lighter;
+    }
+  }
+}
