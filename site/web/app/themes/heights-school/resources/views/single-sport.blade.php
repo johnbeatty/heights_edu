@@ -12,7 +12,12 @@
     @slot('list')
       <ul>
         <li id="hs-sports-schedule-tab" class="is-active"><a>Schedule</a></li>
-        <li id="hs-sports-roster-tab"><a>Roster</a></li>
+        @if (have_rows('roster'))
+          <li id="hs-sports-roster-tab"><a>Roster</a></li>
+        @endif
+        @if (get_field('about_the_team'))
+          <li id="hs-sports-about-tab"><a>About the Team</a></li>
+        @endif
         <li id="hs-coach-tab"><a href="#hs-coach-contact">Coaches</a></li>
       </ul>
     @endslot
@@ -26,7 +31,12 @@
         <div class="columns">
           <div class="column is-three-quarters">
             @include('partials.sports.schedule')
-            @include('partials.sports.roster')
+            @if (have_rows('roster'))
+              @include('partials.sports.roster')
+            @endif
+            @if (get_field('about_the_team'))
+              @include('partials.sports.about')
+            @endif
           </div>{{-- .is-three-quarters --}}
           <div class="column is-one-quarter" id="hs-coach-contact">
             @include('partials.sports.coaches')
