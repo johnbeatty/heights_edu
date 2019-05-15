@@ -402,7 +402,7 @@
                             "collapsed": "field_5cdc0d4787e83",
                             "min": 0,
                             "max": 0,
-                            "layout": "table",
+                            "layout": "row",
                             "button_label": "Add Cell...",
                             "sub_fields": [
                                 {
@@ -503,5 +503,5 @@
     "hide_on_screen": "",
     "active": 1,
     "description": "",
-    "modified": 1557926947
+    "modified": 1557927352
 }
