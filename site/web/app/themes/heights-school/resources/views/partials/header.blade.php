@@ -11,7 +11,7 @@
           @endphp
         />
         </a>
-        <a style="flex-grow: 1;" href="{{get_home_url()}}">
+        <a style="margin-right:auto;" href="{{get_home_url()}}">
           <h1 class="hs-nav-title">The Heights School</h1>
         </a>
         @php
