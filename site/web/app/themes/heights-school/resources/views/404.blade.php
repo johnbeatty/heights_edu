@@ -1,4 +1,15 @@
 @extends('layouts.flex')
+{{-- @php
+  $text = 'The glory of God is a Man Fully Alive.';
+  $author = 'St. Iranaeus';
+  if (function_exists('hs_get_404_quote')) {
+    $quote = hs_get_404_quote();
+    if ($quote !== false) {
+      $text = $quote[0];
+      $author = $quote[1];
+    }
+  }
+@endphp --}}
 
 @section('hero')
   <section class="hero is-primary has-background-cover has-comp-padding">
