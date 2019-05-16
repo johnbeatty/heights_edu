@@ -1,5 +1,6 @@
 @php
   $colClass = get_sub_field('column_size');
+  $rowReverse = get_sub_field('reverse') ? 'hs-row-reverse' : '';
   if( get_sub_field('heights_red') ){
     $red = 'is-primary-bg';
   } else {
@@ -11,7 +12,7 @@
 @if ( have_rows( 'column_content' ) )
   <div class="section {{ $red }}">
     <div class="container">
-      <div class="columns">
+      <div class="columns {{ $rowReverse }}">
         @while ( have_rows('column_content') ) @php the_row() @endphp
           @php
             if( $i != 0 ){

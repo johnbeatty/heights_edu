@@ -103,11 +103,11 @@
                             "label": "Column size",
                             "name": "column_size",
                             "type": "select",
-                            "instructions": "Specify a size for the first column. The second column will resize itself accordingly.",
+                            "instructions": "",
                             "required": 1,
                             "conditional_logic": 0,
                             "wrapper": {
-                                "width": "10",
+                                "width": "5",
                                 "class": "",
                                 "id": ""
                             },
@@ -127,11 +127,30 @@
                             "placeholder": ""
                         },
                         {
+                            "key": "field_5cdda8d18d9fc",
+                            "label": "Reverse",
+                            "name": "reverse",
+                            "type": "true_false",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "5",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "",
+                            "default_value": 0,
+                            "ui": 0,
+                            "ui_on_text": "",
+                            "ui_off_text": ""
+                        },
+                        {
                             "key": "field_5b5b8e68a5019",
                             "label": "Make Heights Red?",
                             "name": "heights_red",
                             "type": "true_false",
-                            "instructions": "Make this section Heights red?",
+                            "instructions": "",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -520,32 +539,6 @@
                             "mime_types": ""
                         },
                         {
-                            "key": "field_5cdc518f3e035",
-                            "label": "Size",
-                            "name": "size",
-                            "type": "radio",
-                            "instructions": "Padding for section.",
-                            "required": 0,
-                            "conditional_logic": 0,
-                            "wrapper": {
-                                "width": "",
-                                "class": "",
-                                "id": ""
-                            },
-                            "choices": {
-                                "is-default": "Default",
-                                "is-small": "Small",
-                                "is-medium": "Medium",
-                                "is-large": "Large"
-                            },
-                            "allow_null": 0,
-                            "other_choice": 0,
-                            "default_value": "",
-                            "layout": "horizontal",
-                            "return_format": "value",
-                            "save_other_choice": 0
-                        },
-                        {
                             "key": "field_5b61dfd1ced0b",
                             "label": "Quote",
                             "name": "quote",
@@ -614,13 +607,6 @@
                 "operator": "==",
                 "value": "event"
             }
-        ],
-        [
-            {
-                "param": "post_type",
-                "operator": "==",
-                "value": "lecture"
-            }
         ]
     ],
     "menu_order": 0,
@@ -631,5 +617,5 @@
     "hide_on_screen": "",
     "active": 1,
     "description": "",
-    "modified": 1557942351
+    "modified": 1558029760
 }
