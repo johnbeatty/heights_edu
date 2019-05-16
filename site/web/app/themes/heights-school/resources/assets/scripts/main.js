@@ -10,6 +10,7 @@ import common from './routes/common';
 import home from './routes/home';
 import aboutUs from './routes/about';
 import templateSidebarFixed from './routes/fixedSidebar';
+import templateCardselector from './routes/cardSelector';
 import templateCourses from './routes/courses';
 import templateSportsData from './routes/sportsDirectory';
 import singleSport from './routes/sports';
@@ -28,6 +29,8 @@ const routes = new Router({
   aboutUs,
   // Fixed Sidebar Template
   templateSidebarFixed,
+  // Card Selector Template
+  templateCardselector,
   // Browse Courses Template
   templateCourses,
   // Sports Directory Template

@@ -37,6 +37,10 @@
                     <div class="column is-4-desktop is-6-tablet is-12-mobile">
                       @include('partials.components.card-post')
                     </div>
+                  @elseif (get_row_layout() == 'forum_card')
+                    <div class="column is-4-desktop is-6-tablet is-12-mobile">
+                      @include('partials.components.card-forum')
+                    </div>
                   @endif
                 @endwhile
               @endif

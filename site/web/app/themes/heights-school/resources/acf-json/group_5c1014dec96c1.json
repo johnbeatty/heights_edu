@@ -266,6 +266,89 @@
                     ],
                     "min": "",
                     "max": ""
+                },
+                "layout_5cdc72120064d": {
+                    "key": "layout_5cdc72120064d",
+                    "name": "forum_card",
+                    "label": "Forum Card",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_5cdc721c0064e",
+                            "label": "id",
+                            "name": "id",
+                            "type": "number",
+                            "instructions": "Specific ID of Forum post to use.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "min": "",
+                            "max": "",
+                            "step": ""
+                        },
+                        {
+                            "key": "field_5cdc723c0064f",
+                            "label": "Type",
+                            "name": "type",
+                            "type": "select",
+                            "instructions": "Choose to either grab the most recent podcast, article, or book review from The Heights Forum.",
+                            "required": 0,
+                            "conditional_logic": [
+                                [
+                                    {
+                                        "field": "field_5cdc721c0064e",
+                                        "operator": "==empty"
+                                    }
+                                ]
+                            ],
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "podcast": "Podcast",
+                                "article": "Article",
+                                "review": "Book Review"
+                            },
+                            "default_value": [],
+                            "allow_null": 0,
+                            "multiple": 0,
+                            "ui": 1,
+                            "ajax": 0,
+                            "return_format": "value",
+                            "placeholder": ""
+                        },
+                        {
+                            "key": "field_5cdc737acd1e9",
+                            "label": "Button Text",
+                            "name": "button_text",
+                            "type": "text",
+                            "instructions": "Text to show on the button.",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "maxlength": ""
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
                 }
             },
             "button_label": "Add Card",
@@ -290,5 +373,5 @@
     "hide_on_screen": "",
     "active": 1,
     "description": "",
-    "modified": 1548692301
+    "modified": 1557951371
 }
