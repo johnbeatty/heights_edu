@@ -1,5 +1,14 @@
 <?php
 
+function hs_parse_string( $field, $sep ) {
+    if ( ! $field ) {
+        return array();
+    }
+    $phrases = explode($sep, $field);
+    $phrases = array_map('trim', $phrases);
+    return $phrases;
+}
+
 function hs_notify_post_update_email( $post_id ) {
 
     // Jump out of function if post is revision.
@@ -42,15 +51,10 @@ function hs_notify_post_update_email( $post_id ) {
         $last_user
     );
 
-    function hs_parse_emails( $field ) {
-        $emails = explode(',', $field);
-        $emails = array_map('trim', $emails);
-        return $emails;
-    }
 
     function hs_send_email_notification( $postType, $subject, $message ) {
         $option = sprintf( "hs_%s_updates", $postType );
-        $emails = hs_parse_emails( get_option($option) );
+        $emails = hs_parse_string( get_option($option), ',' );
         wp_mail( $emails, $subject, $message );
         return;
     }
@@ -63,13 +67,36 @@ add_action( 'save_post', 'hs_notify_post_update_email' );
 
 // replace WordPress "Howdy."
 function replace_howdy( $wp_admin_bar ) {
+    $greetings = hs_parse_string( get_option('hs_custom_greetings'), ';' );
+    $greetings = empty( $greetings ) ? array('Hello,') : $greetings;
     $my_account=$wp_admin_bar->get_node('my-account');
-    $greetings = array('Salve,', 'χαῖρε,', "Go get 'em,", 'Rise up,', "Don't start any fires,", "You're in the Matrix,");
+    // $greetings = array('Salve,', 'χαῖρε,', "Go get 'em,", 'Rise up,', "Don't start any fires,", "You're in the Matrix,");
     $choice = array_rand($greetings);
-    $newtitle = str_replace( 'Howdy,', $greetings[$choice], $my_account->title );
+    $newtitle = str_replace( 'Howdy,', $greetings[$choice] . ',', $my_account->title );
     $wp_admin_bar->add_node( array(
         'id' => 'my-account',
         'title' => $newtitle,
     ) );
 }
-add_filter( 'admin_bar_menu', 'replace_howdy',25 );
+add_filter( 'admin_bar_menu', 'replace_howdy', 25 );
+
+// Generate Quote for 404 page. Not in use currently.
+function hs_get_404_quote() {
+    $field = hs_parse_string( get_option('hs_404_quotes'), ';' );
+    if (empty($quotes)) {
+        return false;
+    }
+    $quotes = array();
+    foreach ($field as $quote) {
+        $split = hs_parse_string( $quote, '>' );
+        if (empty($split)) {
+            continue;
+        }
+        array_push(
+            $quotes,
+            array($split[0], $split[1])
+        );
+    }
+    $choice = array_rand($quotes);
+    return $quotes[$choice];
+}

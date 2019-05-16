@@ -35,6 +35,7 @@ function hhelper_setup_sections() {
     add_settings_section( 'hhelper_weather_alert', 'Weather Alert Notification', 'hhelper_section_callback', 'hhelper_options' );
     add_settings_section( 'hhelper_notify_emails', 'Notification Emails', 'hhelper_section_callback', 'hhelper_options' );
     add_settings_section( 'hhelper_enable_courses_api', 'Courses Status API Endpoint', 'hhelper_section_callback', 'hhelper_options' );
+    add_settings_section( 'hhelper_bonus_text', 'Bonus Text', 'hhelper_section_callback', 'hhelper_options' );
 }
 
 function hhelper_section_callback( $arguments ) {
@@ -47,6 +48,9 @@ function hhelper_section_callback( $arguments ) {
             break;
         case 'hhelper_enable_courses_api':
             echo 'Enable the Courses Status API endpoint at /heightshelper/v1/courses';
+            break;
+        case 'hhelper_bonus_text':
+            echo 'Text to be displayed in various places on heights.edu.';
             break;
     }
 }
@@ -139,6 +143,28 @@ function hhelper_setup_fields() {
             'placeholder' => '',
             'helper' => '',
             'supplemental' => 'Check this box to enable the endpoint.',
+            'default' => ''
+        ),
+        array(
+            'uid' => 'hs_custom_greetings',
+            'label' => 'Custom greetings for Admin Bar.',
+            'section' => 'hhelper_bonus_text',
+            'type' => 'textarea',
+            'options' => false,
+            'placeholder' => "Hello;What's happening",
+            'helper' => '',
+            'supplemental' => 'Separate multiple greetings with a semicolon.',
+            'default' => ''
+        ),
+        array(
+            'uid' => 'hs_404_quotes',
+            'label' => 'Quotes to choose from on 404 pages.',
+            'section' => 'hhelper_bonus_text',
+            'type' => 'textarea',
+            'options' => false,
+            'placeholder' => '',
+            'helper' => '',
+            'supplemental' => 'Separate multiple quotes with a semicolon. NOTE: NOT CURRENTLY IN USE.',
             'default' => ''
         )
     );
