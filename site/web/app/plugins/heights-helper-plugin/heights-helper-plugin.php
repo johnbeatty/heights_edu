@@ -19,4 +19,5 @@ require_once dirname( __FILE__ ) . '/lib/courses.php';
 require_once dirname( __FILE__ ) . '/lib/clubs.php';
 require_once dirname( __FILE__ ) . '/lib/users.php';
 require_once dirname( __FILE__ ) . '/lib/widgets.php';
+require_once dirname( __FILE__ ) . '/lib/shortcodes.php';
 require_once dirname( __FILE__ ) . '/lib/apiroutes.php';

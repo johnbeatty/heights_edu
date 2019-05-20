@@ -12,6 +12,12 @@ a.underline:hover {
   text-decoration: underline;
 }
 
+// Fix overset Bulma buttons
+.button {
+  white-space: normal;
+  height: auto;
+}
+
 // Sidebar Buttons
 .hs-button {
   border-radius: 0;
