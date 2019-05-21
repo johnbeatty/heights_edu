@@ -8,7 +8,7 @@ function hs_hsbtn_shortcode( $atts ) {
         'style' => '1'
     ), $atts );
     $btnclass = 'button ';
-    switch ($atrs['style']) {
+    switch (esc_attrs($atrs['style'])) {
         case '1':
             $btnclass .= 'is-primary is-outlined is-hs-font-alt is-italic ';
             break;
@@ -19,7 +19,7 @@ function hs_hsbtn_shortcode( $atts ) {
             $btnclass .= 'is-primary is-hs-font-alt is-italic ';
             break;
     }
-    switch ($atrs['size']) {
+    switch (esc_attrs($atrs['size'])) {
         case 'small':
             $btnclass .= 'is-small ';
             break;
@@ -36,8 +36,8 @@ function hs_hsbtn_shortcode( $atts ) {
     return sprintf(
         '<a class="%s" href="%s">%s</a>',
         $btnclass,
-        $atrs['url'],
-        $atrs['text']
+        esc_attrs($atrs['url']),
+        esc_attrs($atrs['text'])
     );
 }
 
