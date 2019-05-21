@@ -11,6 +11,7 @@ if( function_exists('get_field') ) {
     require_once dirname( __FILE__ ) . '/widgets/ButtonWidget.php';
     require_once dirname( __FILE__ ) . '/widgets/CtaWidget.php';
     require_once dirname( __FILE__ ) . '/widgets/EventWidget.php';
+    require_once dirname( __FILE__ ) . '/widgets/RecentPostsWidget.php';
 
     /**
      * Register Heights Widgets.
@@ -22,6 +23,7 @@ if( function_exists('get_field') ) {
       register_widget( 'ButtonWidget' );
       register_widget( 'CtaWidget' );
       register_widget( 'EventWidget' );
+      register_widget( 'RecentPostsWidget' );
     }
     add_action( 'widgets_init', 'register_heights_widgets' );
 

@@ -1,3 +1,28 @@
+// Recent Posts Widget
+
+.hs-widget-posts-list {
+  li.hs-widget-post {
+    border-bottom: 1px solid $light-med;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    span {
+      color: #888;
+    }
+
+    a {
+      color: $primary;
+      font-weight: 300;
+      font-size: 1.25rem;
+      display: block;
+    }
+  }
+}
+
 .hs-news-tile {
   min-height: 240px;
 }

@@ -16,12 +16,13 @@
             @include('partials.flex.flex-col-master')
           </div>{{-- is-two-thirds --}}
           <div class="column is-one-third">
-            <div class="hs-recent-posts">
-              <h2>Put a recent posts loop here.</h2>
-            </div>
             @if ( ! empty(get_field('sidebar')) )
               @include( 'partials.components.sidebar', [
                 'sidebars' => get_field('sidebar'),
+                ] )
+            @else
+              @include( 'partials.components.sidebar', [
+                'sidebars' => ['news'],
                 ] )
             @endif
           </div>{{-- is-one-third --}}
