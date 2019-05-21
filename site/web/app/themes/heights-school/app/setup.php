@@ -95,6 +95,7 @@ add_action('widgets_init', function () {
         'explore' => 'Explore',
         'giving' => 'Giving',
         'library' => 'Library',
+        'news' => 'News',
         'parents' => 'Parents',
         'footer-left' => 'Footer (Left)',
         'footer-right' => 'Footer (Right)'
