@@ -23,7 +23,8 @@
                 "explore": "Explore",
                 "giving": "Giving",
                 "library": "Library",
-                "parents": "Parents"
+                "parents": "Parents",
+                "news": "News"
             },
             "default_value": [],
             "allow_null": 1,
@@ -503,5 +504,5 @@
     "hide_on_screen": "",
     "active": 1,
     "description": "",
-    "modified": 1557927352
+    "modified": 1558451965
 }
