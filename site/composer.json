@@ -44,7 +44,7 @@
     "wpackagist-plugin/co-authors-plus": "3.3.1",
     "wpackagist-plugin/custom-post-type-ui": "1.5.8",
     "wpackagist-plugin/wordpress-seo": "8.3.0",
-    "wpackagist-plugin/wp-smushit": "2.9.1",
+    "wpackagist-plugin/wp-smushit": "3.2.0.1",
     "wpackagist-plugin/redirection": "3.7.3",
     "wpackagist-plugin/postmark-approved-wordpress-plugin": "1.11.2"
   },
