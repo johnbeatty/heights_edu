@@ -394,3 +394,23 @@
     }
   }
 }
+
+// Tabs with flex wrap
+.tabs .hs-tabs-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+
+  @media screen and (max-width: 768px) {
+    flex-wrap: nowrap;
+  }
+
+  li a {
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid transparent;
+
+    &:hover {
+      border-bottom: 1px solid $medium-dark;
+    }
+  }
+}

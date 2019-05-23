@@ -15,9 +15,9 @@
       'crumb' => ['url' => get_post_type_archive_link( 'course' ), 'title' => 'All Courses'],
       'subheading' => $course_info['id'],
     ])
-    @component('partials.components.nav-tabs-slot', ['col_class' => 'is-two-thirds'])
+    @component('partials.components.nav-tabs-third', ['col_class' => 'is-two-thirds'])
       @slot('list')
-        <ul>
+        <ul class="hs-tabs-wrap">
           <li><a href="#course-description">Description</a></li>
           <li><a href="#course-textbooks">Textbooks</a></li>
           <li><a href="#course-requirements">Requirements</a></li>
