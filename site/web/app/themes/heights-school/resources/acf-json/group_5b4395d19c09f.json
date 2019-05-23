@@ -515,11 +515,11 @@
                     "display": "block",
                     "sub_fields": [
                         {
-                            "key": "field_5b61dfb8ced0a",
-                            "label": "Background Image",
-                            "name": "background_image",
-                            "type": "image",
-                            "instructions": "Add a background image to this blockquote.",
+                            "key": "field_5ce693a0b925a",
+                            "label": "Size",
+                            "name": "size",
+                            "type": "radio",
+                            "instructions": "",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -527,16 +527,18 @@
                                 "class": "",
                                 "id": ""
                             },
-                            "return_format": "id",
-                            "preview_size": "medium",
-                            "library": "all",
-                            "min_width": "",
-                            "min_height": "",
-                            "min_size": "",
-                            "max_width": "",
-                            "max_height": "",
-                            "max_size": "",
-                            "mime_types": ""
+                            "choices": {
+                                "is-small": "Small",
+                                "is-normal": "Default",
+                                "is-medium": "Medium",
+                                "is-large": "Large"
+                            },
+                            "allow_null": 0,
+                            "other_choice": 0,
+                            "default_value": "",
+                            "layout": "vertical",
+                            "return_format": "value",
+                            "save_other_choice": 0
                         },
                         {
                             "key": "field_5b61dfd1ced0b",
@@ -575,6 +577,30 @@
                             "prepend": "",
                             "append": "",
                             "maxlength": ""
+                        },
+                        {
+                            "key": "field_5b61dfb8ced0a",
+                            "label": "Background Image",
+                            "name": "background_image",
+                            "type": "image",
+                            "instructions": "Add a background image to this blockquote.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "id",
+                            "preview_size": "medium",
+                            "library": "all",
+                            "min_width": "",
+                            "min_height": "",
+                            "min_size": "",
+                            "max_width": "",
+                            "max_height": "",
+                            "max_size": "",
+                            "mime_types": ""
                         }
                     ],
                     "min": "",
@@ -617,5 +643,5 @@
     "hide_on_screen": "",
     "active": 1,
     "description": "",
-    "modified": 1558029760
+    "modified": 1558614991
 }
