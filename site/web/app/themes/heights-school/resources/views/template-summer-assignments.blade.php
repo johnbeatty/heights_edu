@@ -10,9 +10,11 @@
 
 @while(have_posts()) @php the_post() @endphp
   @section('hero')
-    @include('partials.components.title-banner', [
+    @include('partials.components.title-hero',[
       'crumb' => ['url' => $parentData['parentUrl'], 'title' => $parentData['parentTitle']],
+      'subheading' => get_field('subheading'),
     ])
+    @include('partials.components.nav-tabs-menu', ['parentData' => $parentData])
   @endsection
 
   @section('content-flex')
