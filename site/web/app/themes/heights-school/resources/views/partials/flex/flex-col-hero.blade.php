@@ -1,17 +1,24 @@
+@php
+  $title = get_sub_field('title');
+  $subtitle = get_sub_field('subtitle');
+  $hasButton = get_sub_field('cta_button');
+  $bodyClass = $title || $subtitle || $hasButton ? 'has-overlay' : '';
+@endphp
+
 <section class="hero is-primary is-medium has-background-cover" style="background-image: url({{ get_sub_field('background_image') }});">
-  <div class="hero-body has-overlay has-text-centered">
+  <div class="hero-body {{$bodyClass}} has-text-centered">
     <div>
-      @if ( get_sub_field('title') )
+      @if ( $title )
         <h1 class="title">
-          {{ get_sub_field('title') }}
+          {{ $title }}
         </h1>
       @endif
-      @if ( get_sub_field('subtitle') )
+      @if ( $subtitle )
         <span class="subtitle">
-          {{ get_sub_field('subtitle') }}
+          {{ $subtitle }}
         </span>
       @endif
-      @if ( get_sub_field('cta_button') )
+      @if ( $hasButton )
         <a
         href="{{ get_sub_field('button_link') }}"
         class="button is-primary is-inverted is-outlined is-self-centered">
