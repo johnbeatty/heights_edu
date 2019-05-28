@@ -1,0 +1,12 @@
+@font-face {
+    font-family: 'Adobe Garamond SC';
+    src: url('AGaramond-RegularSC.eot');
+    src: url('AGaramond-RegularSC.eot?#iefix') format('embedded-opentype'),
+        url('AGaramond-RegularSC.woff2') format('woff2'),
+        url('AGaramond-RegularSC.woff') format('woff'),
+        url('AGaramond-RegularSC.ttf') format('truetype'),
+        url('AGaramond-RegularSC.svg#AGaramond-RegularSC') format('svg');
+    font-weight: normal;
+    font-style: normal;
+}
+

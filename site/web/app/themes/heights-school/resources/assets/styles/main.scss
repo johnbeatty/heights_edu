@@ -43,15 +43,28 @@
 // Garamond Small Caps
 @import url("//db.onlinewebfonts.com/c/b58e8dfdd6b8f4008b44c85af2de76f2?family=AGaramond+RegularSC");
 
+// @font-face {
+//   font-family: "AGaramond RegularSC";
+//   src: url("//db.onlinewebfonts.com/t/b58e8dfdd6b8f4008b44c85af2de76f2.eot");
+//   src:
+//     url("//db.onlinewebfonts.com/t/b58e8dfdd6b8f4008b44c85af2de76f2.eot?#iefix") format("embedded-opentype"),
+//     url("//db.onlinewebfonts.com/t/b58e8dfdd6b8f4008b44c85af2de76f2.woff2") format("woff2"),
+//     url("//db.onlinewebfonts.com/t/b58e8dfdd6b8f4008b44c85af2de76f2.woff") format("woff"),
+//     url("//db.onlinewebfonts.com/t/b58e8dfdd6b8f4008b44c85af2de76f2.ttf") format("truetype"),
+//     url("//db.onlinewebfonts.com/t/b58e8dfdd6b8f4008b44c85af2de76f2.svg#AGaramond RegularSC") format("svg");
+// }
+
 @font-face {
-  font-family: "AGaramond RegularSC";
-  src: url("//db.onlinewebfonts.com/t/b58e8dfdd6b8f4008b44c85af2de76f2.eot");
+  font-family: 'Adobe Garamond SC';
+  src: url('../fonts/AGaramond-RegularSC.eot');
   src:
-    url("//db.onlinewebfonts.com/t/b58e8dfdd6b8f4008b44c85af2de76f2.eot?#iefix") format("embedded-opentype"),
-    url("//db.onlinewebfonts.com/t/b58e8dfdd6b8f4008b44c85af2de76f2.woff2") format("woff2"),
-    url("//db.onlinewebfonts.com/t/b58e8dfdd6b8f4008b44c85af2de76f2.woff") format("woff"),
-    url("//db.onlinewebfonts.com/t/b58e8dfdd6b8f4008b44c85af2de76f2.ttf") format("truetype"),
-    url("//db.onlinewebfonts.com/t/b58e8dfdd6b8f4008b44c85af2de76f2.svg#AGaramond RegularSC") format("svg");
+    url('../fonts/AGaramond-RegularSC.eot?#iefix') format('embedded-opentype'),
+    url('../fonts/AGaramond-RegularSC.woff2') format('woff2'),
+    url('../fonts/AGaramond-RegularSC.woff') format('woff'),
+    url('../fonts/AGaramond-RegularSC.ttf') format('truetype'),
+    url('../fonts/AGaramond-RegularSC.svg#AGaramond-RegularSC') format('svg');
+  font-weight: normal;
+  font-style: normal;
 }
 // Font Awesome
 @import url("https://use.fontawesome.com/releases/v5.0.13/css/all.css");
