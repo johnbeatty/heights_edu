@@ -14,6 +14,8 @@
       @include('partials.flex.flex-col-image-gallery')
     @elseif (get_row_layout() == 'table_cells')
       @include('partials.flex.flex-col-cells')
+    @elseif (get_row_layout() == 'blockquote')
+      @include('partials.flex.flex-hero-quote')
     @endif
   @endwhile
 @endif
