@@ -373,6 +373,25 @@
                     "display": "block",
                     "sub_fields": [
                         {
+                            "key": "field_5b61c1f7e5832",
+                            "label": "Title",
+                            "name": "title",
+                            "type": "text",
+                            "instructions": "The title for this section.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "maxlength": ""
+                        },
+                        {
                             "key": "field_5b61c1dae5831",
                             "label": "Background Image",
                             "name": "background_image",
@@ -395,25 +414,6 @@
                             "max_height": "",
                             "max_size": "",
                             "mime_types": ""
-                        },
-                        {
-                            "key": "field_5b61c1f7e5832",
-                            "label": "Title",
-                            "name": "title",
-                            "type": "text",
-                            "instructions": "The title for this section.",
-                            "required": 1,
-                            "conditional_logic": 0,
-                            "wrapper": {
-                                "width": "",
-                                "class": "",
-                                "id": ""
-                            },
-                            "default_value": "",
-                            "placeholder": "",
-                            "prepend": "",
-                            "append": "",
-                            "maxlength": ""
                         },
                         {
                             "key": "field_5b61c208e5833",
@@ -643,5 +643,5 @@
     "hide_on_screen": "",
     "active": 1,
     "description": "",
-    "modified": 1558614991
+    "modified": 1559243219
 }
