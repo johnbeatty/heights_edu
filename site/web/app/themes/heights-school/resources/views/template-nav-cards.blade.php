@@ -18,7 +18,7 @@
   @endsection
 
   @section('content-flex')
-    @include('partials.flex.flex-master')
+    {{-- @include('partials.flex.flex-master') --}}
     @include('partials.components/nav-cards-menu')
   @endsection
 @endwhile
