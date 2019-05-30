@@ -110,15 +110,15 @@
 }
 
 .is-hs-font {
-  font-family: $hs-font-primary;
+  font-family: $hs-font-primary !important;
 }
 
 .is-hs-font-alt {
-  font-family: $hs-font-primary-alt;
+  font-family: $hs-font-primary-alt !important;
 }
 
 .is-hs-font-secondary {
-  font-family: $hs-font-secondary;
+  font-family: $hs-font-secondary !important;
 }
 
 .is-italic {
