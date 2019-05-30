@@ -9,6 +9,10 @@
   }
 }
 
+@include headings {
+  font-family: $hs-font-primary;
+}
+
 .wrap {
   min-height: calc(100vh - 208px);
 }
