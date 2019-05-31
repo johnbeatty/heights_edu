@@ -35,12 +35,13 @@ if(!class_exists('CtaWidget')) {
         );
         $payload = '';
         $payload .= sprintf(
-            '<div style="%s" class="%s"><div><h2>%s</h2><p>%s</p>%s</div></div>',
+            '<div style="%s" class="%s"><div><h2 class="%s">%s</h2><p>%s</p>%s</div></div>',
             sprintf(
                 'background-image: url(%s);',
                 wp_get_attachment_image_src( get_field('background_image', $widget_id), '600' )[0]
             ),
             'hs-cta-container has-background-cover',
+            'is-hs-font-alt is-italic',
             get_field('title', $widget_id),
             get_field('message', $widget_id),
             $button
