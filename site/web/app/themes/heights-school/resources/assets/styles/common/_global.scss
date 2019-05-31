@@ -9,14 +9,26 @@
   }
 }
 
-.content {
+@mixin headingsChildren {
   > h1,
   > h2,
   > h3,
   > h4,
   > h5,
   > h6 {
+    @content;
+  }
+}
+
+.content {
+  @mixin headingsChildren {
     font-family: $hs-font-primary;
+  }
+}
+
+.card-content > .content {
+  @mixin headingsChildren {
+    font-family: $body-family;
   }
 }
 
