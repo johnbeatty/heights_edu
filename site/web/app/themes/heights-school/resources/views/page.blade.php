@@ -17,7 +17,7 @@
     <div class="section">
       <div class="container">
         <div class="columns">
-          <div class="column is-two-thirds">
+          <div class="column is-two-thirds content">
             @include('partials.flex.flex-col-master')
           </div>{{-- is-two-thirds --}}
           <div class="column is-one-third">
